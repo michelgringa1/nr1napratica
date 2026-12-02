@@ -22,16 +22,16 @@ import {
  * Texto: rascunho aprovado (rascunhos/fap-2027.md), convertido por script em 17/11/2026 (o texto nao foi reescrito a mao).
  * Fatos so de fonte oficial lida em 17/11/2026 (Previdencia, DOU, CNPS, Planalto, gov.br, MTE, Fundacentro, CVV), com as fontes no fim da pagina.
  *
- * DATA DE VALIDADE: 30/11/2026 (fim da contestacao do FAP 2027, Portaria Interministerial MPS/MF 16/2026, art. 2o, par. 5o).
- * Reler a pagina oficial do FAP ate 27/11/2026 (prorrogacao?) e REESCREVER em 01/12/2026: aviso do topo, resposta rapida, tabela de fatos,
- * H2 do prazo (com o aviso e a tabela), H2 da contestacao, HowTo 2 (sai do schema), FAQ "Ate quando posso contestar" e "A contestacao suspende".
- * Consulta, calculo, NTEP e NR-1 seguem validos.
+ * REESCRITA EM 02/12/2026: a contestacao do FAP 2027 (1o a 30/11/2026, Portaria 16/2026, art. 2o, par. 5o) terminou. Aviso do topo, resposta rapida,
+ * tabela de fatos, H2 do prazo, FAQ e lista "O que fazer agora" estao no passado; o passo a passo da contestacao ficou como referencia; o HowTo 2 saiu do schema.
+ * Fontes relidas em 02/12/2026: pagina oficial do FAP (atualizada em 23/11/2026, sem prorrogacao nem data do resultado), noticia de 30/09 e ficha do servico.
+ * Consulta, calculo, NTEP e NR-1 seguem validos. Proxima revisao: quando o resultado das contestacoes sair no DOU.
  *
  * Os 3 botoes da Formacao passam pelo CTA.astro (/go/formacao-gestor-nr1/?s=fap_<posicao>; codigo `fap` em GO_PAGINAS).
  * Banner da Imersao e card do livro no fim da secao do calculo (meio da pagina).
  * As 4 figuras (EditorialFigure) so aparecem no build se o arquivo existir em public/images/editorial/: sem o arquivo, a pagina sai sem a figura.
  * Imagem de compartilhamento: og-fap-2027.jpg (1200x630, corte centralizado da imagem 1; ogImage do Base e image do Article, igual a pagina da Imersao). Nao tirar na regeracao.
- * Schema: Article, FAQPage, BreadcrumbList e 2 HowTo (consulta com 5 passos e contestacao com 6, ambos = listas numeradas VISIVEIS no texto).
+ * Schema: Article, FAQPage, BreadcrumbList e 1 HowTo (consulta com 5 passos = lista numerada VISIVEL no texto; o HowTo da contestacao saiu em 02/12/2026).
  * Sem Review e sem AggregateRating.
  * Avisos de prazo (topo e H2 do prazo): caixa .fact-box com um modificador local (.aviso-prazo), so com variaveis de cor que ja existem no design system.
  */
@@ -43,9 +43,10 @@ const path = '/fap-2027/';
 const imagemOg = '/images/og-fap-2027.jpg';
 
 // Data propria da pagina (nao usa SITE.updatedLabel: o "Atualizado em" global fica em Julho/2026 de proposito).
-const DATA_PAGINA = '17/11/2026';
-const DATA_ISO = '2026-11-17';
-const ROTULO_PAGINA = 'Novembro/2026';
+const DATA_PAGINA = '02/12/2026';
+const DATA_ISO = '2026-12-02';
+const DATA_PUBLICACAO_ISO = '2026-11-17';
+const ROTULO_PAGINA = 'Dezembro/2026';
 
 const toc = [
   {
@@ -58,11 +59,11 @@ const toc = [
   },
   {
     "id": "prazo",
-    "label": "Qual é o prazo para contestar o FAP 2027 e quem julga?"
+    "label": "Qual foi o prazo para contestar o FAP 2027 e quem julga?"
   },
   {
     "id": "contestar",
-    "label": "Como contestar o FAP 2027 e o que pode ser contestado?"
+    "label": "Como funciona a contestação do FAP e o que pode ser contestado?"
   },
   {
     "id": "calculo",
@@ -116,8 +117,8 @@ const faqItems: FaqItem[] = [
     "a": "<p>No FAPWeb, com a conta gov.br: escolha \"Consultar FAP\", o ano de vigência 2027 e o estabelecimento. A tela mostra o fator, a alíquota e a memória de cálculo.</p>"
   },
   {
-    "q": "Até quando posso contestar o FAP 2027?",
-    "a": "<p>De 1º a 30/11/2026, só pelo formulário eletrônico (Portaria nº 16/2026, art. 2º, §5º), com julgamento pelo CRPS. Depois de 30/11/2026, confira a situação no portal oficial.</p>"
+    "q": "Ainda dá para contestar o FAP 2027?",
+    "a": "<p>A janela de 2027 foi de 1º a 30/11/2026 e já terminou (Portaria nº 16/2026, art. 2º, §5º). Quem contestou acompanha o resultado, publicado no Diário Oficial da União, e da decisão do CRPS cabe recurso em 30 dias contados da publicação. A janela de cada ano é definida pela portaria que divulga o FAP.</p>"
   },
   {
     "q": "A contestação suspende o FAP 2027?",
@@ -169,41 +170,13 @@ const passosConsulta: [string, string][] = [
   ]
 ];
 
-// HowTo 2: os 6 passos da lista numerada "Passo a passo para contestar o FAP 2027" (texto visivel na pagina). Sai do schema em 01/12/2026.
-const passosContestacao: [string, string][] = [
-  [
-    "Consulte o FAP e abra a memória de cálculo do estabelecimento",
-    "Consulte o FAP e abra a memória de cálculo do estabelecimento."
-  ],
-  [
-    "Compare com os seus registros e com o eSocial: CAT, benefícios, massa salarial, vínculos e rotatividade",
-    "Compare com os seus registros e com o eSocial: CAT, benefícios, massa salarial, vínculos e rotatividade."
-  ],
-  [
-    "No mesmo sistema, abra a opção \"Contestação Eletrônica\"",
-    "No mesmo sistema, abra a opção \"Contestação Eletrônica\"."
-  ],
-  [
-    "Selecione o estabelecimento (CNPJ) e o motivo: um ou mais dos cinco elementos",
-    "Selecione o estabelecimento (CNPJ) e o motivo: um ou mais dos cinco elementos."
-  ],
-  [
-    "Identifique cada elemento (número da CAT ou do recibo, do benefício, CPF do trabalhador) e escreva as alegações no campo de texto, com laudos, CATs ou decisões quando houver",
-    "Identifique cada elemento (número da CAT ou do recibo, do benefício, CPF do trabalhador) e escreva as alegações no campo de texto, com laudos, CATs ou decisões quando houver."
-  ],
-  [
-    "Confirme o envio entre 1º e 30/11/2026 e guarde o protocolo",
-    "Confirme o envio entre 1º e 30/11/2026 e guarde o protocolo."
-  ]
-];
-
 const schemas = [
   articleSchema({
     headline: "FAP 2027: como consultar, contestar e entender o cálculo, e o que a NR-1 tem a ver com isso",
     description,
     url: path,
     image: imagemOg,
-    datePublished: DATA_ISO,
+    datePublished: DATA_PUBLICACAO_ISO,
     dateModified: DATA_ISO,
     about: ENTITIES.riscosPsicossociais,
     keywords: [
@@ -221,11 +194,6 @@ const schemas = [
     'Como consultar o FAP 2027',
     passosConsulta,
     'Cinco passos para consultar o FAP 2027 no FAPWeb, da página oficial à memória de cálculo.'
-  ),
-  howToSchema(
-    'Como contestar o FAP 2027',
-    passosContestacao,
-    'Seis passos para contestar o FAP 2027, da memória de cálculo ao protocolo.'
   ),
   faqSchema(faqItems),
   breadcrumbSchema([['Início', '/'], ['FAP 2027', path]]),
@@ -247,11 +215,11 @@ const schemas = [
     </div>
 
     <div class="fact-box aviso-prazo" id="aviso-prazo" role="note">
-    <p><strong>Aviso:</strong> Atualizado em 17/11/2026. O prazo de contestação termina em 30/11/2026; depois dessa data confira a situação no portal oficial. Este guia é informativo e não é aconselhamento fiscal ou jurídico: para decidir sobre o seu FAP, converse com o contador da empresa.</p>
+    <p><strong>Aviso:</strong> Atualizado em 02/12/2026. A contestação do FAP 2027 foi de 1º a 30/11/2026 e já terminou. O resultado será publicado no Diário Oficial da União, e a empresa pode acompanhar o protocolo e consultar o FAP no portal oficial. Este guia é informativo e não é aconselhamento fiscal ou jurídico: para decidir sobre o seu FAP, converse com o contador da empresa.</p>
     </div>
 
     <div class="fact-box" id="resposta-rapida">
-    <p><strong>Resposta rápida:</strong> o FAP 2027 é o multiplicador, de 0,5 a 2,0, que ajusta a alíquota do RAT (1%, 2% ou 3% sobre a remuneração) de cada estabelecimento em 2027. Foi calculado em 2026 com os dados de 2024 e 2025 e pode ser consultado no FAPWeb com a conta gov.br. A contestação vai de 1º a 30/11/2026.</p>
+    <p><strong>Resposta rápida:</strong> o FAP 2027 é o multiplicador, de 0,5 a 2,0, que ajusta a alíquota do RAT (1%, 2% ou 3% sobre a remuneração) de cada estabelecimento em 2027. Foi calculado em 2026 com os dados de 2024 e 2025 e pode ser consultado no FAPWeb com a conta gov.br. A contestação foi de 1º a 30/11/2026 e já terminou; agora vale acompanhar o resultado.</p>
     </div>
 
     <div class="fact-box" id="destaques">
@@ -277,7 +245,7 @@ const schemas = [
     <tr><td>Divulgação</td><td>30/09/2026</td><td>Portaria nº 16/2026</td></tr>
     <tr><td>Vigência</td><td>Ano de 2027</td><td>Portaria nº 16/2026</td></tr>
     <tr><td>Onde consultar</td><td>FAPWeb, com a conta gov.br</td><td>Previdência</td></tr>
-    <tr><td>Contestação</td><td>De 1º a 30/11/2026, sem efeito suspensivo</td><td>Portaria nº 16/2026, art. 2º</td></tr>
+    <tr><td>Contestação</td><td>Foi de 1º a 30/11/2026 (encerrada), sem efeito suspensivo</td><td>Portaria nº 16/2026, art. 2º</td></tr>
     <tr><td>Metodologia</td><td>Resolução CNPS nº 1.347/2021</td><td>Portaria nº 16/2026</td></tr>
     </tbody>
     </table>
@@ -317,13 +285,13 @@ const schemas = [
 
     <p>Há ainda o serviço "Consultar Acidentalidade por CNPJ": segundo a ficha oficial, empresas e cidadãos consultam, por CNPJ, a quantidade de acidentes de trabalho registrados, as CAT por óbito e o valor do FAP.</p>
 
-    <h2 id="prazo">Qual é o prazo para contestar o FAP 2027 e quem julga?</h2>
+    <h2 id="prazo">Qual foi o prazo para contestar o FAP 2027 e quem julga?</h2>
 
     <div class="fact-box aviso-prazo" role="note">
-    <p><strong>Atualizado em 17/11/2026.</strong> O prazo de contestação termina em 30/11/2026; depois dessa data confira a situação no portal oficial.</p>
+    <p><strong>Atualizado em 02/12/2026.</strong> O prazo de contestação do FAP 2027 terminou em 30/11/2026. A página oficial do FAP (lida em 02/12/2026) não traz data para o resultado; ele será publicado no Diário Oficial da União.</p>
     </div>
 
-    <p>O formulário eletrônico de contestação deve ser preenchido e transmitido de 1º a 30 de novembro de 2026, segundo a Portaria Interministerial MPS/MF nº 16/2026, art. 2º, §5º. A contestação é feita exclusivamente por meio eletrônico e julgada pelo Conselho de Recursos da Previdência Social (CRPS).</p>
+    <p>O formulário eletrônico de contestação do FAP 2027 podia ser preenchido e transmitido de 1º a 30 de novembro de 2026, segundo a Portaria Interministerial MPS/MF nº 16/2026, art. 2º, §5º. A contestação é feita exclusivamente por meio eletrônico e julgada pelo Conselho de Recursos da Previdência Social (CRPS).</p>
 
     <p>Três regras da mesma portaria pesam na decisão. A contestação não tem efeito suspensivo (art. 2º, §7º): o FAP produz efeitos a partir de janeiro de 2027 enquanto ela é analisada. Da decisão do CRPS cabe recurso eletrônico em 30 dias contados da publicação do resultado no Diário Oficial da União (art. 3º). E ação judicial com pedido idêntico importa renúncia à via administrativa (art. 4º).</p>
 
@@ -334,15 +302,15 @@ const schemas = [
     </thead>
     <tbody>
     <tr><td>30/09/2026</td><td>FAP 2027 disponível para consulta</td><td>Portaria, art. 1º</td></tr>
-    <tr><td>01/11/2026</td><td>Abre a contestação eletrônica</td><td>Portaria, art. 2º, §5º</td></tr>
-    <tr><td><strong>30/11/2026 (segunda-feira)</strong></td><td><strong>Último dia da contestação</strong></td><td>Portaria, art. 2º, §5º</td></tr>
+    <tr><td>01/11/2026</td><td>Abriu a contestação eletrônica</td><td>Portaria, art. 2º, §5º</td></tr>
+    <tr><td><strong>30/11/2026 (segunda-feira)</strong></td><td><strong>Último dia da contestação (encerrada)</strong></td><td>Portaria, art. 2º, §5º</td></tr>
     <tr><td>A partir de 01/01/2027</td><td>Efeitos tributários do FAP 2027</td><td>Decreto 3.048, art. 202-A, §6º</td></tr>
-    <tr><td>30 dias após o resultado no DOU</td><td>Prazo do recurso (a data do resultado ainda será publicada)</td><td>Portaria, art. 3º</td></tr>
+    <tr><td>30 dias após o resultado no DOU</td><td>Prazo do recurso (a data do resultado será publicada no DOU)</td><td>Portaria, art. 3º</td></tr>
     </tbody>
     </table>
     </div>
 
-    <h2 id="contestar">Como contestar o FAP 2027 e o que pode ser contestado?</h2>
+    <h2 id="contestar">Como funciona a contestação do FAP e o que pode ser contestado?</h2>
 
     <EditorialFigure file="fap-2027-3-conferencia-registros.webp" alt="Mãos conferindo duas pilhas de documentos lado a lado, com uma linha destacada por marca-texto, durante a revisão dos registros usados no cálculo." caption="Imagem ilustrativa" formato="1x1" lado="esquerda">
       <p>A contestação trata exclusivamente de divergências nos elementos que compõem o cálculo (Portaria nº 16/2026, art. 2º, §1º); sob pena de não conhecimento, cada elemento é identificado pelo número da CAT, do benefício ou pelo CPF do trabalhador. O trabalho começa pela memória de cálculo.</p>
@@ -365,7 +333,7 @@ const schemas = [
     </table>
     </div>
 
-    <p>Passo a passo para contestar o FAP 2027:</p>
+    <p>Passo a passo da contestação, como referência (a janela de 2027 terminou em 30/11/2026):</p>
 
     <ol>
       <li>Consulte o FAP e abra a memória de cálculo do estabelecimento.</li>
@@ -373,10 +341,10 @@ const schemas = [
       <li>No mesmo sistema, abra a opção "Contestação Eletrônica".</li>
       <li>Selecione o estabelecimento (CNPJ) e o motivo: um ou mais dos cinco elementos.</li>
       <li>Identifique cada elemento (número da CAT ou do recibo, do benefício, CPF do trabalhador) e escreva as alegações no campo de texto, com laudos, CATs ou decisões quando houver.</li>
-      <li>Confirme o envio entre 1º e 30/11/2026 e guarde o protocolo.</li>
+      <li>Confirme o envio dentro da janela do ano (em 2027, foi de 1º a 30/11/2026) e guarde o protocolo.</li>
     </ol>
 
-    <p>Segundo a ficha oficial, o serviço é gratuito e o canal é só o FAPWeb. Conteúdo informativo: antes de contestar, converse com o contador ou o advogado da empresa.</p>
+    <p>Segundo a ficha oficial, o serviço é gratuito e o canal é só o FAPWeb. Conteúdo informativo: antes de qualquer contestação ou recurso, converse com o contador ou o advogado da empresa.</p>
 
     <h2 id="calculo">O que entra no cálculo do FAP?</h2>
 
@@ -438,14 +406,14 @@ const schemas = [
 
     <h2 id="o-que-fazer">O que fazer agora com o seu FAP 2027?</h2>
 
-    <p>Consulte, confira e decida a tempo:</p>
+    <p>A contestação de 2027 terminou; consulte, confira e acompanhe:</p>
 
     <ol>
       <li>Consulte o FAP 2027 de cada estabelecimento (CNPJ completo).</li>
       <li>Abra a memória de cálculo e salve uma cópia.</li>
       <li>Confira com o RH e o departamento pessoal os cinco elementos do cálculo.</li>
-      <li>Decida com o contador ou o advogado se vale contestar até 30/11/2026.</li>
-      <li>Se contestar, guarde o protocolo e acompanhe o resultado no site da Previdência.</li>
+      <li>Se a empresa contestou, guarde o protocolo e acompanhe o resultado no site da Previdência e no Diário Oficial da União.</li>
+      <li>Se houver decisão desfavorável, converse com o contador ou o advogado sobre o recurso, que tem prazo de 30 dias contados da publicação (ficha oficial do serviço).</li>
       <li>Planeje 2027: registros em dia e gestão dos riscos psicossociais, começando pelo <a href="/mapeamento-de-riscos-psicossociais/">mapeamento</a>.</li>
     </ol>
 
@@ -469,7 +437,7 @@ const schemas = [
     <CTA text="Ver a Formação Gestor de NR1 →" pos="final" />
     </div>
 
-    <p class="nota-fonte"><small>Conteúdo informativo, com base em documentos oficiais lidos em 17/11/2026. Não substitui consultoria jurídica, contábil ou de segurança do trabalho; para contestar, converse com o contador ou o advogado da empresa.</small></p>
+    <p class="nota-fonte"><small>Conteúdo informativo, com base em documentos oficiais lidos em 17/11/2026 e relidos em 02/12/2026 (página do FAP, notícia da Previdência e ficha do serviço). Não substitui consultoria jurídica, contábil ou de segurança do trabalho; para recurso ou próximos ciclos, converse com o contador ou o advogado da empresa.</small></p>
 
     <p><strong>Apoio emocional:</strong> se você ou alguém da sua equipe precisar conversar, o CVV atende pelo telefone 188, 24 horas por dia e sem custo de ligação.</p>
 
@@ -489,9 +457,9 @@ const schemas = [
     <h2 id="fontes">Fontes</h2>
     <ul class="fontes">
       <li>Ministérios da Previdência Social e da Fazenda. <em>Portaria Interministerial MPS/MF nº 16, de 24/09/2026</em> (DOU de 29/09/2026, edição 184-B, Seção 1, Extra B), arts. 1º a 5º. <a target="_blank" rel="noopener" href="https://www.in.gov.br/web/dou/-/portaria-interministerial-mps/mf-n-16-de-24-de-setembro-de-2026-735358234">https://www.in.gov.br/web/dou/-/portaria-interministerial-mps/mf-n-16-de-24-de-setembro-de-2026-735358234</a>, lida em 17/11/2026.</li>
-      <li>Ministério da Previdência Social. "Fator Acidentário de Prevenção (FAP) com vigência para 2027 está disponível para consulta a partir desta quarta-feira (30)", notícia de 30/09/2026. <a target="_blank" rel="noopener" href="https://www.gov.br/previdencia/pt-br/noticias/2026/setembro/fator-acidentario-de-prevencao-fap-com-vigencia-para-2027-esta-disponivel-para-consulta-a-partir-desta-quarta-feira-30">https://www.gov.br/previdencia/pt-br/noticias/2026/setembro/fator-acidentario-de-prevencao-fap-com-vigencia-para-2027-esta-disponivel-para-consulta-a-partir-desta-quarta-feira-30</a>, lida em 17/11/2026.</li>
-      <li>Ministério da Previdência Social. <em>FAP - Fator Acidentário de Prevenção</em>, página oficial atualizada em 16/11/2026. <a target="_blank" rel="noopener" href="https://www.gov.br/previdencia/pt-br/assuntos/previdencia-social/saude-e-seguranca-do-trabalhador/fap">https://www.gov.br/previdencia/pt-br/assuntos/previdencia-social/saude-e-seguranca-do-trabalhador/fap</a>, lida em 17/11/2026.</li>
-      <li>gov.br. <em>Consultar o Fator Acidentário de Prevenção (FAP)</em>, ficha do serviço (modificada em 01/10/2026). <a target="_blank" rel="noopener" href="https://www.gov.br/pt-br/servicos/conhecer-ou-acessar-o-fator-acidentario-de-prevencao">https://www.gov.br/pt-br/servicos/conhecer-ou-acessar-o-fator-acidentario-de-prevencao</a>, lida em 17/11/2026.</li>
+      <li>Ministério da Previdência Social. "Fator Acidentário de Prevenção (FAP) com vigência para 2027 está disponível para consulta a partir desta quarta-feira (30)", notícia de 30/09/2026, relida em 02/12/2026. <a target="_blank" rel="noopener" href="https://www.gov.br/previdencia/pt-br/noticias/2026/setembro/fator-acidentario-de-prevencao-fap-com-vigencia-para-2027-esta-disponivel-para-consulta-a-partir-desta-quarta-feira-30">https://www.gov.br/previdencia/pt-br/noticias/2026/setembro/fator-acidentario-de-prevencao-fap-com-vigencia-para-2027-esta-disponivel-para-consulta-a-partir-desta-quarta-feira-30</a>, lida em 17/11/2026.</li>
+      <li>Ministério da Previdência Social. <em>FAP - Fator Acidentário de Prevenção</em>, página oficial, atualizada em 23/11/2026 e relida em 02/12/2026. <a target="_blank" rel="noopener" href="https://www.gov.br/previdencia/pt-br/assuntos/previdencia-social/saude-e-seguranca-do-trabalhador/fap">https://www.gov.br/previdencia/pt-br/assuntos/previdencia-social/saude-e-seguranca-do-trabalhador/fap</a>, lida em 17/11/2026.</li>
+      <li>gov.br. <em>Consultar o Fator Acidentário de Prevenção (FAP)</em>, ficha do serviço (modificada em 01/10/2026; relida em 02/12/2026). <a target="_blank" rel="noopener" href="https://www.gov.br/pt-br/servicos/conhecer-ou-acessar-o-fator-acidentario-de-prevencao">https://www.gov.br/pt-br/servicos/conhecer-ou-acessar-o-fator-acidentario-de-prevencao</a>, lida em 17/11/2026.</li>
       <li>gov.br. <em>Consultar Acidentalidade por CNPJ</em> (modificada em 14/10/2026). <a target="_blank" rel="noopener" href="https://www.gov.br/pt-br/servicos/consultar-acidentalidade-por-cnpj">https://www.gov.br/pt-br/servicos/consultar-acidentalidade-por-cnpj</a>, lida em 17/11/2026.</li>
       <li>Conselho Nacional de Previdência Social. <em>Resolução CNPS nº 1.347, de 06/12/2021</em> (DOU de 31/12/2021). <a target="_blank" rel="noopener" href="https://www.in.gov.br/web/dou/-/resolucao-cnps-n-1.347-de-6-de-dezembro-de-2021-371533444">https://www.in.gov.br/web/dou/-/resolucao-cnps-n-1.347-de-6-de-dezembro-de-2021-371533444</a>, lida em 17/11/2026.</li>
       <li>Brasil. <em>Lei nº 8.212/1991</em>, art. 22, II. <a target="_blank" rel="noopener" href="https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm">https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm</a>; <em>Lei nº 10.666/2003</em>, art. 10. <a target="_blank" rel="noopener" href="https://www.planalto.gov.br/ccivil_03/leis/2003/l10.666.htm">https://www.planalto.gov.br/ccivil_03/leis/2003/l10.666.htm</a>. Lidas em 17/11/2026.</li>
