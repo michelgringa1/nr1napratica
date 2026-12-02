@@ -36,7 +36,7 @@ Os ganhos variam muito conforme o formato de atuação:
 
 ## Preciso de diploma específico para atuar?
 
-**Não.** A NR-1 não exige um diploma ou registro em conselho específico para o gerenciamento de riscos psicossociais. O que o mercado cobra é **conhecimento técnico comprovado**: dominar a norma, o PGR, o GRO e o método de mapeamento dos fatores de risco. Por isso, profissionais de RH, segurança do trabalho, psicologia, saúde ocupacional e até pessoas em transição de carreira conseguem entrar na área, desde que se qualifiquem de verdade.
+**Não.** A NR-1 não exige um diploma ou registro em conselho específico para o gerenciamento de riscos psicossociais. O que o mercado cobra é **conhecimento técnico comprovado**: dominar a norma, o PGR, o GRO e o método de mapeamento dos fatores de risco. Por isso, profissionais de RH, segurança do trabalho, psicologia, saúde ocupacional e até pessoas em transição de carreira conseguem entrar na área, desde que se qualifiquem de verdade. Se você é psicólogo, veja o guia [NR-1 para psicólogos](/nr1-para-psicologos/), com o que o MTE e o CFP dizem sobre o seu papel.
 
 ## Como se tornar um Gestor de NR1: passo a passo
 

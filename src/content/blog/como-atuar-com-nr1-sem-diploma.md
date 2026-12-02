@@ -10,7 +10,7 @@ image: "/images/editorial/atuar-sem-diploma-porta.webp"
 imageAlt: "Ilustração de porta dourada aberta com luz, e um diploma com cadeado deixado para trás, mostrando que atuar com NR-1 não exige diploma específico"
 faq:
   - q: "Preciso ser psicólogo para trabalhar com riscos psicossociais na NR-1?"
-    a: "<p>Não. A NR-1 não reserva a gestão de riscos psicossociais a uma única profissão. Psicólogos têm competências valiosas, mas profissionais de RH, segurança do trabalho, saúde ocupacional e consultores também atuam. O que a norma exige é <strong>conhecimento técnico</strong> do processo (mapeamento, PGR, plano de ação), não um registro específico.</p>"
+    a: "<p>Não. A NR-1 não reserva a gestão de riscos psicossociais a uma única profissão. Psicólogos têm competências valiosas, mas profissionais de RH, segurança do trabalho, saúde ocupacional e consultores também atuam. O que a norma exige é <strong>conhecimento técnico</strong> do processo (mapeamento, PGR, plano de ação), não um registro específico. Se você já é psicólogo, veja o guia <a href='/nr1-para-psicologos/'>NR-1 para psicólogos</a>.</p>"
   - q: "Preciso de registro em algum conselho para ser Gestor de NR1?"
     a: "<p>Não existe um conselho ou registro obrigatório específico para a função de 'Gestor de NR1'. Determinadas entregas técnicas dentro do PGR podem exigir responsáveis habilitados em SST, mas a atuação em diagnóstico e gestão de fatores psicossociais não está restrita a um único conselho.</p>"
   - q: "Qual a forma mais rápida de me qualificar?"
@@ -37,7 +37,7 @@ Na prática, já atuam (ou estão migrando para) a área profissionais de perfis
 
 - **RH e gestão de pessoas**, que já conhecem cultura, liderança e clima.
 - **Segurança e saúde do trabalho**, que já dominam o PGR e o GRO.
-- **Psicologia organizacional**, forte no diagnóstico do fator humano.
+- **[Psicologia organizacional](/nr1-para-psicologos/)**, forte no diagnóstico do fator humano.
 - **Consultores e profissionais em transição** vindos de administração, direito, coaching e áreas correlatas, desde que se qualifiquem tecnicamente.
 
 Cada perfil chega com uma vantagem e uma lacuna. O RH conhece pessoas, mas às vezes falha no jurídico; o técnico de segurança domina o PGR, mas pode patinar na parte comportamental. A boa formação **fecha essas lacunas**.

@@ -83,6 +83,7 @@ const GO_PAGINAS: Record<string, string> = {
   '/aep-avaliacao-ergonomica-preliminar/': 'aep',
   '/o-que-e-nr-1/': 'onr1',
   '/nr-1-saude-mental-no-trabalho/': 'saudemental',
+  '/nr1-para-psicologos/': 'psicologo',
 };
 
 // Livro "Dá um Tempo!" (Izabella Camargo), produto de apoio na Shopee (link autorizado pelo Michel em 10/11/2026). O card entra pelo

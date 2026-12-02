@@ -1,0 +1,503 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../layouts/Base.astro';
+import CTA from '../components/CTA.astro';
+import TOC from '../components/TOC.astro';
+import FAQ from '../components/FAQ.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import BannerImersao from '../components/BannerImersao.astro';
+import CardLivro from '../components/CardLivro.astro';
+import EditorialFigure from '../components/EditorialFigure.astro';
+import {
+  articleSchema,
+  faqSchema,
+  breadcrumbSchema,
+  howToSchema,
+  ENTITIES,
+  type FaqItem,
+} from '../data/schema';
+
+/**
+ * NR-1 para psicologos (como atuar, salario e curso). Pagina nova aprovada pelo Michel em 02/12/2026 ("Aprovar tudo": M1 a M7 e todas as ligacoes).
+ * Texto: rascunho aprovado (rascunhos/psicologo-e-nr1.md), convertido por script em 02/12/2026 (o texto nao foi reescrito a mao; so as tags [Mn] sairam).
+ * Fatos so de fonte oficial lida em 02/12/2026 (e em 17/11/2026 para a NR-1, o MTE e o CFP), com as fontes no fim da pagina.
+ * Os 4 botoes da Formacao passam pelo CTA.astro (/go/formacao-gestor-nr1/?s=psicologo_<posicao>; codigo `psicologo` em GO_PAGINAS):
+ * atuar, preparar, curso e fecho. Banner da Imersao e card do livro (slug livro-da-um-tempo-psicologo) depois do H2 do salario (meio da pagina).
+ * As 4 figuras (EditorialFigure) so aparecem no build se o arquivo existir em public/images/editorial/: sem o arquivo, a pagina sai sem a figura e o texto dos blocos 1:1 segue como paragrafos comuns (D4).
+ * Imagem de compartilhamento: public/images/og-nr1-para-psicologos.jpg (1200x630, corte central da imagem 1). Enquanto o arquivo nao existir, `imagemOg` cai na padrao (/og-default.png);
+ * assim que o arquivo for salvo, o build seguinte passa a usa-lo (og:image, twitter:image e image do Article). Nao tirar na regeracao.
+ * A figura 1 (capa) leva a prop `prioridade` (loading eager + fetchpriority high); as outras 3 seguem lazy.
+ * HowTo: os 6 passos saem da lista numerada do H2 "Como se preparar para atuar com a NR-1?" (texto visivel). Sem Review e sem AggregateRating.
+ * Sem card na home e sem NAV/Footer (decisao M6/A6). Nao mencionar a data da Imersao no corpo.
+ */
+const title = "NR-1 para Psicólogos: Como Atuar, Salário e Curso [2026]";
+const description =
+  "NR-1 para psicólogos: o que o MTE e o CFP dizem, onde a psicologia entra no PGR, salário com fonte, tipos de curso e como se preparar para atuar.";
+const path_ = '/nr1-para-psicologos/';
+// Imagem de compartilhamento: so usa o arquivo proprio quando ele existe (senao cai na padrao do Base). Nome novo = cache de 1 ano sem problema.
+const OG_PROPRIA = '/images/og-nr1-para-psicologos.jpg';
+const imagemOg = fs.existsSync(path.join(process.cwd(), 'public', OG_PROPRIA.replace(/^\//, ''))) ? OG_PROPRIA : '/og-default.png';
+
+// Data propria da pagina (nao usa SITE.updatedLabel: o "Atualizado em" global fica em Julho/2026 de proposito).
+const DATA_PAGINA = '02/12/2026';
+const DATA_ISO = '2026-12-02';
+const ROTULO_PAGINA = 'Dezembro/2026';
+
+const toc = [
+  {
+    "id": "o-que-muda",
+    "label": "O que muda para o psicólogo com a NR-1?"
+  },
+  {
+    "id": "pode-avaliar",
+    "label": "O psicólogo pode fazer a avaliação de riscos psicossociais da NR-1?"
+  },
+  {
+    "id": "privativo",
+    "label": "O que é privativo do psicólogo na NR-1 e o que não é?"
+  },
+  {
+    "id": "etapas",
+    "label": "Onde o psicólogo entra no PGR, etapa por etapa?"
+  },
+  {
+    "id": "como-atuar",
+    "label": "Como o psicólogo pode atuar na NR-1?"
+  },
+  {
+    "id": "salario",
+    "label": "Quanto ganha um psicólogo organizacional que atua com a NR-1?"
+  },
+  {
+    "id": "preparar",
+    "label": "Como se preparar para atuar com a NR-1?"
+  },
+  {
+    "id": "pos-graduacao",
+    "label": "Preciso de pós-graduação para atuar com a NR-1?"
+  },
+  {
+    "id": "tipos-de-curso",
+    "label": "Quais tipos de curso de NR-1 existem para psicólogos?"
+  },
+  {
+    "id": "curso-gratuito",
+    "label": "Onde encontrar um curso gratuito de NR-1 para psicólogos?"
+  },
+  {
+    "id": "valor-do-curso",
+    "label": "Qual o valor de um curso de NR-1?"
+  },
+  {
+    "id": "qual-curso",
+    "label": "Qual curso de NR-1 escolher sendo psicólogo?"
+  },
+  {
+    "id": "faq",
+    "label": "Perguntas frequentes sobre NR-1 para psicólogos"
+  },
+  {
+    "id": "proximo-passo",
+    "label": "Da psicologia ao PGR: o próximo passo"
+  },
+  {
+    "id": "fontes",
+    "label": "Fontes"
+  }
+];
+
+const faqItems: FaqItem[] = [
+  {
+    "q": "O psicólogo precisa de curso específico para atuar com a NR-1?",
+    "a": "<p>Não há exigência legal de um curso específico. Segundo o MTE, a empresa designa quem tem conhecimento técnico adequado (pergunta 7). Um curso focado na norma é o caminho mais direto para chegar a esse conhecimento e mostrar preparo.</p>"
+  },
+  {
+    "q": "A avaliação de riscos psicossociais da NR-1 é só do psicólogo?",
+    "a": "<p>Não. Segundo o MTE, a NR-1 e a NR-17 não definem, de forma geral, uma categoria exclusiva, e o trabalho pode ser multiprofissional. O psicólogo tem papel próprio na equipe, e a avaliação psicológica, quando necessária, é privativa dele, segundo o CFP.</p>"
+  },
+  {
+    "q": "Psicólogo pode aplicar questionário na NR-1?",
+    "a": "<p>Pode, mas, segundo o MTE, o questionário não é obrigatório e, sozinho, não basta: integra a AEP ou o inventário (perguntas 8 e 10). Testes psicológicos são privativos do psicólogo (CFP, Resolução 31/2022), e a Resolução 14/2023 pede instrumentos com evidências de validade e confiabilidade.</p>"
+  },
+  {
+    "q": "A NR-1 pede diagnóstico ou laudo de cada trabalhador?",
+    "a": "<p>Não. Segundo o MTE, o processo é preventivo, olha as causas na organização do trabalho e não é rastreamento clínico individual (pergunta 6). A norma pede o inventário de riscos, o documento de critérios e o plano de ação, sob a responsabilidade da empresa.</p>"
+  },
+  {
+    "q": "Quanto ganha um psicólogo organizacional?",
+    "a": "<p>Com carteira assinada, a mediana é de R$ 3.701 e a média de R$ 4.173 por mês (CBO 2515-40, jornada média de 38 horas), segundo o Salário.com.br, com dados do Novo CAGED lidos em 02/12/2026. É salário base, sem bônus, comissões nem horas extras.</p>"
+  },
+  {
+    "q": "Posso atuar com a NR-1 sem ser empregado de uma empresa?",
+    "a": "<p>Pode, como consultor: você atende empresas com escopo, proposta e contrato, e a empresa segue responsável pelo PGR (MTE, pergunta 7). O guia de <a href=\"/consultoria-de-nr1/\">consultoria de NR1</a> mostra como montar a proposta, precificar e cuidar dos dados.</p>"
+  },
+  {
+    "q": "A Formação Gestor de NR1 serve para psicólogos?",
+    "a": "<p>Serve. A Formação é aberta a qualquer profissional que queira atuar com a NR-1 e traz o que o psicólogo soma à sua base: GRO na prática, riscos psicossociais, aspectos jurídicos e custos evitados, com certificado de extensão universitária da Faculdade Focus.</p>"
+  }
+];
+
+// HowTo: os 6 passos da lista numerada do H2 "Como se preparar para atuar com a NR-1?" (texto visivel na pagina).
+const passos: [string, string][] = [
+  [
+    "Estude a norma na fonte",
+    "Estude a norma na fonte: o capítulo 1.5 da NR-1, o Manual do GRO/PGR (2026), o Guia sobre os fatores de riscos psicossociais (2025) e as Perguntas e Respostas do MTE."
+  ],
+  [
+    "Domine o ciclo do GRO",
+    "Domine o ciclo do GRO: identificar perigos, avaliar riscos, registrar no inventário, montar o plano de ação e acompanhar."
+  ],
+  [
+    "Ajuste o foco",
+    "Ajuste o foco: o objeto é a organização do trabalho, não o diagnóstico de pessoas (MTE, pergunta 6)."
+  ],
+  [
+    "Revise ética, sigilo e LGPD",
+    "Revise ética, sigilo e LGPD: dado de saúde é sensível; garanta anonimato e entregue resultados agregados."
+  ],
+  [
+    "Treine o trabalho em equipe",
+    "Treine o trabalho em equipe: aprenda a linguagem de SST, RH e direção."
+  ],
+  [
+    "Monte a sua oferta",
+    "Monte a sua oferta: um portfólio com o que você já faz bem, como devolutivas, oficinas e capacitação de líderes."
+  ]
+];
+
+const schemas = [
+  articleSchema({
+    headline: "NR-1 para psicólogos: como atuar com riscos psicossociais, salário e curso",
+    description,
+    url: path_,
+    image: imagemOg,
+    datePublished: DATA_ISO,
+    dateModified: DATA_ISO,
+    about: ENTITIES.riscosPsicossociais,
+    keywords: [
+      'nr1 para psicólogos',
+      'curso nr1 para psicólogos',
+      'nr1 psicologia',
+      'psicólogo organizacional nr1',
+      'salário psicólogo organizacional',
+      'avaliação de riscos psicossociais psicólogo',
+      'resolução cfp 14/2023',
+    ],
+  }),
+  howToSchema(
+    'Como se preparar para atuar com a NR-1 sendo psicólogo',
+    passos,
+    'Seis passos para o psicólogo se preparar para atuar com a NR-1: da leitura das fontes oficiais à montagem da própria oferta.'
+  ),
+  faqSchema(faqItems),
+  breadcrumbSchema([['Início', '/'], ['NR-1 para psicólogos', path_]]),
+];
+---
+<Base title={title} description={description} schemas={schemas} ogType="article" ogImage={imagemOg}>
+  <div class="page-hero">
+    <div class="container">
+      <p class="kicker">Guia · Atualizado em {ROTULO_PAGINA}</p>
+      <h1>NR-1 para psicólogos: como atuar com riscos psicossociais, salário e curso</h1>
+    </div>
+  </div>
+
+  <article class="container article">
+    <Breadcrumbs crumbs={[['Início', '/'], ['NR-1 para psicólogos', path_]]} />
+    <div class="article-meta">
+      <span class="updated-badge">Atualizado em {DATA_PAGINA}</span>
+      <span>Conteúdo informativo · fontes oficiais</span>
+    </div>
+
+    <div class="fact-box" id="resposta-rapida">
+    <p><strong>Resposta rápida:</strong> o psicólogo pode atuar na gestão dos riscos psicossociais que a NR-1 exige no PGR. Segundo o MTE, a norma não reserva essa avaliação a uma categoria: a empresa designa quem tem conhecimento técnico adequado, e a equipe pode ser multiprofissional. A avaliação psicológica, quando necessária, é privativa do psicólogo, segundo o CFP.</p>
+    </div>
+
+    <div class="fact-box" id="destaques">
+    <h3>Destaques</h3>
+    <ul class="checks">
+      <li>✔ O que o MTE e o CFP dizem sobre o seu papel, com a fonte de cada regra</li>
+      <li>✔ Onde a psicologia entra nas 7 etapas do PGR</li>
+      <li>✔ Salário com fonte e data</li>
+      <li>✔ Os 4 tipos de curso de NR-1, lado a lado</li>
+      <li>✔ Um roteiro de 6 passos para se preparar</li>
+      <li>✔ A Formação Gestor de NR1, da Izabella Camargo, em detalhe</li>
+    </ul>
+    </div>
+
+    <div class="table-wrap">
+    <table>
+    <thead>
+    <tr><th>Item</th><th>O que vale</th><th>Fonte</th></tr>
+    </thead>
+    <tbody>
+    <tr><td>NR-1 e riscos psicossociais</td><td>Em vigor desde 26/05/2026, no GRO e no PGR</td><td>NR-1, capítulo 1.5</td></tr>
+    <tr><td>Quem avalia os riscos</td><td>Nenhuma categoria exclusiva: a empresa designa responsável ou equipe com conhecimento técnico adequado</td><td>MTE, pergunta 7</td></tr>
+    <tr><td>Privativo do psicólogo</td><td>Avaliação psicológica, quando necessária, e uso profissional de testes psicológicos</td><td>Lei 4.119/1962; CFP</td></tr>
+    <tr><td>Foco do processo</td><td>A organização do trabalho, não o diagnóstico de cada pessoa</td><td>MTE, pergunta 6</td></tr>
+    <tr><td>Salário do psicólogo organizacional (CLT, base)</td><td>Mediana de R$ 3.701 e média de R$ 4.173 por mês</td><td>Salário.com.br (Novo CAGED), lido em 02/12/2026</td></tr>
+    <tr><td>Curso recomendado</td><td>Formação Gestor de NR1, da Izabella Camargo: 12 módulos, 12 encontros ao vivo e certificado de extensão</td><td>Página oficial, lida em 02/12/2026</td></tr>
+    </tbody>
+    </table>
+    </div>
+
+    <TOC items={toc} />
+
+    <EditorialFigure file="nr1-para-psicologos-1-observacao-atelie.webp" alt="Profissional de costas, com caderno fechado na mão, observa o trabalho num ateliê de costura com fileiras de máquinas e rolos de tecido." caption="Imagem ilustrativa" formato="16x9" prioridade />
+
+    <h2 id="o-que-muda">O que muda para o psicólogo com a NR-1?</h2>
+
+    <p>Desde 26/05/2026, a NR-1 manda as empresas incluírem os fatores de risco psicossociais relacionados ao trabalho no Gerenciamento de Riscos Ocupacionais (GRO), com registro no Programa de Gerenciamento de Riscos (PGR). Para o psicólogo, isso transforma em obrigação das empresas um tema que é o centro da psicologia organizacional e do trabalho.</p>
+
+    <p>Na prática, a empresa identifica os perigos psicossociais pela <a href="/aep-avaliacao-ergonomica-preliminar/">Avaliação Ergonômica Preliminar (AEP)</a>, avalia os riscos, registra o inventário e monta o plano de ação (<a href="/gro-e-pgr-o-que-e/">GRO e PGR explicados</a>). Metas, ritmo, jornada, autonomia, liderança e relações entram no radar: é aí que a psicologia sabe olhar.</p>
+
+    <p>A fiscalização começou orientando, com dupla visita (MTE, pergunta 20), e o STF suspendeu temporariamente as multas e outras sanções dos itens psicossociais (ADPF 1316), suspensão prorrogada em decisão noticiada em 24/09/2026. As diretrizes gerais da norma continuam válidas e devem ser observadas. A linha do tempo está na <a href="/nr-1-atualizada-2026/">NR-1 atualizada</a>, e a visão geral, em <a href="/o-que-e-nr-1/">o que é a NR-1</a>.</p>
+
+    <h2 id="pode-avaliar">O psicólogo pode fazer a avaliação de riscos psicossociais da NR-1?</h2>
+
+    <p>Pode. Segundo o Ministério do Trabalho e Emprego (MTE), a NR-1 e a NR-17 não estabelecem, de forma geral, um profissional específico ou uma categoria exclusiva para identificar perigos e avaliar riscos, incluindo os psicossociais (Perguntas e Respostas, pergunta 7). A organização designa responsável ou equipe com conhecimento técnico adequado, e o trabalho pode envolver equipe multiprofissional.</p>
+
+    <EditorialFigure file="nr1-para-psicologos-2-equipe-multiprofissional.webp" alt="Três profissionais de costas seguem lado a lado por um corredor largo de uma fábrica: uma técnica de segurança de capacete, um homem em cadeira de rodas e um rapaz de blazer cinza." caption="Imagem ilustrativa" formato="1x1" lado="direita">
+      <p>O Conselho Federal de Psicologia (CFP) regulamentou esse campo antes mesmo da atualização da norma. A Resolução CFP nº 14/2023 trata da atuação da psicóloga e do psicólogo na avaliação de riscos psicossociais relacionados ao trabalho, feita individualmente ou como integrante de uma equipe multiprofissional ou intersetorial (art. 3º).</p>
+
+      <p>Em nota pública de 14/04/2025, o CFP reafirmou a indispensabilidade da participação dos psicólogos organizacionais e do trabalho nas equipes multiprofissionais. É a posição do conselho; a regra do MTE é a da pergunta 7.</p>
+    </EditorialFigure>
+
+    <p>As duas fontes se completam: o MTE abre a porta a vários perfis, e o CFP organiza como o psicólogo atua, sozinho ou em equipe com segurança do trabalho, RH e liderança. Para colegas de outras áreas, há o guia <a href="/blog/como-atuar-com-nr1-sem-diploma/">como atuar com NR-1 sem diploma específico</a>.</p>
+
+    <h2 id="privativo">O que é privativo do psicólogo na NR-1 e o que não é?</h2>
+
+    <p>Privativos do psicólogo são a avaliação psicológica, quando necessária, e o uso profissional de testes psicológicos, segundo o CFP e a Lei 4.119/1962. Já a identificação de perigos e a avaliação de riscos psicossociais do GRO não são exclusivas de nenhuma categoria, segundo o MTE. Conhecer essa linha dá segurança ao seu trabalho.</p>
+
+    <div class="table-wrap">
+    <table>
+    <thead>
+    <tr><th>Atividade</th><th>O que vale</th><th>Fonte</th></tr>
+    </thead>
+    <tbody>
+    <tr><td>Identificar perigos e avaliar riscos psicossociais no GRO</td><td>Responsável ou equipe designada pela empresa; pode ser multiprofissional</td><td>MTE, pergunta 7</td></tr>
+    <tr><td>Atuação do psicólogo nessa avaliação</td><td>Individualmente ou em equipe multiprofissional ou intersetorial</td><td>CFP, Resolução 14/2023, art. 3º</td></tr>
+    <tr><td>Avaliação psicológica, quando necessária</td><td>Privativa do psicólogo</td><td>Lei 4.119/1962; CFP, Resolução 14/2023 comentada</td></tr>
+    <tr><td>Uso profissional de testes psicológicos</td><td>Privativo do psicólogo</td><td>CFP, Resolução 31/2022</td></tr>
+    <tr><td>Questionários sobre o trabalho</td><td>Não são obrigatórios e, sozinhos, não bastam</td><td>MTE, perguntas 8 e 10</td></tr>
+    </tbody>
+    </table>
+    </div>
+
+    <p>Na versão comentada da Resolução 14/2023 (2025), o CFP afirma que a avaliação de riscos psicossociais não se reduz à avaliação psicológica individual. O MTE vai na mesma direção: o processo é preventivo, olha as causas na organização do trabalho e não é rastreamento clínico individual (pergunta 6).</p>
+
+    <p>Ao usar um instrumento, a Resolução 14/2023 pede técnicas com evidências de validade e confiabilidade (art. 4º, parágrafo único). Mais sobre quem presta o serviço no guia de <a href="/consultoria-de-nr1/#quem-pode">consultoria de NR1</a>.</p>
+
+    <h2 id="etapas">Onde o psicólogo entra no PGR, etapa por etapa?</h2>
+
+    <p>Em todas as sete etapas do mapeamento, com mais força no diagnóstico, na leitura dos achados e no plano de ação. A responsabilidade legal pelo PGR continua da organização (MTE, pergunta 7); o psicólogo contribui com método para olhar o trabalho real e transformar o que foi ouvido em medidas.</p>
+
+    <div class="table-wrap">
+    <table>
+    <thead>
+    <tr><th>Etapa</th><th>Onde a psicologia contribui</th><th>Base</th></tr>
+    </thead>
+    <tbody>
+    <tr><td>1. Preparar</td><td>Definir as unidades de avaliação, comunicar o processo e combinar sigilo e anonimato</td><td>Guia do MTE; perguntas 7 e 11</td></tr>
+    <tr><td>2. Levantar o cenário</td><td>Ler, com SST e RH, os dados coletivos, como afastamentos e análises anteriores</td><td>Guia do MTE</td></tr>
+    <tr><td>3. Identificar os perigos</td><td>Observar o trabalho real, conduzir entrevistas, grupos e oficinas; questionário quando fizer sentido</td><td>NR-1, 1.5.4.3.1; perguntas 8, 10 e 11; CFP, Resolução 14/2023</td></tr>
+    <tr><td>4. Avaliar e classificar</td><td>Interpretar os achados à luz da organização do trabalho, com os critérios da empresa</td><td>NR-1, 1.5.4.4.2 a 1.5.4.4.5.3</td></tr>
+    <tr><td>5. Registrar no inventário</td><td>Descrever fatores e grupos expostos, sem dado individual de saúde</td><td>NR-1, 1.5.7.3; pergunta 6</td></tr>
+    <tr><td>6. Montar o plano de ação</td><td>Propor medidas na organização do trabalho, com prioridade, responsáveis e prazos</td><td>NR-1, 1.5.5.2</td></tr>
+    <tr><td>7. Acompanhar e revisar</td><td>Ouvir os trabalhadores, dar devolutivas, capacitar lideranças e revisar</td><td>NR-1, 1.5.5.3 e 1.5.4.4.6</td></tr>
+    </tbody>
+    </table>
+    </div>
+
+    <EditorialFigure file="nr1-para-psicologos-3-etapas-pgr.webp" alt="Ilustração em estilo de mapa de metrô: uma linha azul-marinho com sete estações e uma linha verde que corre ao lado dela, representando a contribuição da psicologia em cada etapa do PGR." caption="Onde a psicologia entra no caminho do PGR, da preparação ao acompanhamento." formato="16x9" />
+
+    <p>O passo a passo completo, com o que a NR-1 pede em cada etapa, está no guia de <a href="/mapeamento-de-riscos-psicossociais/">mapeamento de riscos psicossociais</a>. Para a observação em campo, a <a href="/riscos-psicossociais-exemplos/">lista de fatores de risco psicossociais com exemplos</a> serve de roteiro.</p>
+
+    <h2 id="como-atuar">Como o psicólogo pode atuar na NR-1?</h2>
+
+    <p>Por quatro caminhos principais: dentro da empresa, como consultor, como parte de uma equipe multiprofissional montada para o projeto e na educação de lideranças. Os formatos se combinam ao longo da carreira, e o ponto em comum é dominar a norma e o método do GRO, além da psicologia.</p>
+
+    <ol>
+      <li><strong>Dentro da empresa (CLT):</strong> em RH, saúde ocupacional ou junto ao SESMT, conduzindo o mapeamento e acompanhando o plano de ação.</li>
+      <li><strong>Consultoria própria:</strong> você atende empresas com escopo, proposta e contrato. O guia de <a href="/consultoria-de-nr1/">consultoria de NR1</a> mostra como <a href="/consultoria-de-nr1/#proposta">montar a proposta</a>, <a href="/consultoria-de-nr1/#precificar">precificar</a> e <a href="/consultoria-de-nr1/#dados">cuidar dos dados</a>.</li>
+      <li><strong>Equipe multiprofissional:</strong> ao lado de segurança do trabalho, medicina do trabalho, ergonomia e RH, como preveem o MTE (pergunta 7) e o CFP (Resolução 14/2023).</li>
+      <li><strong>Educação e liderança:</strong> capacitação de gestores, oficinas, rodas de conversa e devolutivas.</li>
+    </ol>
+
+    <p>O papel tem nome no mercado: <a href="/blog/gestor-de-nr1-o-que-faz/">Gestor de NR1</a>, quem faz a norma sair do papel. Para o psicólogo, é somar a base jurídica, o GRO na prática e a linguagem de negócio ao que você já domina.</p>
+
+    <CTA text="Quer aprender o método completo do PGR psicossocial? Conheça a Formação Gestor de NR1 →" pos="atuar" />
+
+    <h2 id="salario">Quanto ganha um psicólogo organizacional que atua com a NR-1?</h2>
+
+    <p>O psicólogo organizacional e do trabalho com carteira assinada (CBO 2515-40) tem salário mediano de R$ 3.701 e médio de R$ 4.173 por mês, com jornada média de 38 horas semanais, segundo o portal Salário.com.br, com dados do Novo CAGED atualizados em 05/11/2026 e lidos em 02/12/2026.</p>
+
+    <p>Como ler o número: é o salário base registrado em carteira, sem bônus, comissões ou horas extras, nos últimos 12 meses (outubro de 2025 a setembro de 2026), com 2.042 profissionais na amostra. Na mesma fonte, a faixa vai de R$ 3.243 (piso) a R$ 6.221 (teto), e os valores mudam a cada atualização. Não há uma ocupação oficial chamada "psicólogo de NR-1": a referência mais próxima é esta.</p>
+
+    <p>O CFP defende o Projeto de Lei 3.086/2024, que propõe piso salarial mensal de R$ 4.750 para jornada de até 30 horas semanais e está em tramitação na Comissão de Assuntos Econômicos do Senado (notícia do CFP de 01/10/2026). É proposta em discussão, não lei em vigor.</p>
+
+    <p>Na consultoria, o valor depende do escopo; o método está no guia de <a href="/consultoria-de-nr1/#precificar">consultoria de NR1</a>. Para a visão de carreira, veja <a href="/blog/quanto-ganha-consultor-nr1/">quanto ganha um consultor de NR1</a>.</p>
+
+    <BannerImersao />
+    <CardLivro />
+
+    <h2 id="preparar">Como se preparar para atuar com a NR-1?</h2>
+
+    <p>Comece pelas fontes oficiais, que são públicas, aprenda o método do GRO do início ao fim e ajuste o olhar do atendimento individual para a organização do trabalho. Assim você chega à empresa falando a língua da norma. Seis passos organizam o caminho:</p>
+
+    <ol>
+      <li><strong>Estude a norma na fonte:</strong> o capítulo 1.5 da NR-1, o Manual do GRO/PGR (2026), o Guia sobre os fatores de riscos psicossociais (2025) e as Perguntas e Respostas do MTE.</li>
+      <li><strong>Domine o ciclo do GRO:</strong> identificar perigos, avaliar riscos, registrar no inventário, montar o plano de ação e acompanhar.</li>
+      <li><strong>Ajuste o foco:</strong> o objeto é a organização do trabalho, não o diagnóstico de pessoas (MTE, pergunta 6).</li>
+      <li><strong>Revise ética, sigilo e LGPD:</strong> dado de saúde é sensível; garanta anonimato e entregue resultados agregados.</li>
+      <li><strong>Treine o trabalho em equipe:</strong> aprenda a linguagem de SST, RH e direção.</li>
+      <li><strong>Monte a sua oferta:</strong> um portfólio com o que você já faz bem, como devolutivas, oficinas e capacitação de líderes.</li>
+    </ol>
+
+    <EditorialFigure file="nr1-para-psicologos-4-bancada-estudo.webp" alt="Bancada de estudo de pé junto à janela, com fichário aberto, livros de lombada lisa, fones de ouvido, garrafa de água e uma suculenta, sob a luz do amanhecer." caption="Imagem ilustrativa" formato="1x1" lado="esquerda">
+      <p>Para quem prefere vídeo, a live da Izabella Camargo <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bm8jcIQ6Hys">Como atuar com a NR1, independentemente do diploma ou da experiência</a> está no canal dela no YouTube.</p>
+    </EditorialFigure>
+
+    <CTA text="Estude a NR-1 com a Izabella Camargo, passo a passo, na Formação Gestor de NR1 →" pos="preparar" />
+
+    <h2 id="pos-graduacao">Preciso de pós-graduação para atuar com a NR-1?</h2>
+
+    <p>Não é exigência da norma. Segundo o MTE, a NR-1 e a NR-17 não definem, de forma geral, um profissional ou uma categoria específica: o que se pede é conhecimento técnico adequado (pergunta 7). A pós-graduação em psicologia organizacional ou em riscos psicossociais é um caminho de aprofundamento, não um pré-requisito legal.</p>
+
+    <p>No dia a dia, o que pesa é aplicar o método, do diagnóstico ao plano de ação. Por isso, um curso focado na prática da norma pode vir antes, ou ao lado, de uma especialização.</p>
+
+    <h2 id="tipos-de-curso">Quais tipos de curso de NR-1 existem para psicólogos?</h2>
+
+    <p>Há quatro tipos principais: o curso gratuito introdutório, o curso livre ou de extensão curto, a pós-graduação e a formação prática completa. Eles mudam na carga horária, no formato e no objetivo. A tabela traz um exemplo de cada, com a página oficial lida em 02/12/2026.</p>
+
+    <div class="table-wrap">
+    <table>
+    <thead>
+    <tr><th>Tipo</th><th>Exemplo</th><th>Carga horária</th><th>Formato</th><th>Para quem serve</th></tr>
+    </thead>
+    <tbody>
+    <tr><td>Gratuito introdutório</td><td>"NR-1 e riscos psicossociais", SEST SENAT</td><td>20 horas</td><td>A distância, gratuito, com certificado</td><td>Primeiro contato com a norma</td></tr>
+    <tr><td>Livre ou de extensão curto</td><td>"Qualidade de Vida e Fatores Psicossociais: Fundamentos e Práticas para a NR1", FIA</td><td>12 horas</td><td>A distância, com aulas ao vivo</td><td>Atualização nos fundamentos</td></tr>
+    <tr><td>Pós-graduação</td><td>"Gestão e Auditoria de Riscos Ocupacionais Psicossociais segundo a NR-1/MTE", Uninter</td><td>360 horas, em 6 meses</td><td>A distância, lato sensu</td><td>Aprofundamento acadêmico</td></tr>
+    <tr><td>Formação prática (recomendada)</td><td>Formação Gestor de NR1, Izabella Camargo</td><td>12 módulos, 65 aulas e 12 encontros ao vivo</td><td>Online, gravado e ao vivo, com certificado de extensão</td><td>Aplicar o GRO psicossocial do diagnóstico ao plano de ação</td></tr>
+    </tbody>
+    </table>
+    </div>
+
+    <p>Os tipos se completam: o introdutório ajuda a decidir, a pós aprofunda a teoria e a formação prática leva o método para as empresas. Na escolha, olhe o módulo de riscos psicossociais, o GRO na prática, a base jurídica, o certificado e o suporte, com foco organizacional e respeito às resoluções do CFP.</p>
+
+    <h2 id="curso-gratuito">Onde encontrar um curso gratuito de NR-1 para psicólogos?</h2>
+
+    <p>No SEST SENAT, que oferece o curso livre "NR-1 e riscos psicossociais", com 20 horas, a distância, gratuito e com certificado (página lida em 02/12/2026). Na CANPAT 2026, o MTE também divulgou um curso sobre riscos psicossociais na plataforma da Escola Nacional da Inspeção do Trabalho (ENIT), a distância e com certificado.</p>
+
+    <p>Também são de acesso público, no gov.br, o Manual do GRO/PGR, o Guia sobre os fatores de riscos psicossociais e as Perguntas e Respostas do MTE. Para conduzir um projeto inteiro, o passo seguinte é uma formação prática.</p>
+
+    <h2 id="valor-do-curso">Qual o valor de um curso de NR-1?</h2>
+
+    <p>Vai do gratuito, nos cursos introdutórios, ao valor de uma pós-graduação, que varia conforme a instituição e as condições de pagamento. A Formação Gestor de NR1 sai por R$ 2.197 à vista (de R$ 3.497) ou em 12 vezes de R$ 220,58, segundo a página oficial em 02/12/2026; confira o valor do dia na oferta.</p>
+
+    <p>Para comparar, olhe o que vem junto: a Formação inclui 12 módulos gravados com 65 aulas, 12 encontros ao vivo, 1 ano de acesso, certificado de extensão universitária da Faculdade Focus e garantia de 7 dias.</p>
+
+    <h2 id="qual-curso">Qual curso de NR-1 escolher sendo psicólogo?</h2>
+
+    <p>Para aplicar a NR-1 em empresas, a nossa recomendação é a Formação Gestor de NR1, da Izabella Camargo. Ela cobre o ciclo do GRO aplicado aos riscos psicossociais e soma à sua bagagem de psicologia aspectos jurídicos, custos evitados e comunicação com quem decide. É aberta a qualquer profissional que queira atuar com a NR-1.</p>
+
+    <p>Os 12 módulos, segundo a página oficial: Produtividade sustentável, Aspectos jurídicos, Comunicação assertiva, GRO na prática, Custos evitados, Riscos psicossociais, Saúde mental na prática, EPIs da saúde mental, Pensamento sistêmico, Endividamento como fator de risco, Cultura organizacional e Segurança psicológica.</p>
+
+    <p>A Formação é ideal para você se:</p>
+
+    <ul>
+      <li>quer aplicar o GRO aos riscos psicossociais, do diagnóstico ao plano de ação;</li>
+      <li>quer somar base jurídica e linguagem de negócio à psicologia;</li>
+      <li>gosta de encontros ao vivo, além das aulas gravadas;</li>
+      <li>quer um certificado de extensão universitária no portfólio.</li>
+    </ul>
+
+    <p>O certificado sai depois de 75% das aulas, e o acesso é imediato. A análise módulo a módulo está no <a href="/formacao-gestor-de-nr1-izabella-camargo-review/">review da Formação Gestor de NR1</a>.</p>
+
+    <CTA text="Ver a Formação Gestor de NR1 na página oficial →" pos="curso" />
+
+    <FAQ items={faqItems} heading="Perguntas frequentes sobre NR-1 para psicólogos" />
+
+    <div class="hub-card primary fecho" id="proximo-passo">
+    <h2>Da psicologia ao PGR: o próximo passo</h2>
+    <p>Você já sabe ouvir, observar e ler grupos. Com a norma e o método do GRO, isso vira um serviço de que as empresas precisam agora.</p>
+      <CTA text="Comece pela Formação Gestor de NR1 →" pos="fecho" />
+    </div>
+
+    <p class="nota-fonte"><small>Conteúdo informativo, com base em documentos oficiais e páginas lidas em 02/12/2026. Não substitui consultoria jurídica, contábil ou de segurança do trabalho.</small></p>
+
+    <p><strong>Apoio emocional:</strong> se você, um colega ou alguém da equipe que você atende precisar conversar, o CVV atende pelo telefone 188, 24 horas por dia e sem custo de ligação.</p>
+
+    <RelatedLinks
+          links={[
+            { href: '/mapeamento-de-riscos-psicossociais/', label: 'Mapeamento de riscos psicossociais: passo a passo (NR-1)' },
+            { href: '/consultoria-de-nr1/', label: 'Consultoria de NR1: como começar, propor e precificar' },
+            { href: '/blog/gestor-de-nr1-o-que-faz/', label: 'Gestor de NR1: o que faz e como se tornar um' },
+            { href: '/formacao-gestor-de-nr1-izabella-camargo-review/', label: 'Review completo da Formação Gestor de NR1' },
+            { href: '/blog/como-atuar-com-nr1-sem-diploma/', label: 'Como atuar com NR-1 sem diploma específico' },
+            { href: '/gro-e-pgr-o-que-e/', label: 'GRO e PGR: o que são e qual a diferença' },
+          ]}
+        />
+
+    <h2 id="fontes">Fontes</h2>
+    <ul class="fontes">
+      <li>Ministério do Trabalho e Emprego. <em>NR-1, capítulo 1.5, texto consolidado</em> (itens 1.5.4.3.1, 1.5.4.4.2 a 1.5.4.4.5.3, 1.5.4.4.6, 1.5.5.2, 1.5.5.3 e 1.5.7.3). gov.br, lido em 17/11/2026.</li>
+      <li>Ministério do Trabalho e Emprego, CGNOR/DSST/SIT. <em>Perguntas e Respostas sobre o Capítulo 1.5 da NR-1 (GRO/PGR)</em>, 1ª rodada, 30/04/2026 (perguntas 6, 7, 8, 10, 11 e 20). <a target="_blank" rel="noopener" href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/manuais-e-publicacoes/2026/perguntas-e-respostas-gro-pgr-maio-2026">https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/manuais-e-publicacoes/2026/perguntas-e-respostas-gro-pgr-maio-2026</a>, lido em 02/12/2026.</li>
+      <li>Ministério do Trabalho e Emprego. <em>Manual do GRO/PGR</em> (2026) e <em>Guia de informações sobre os fatores de riscos psicossociais relacionados ao trabalho</em> (2025). gov.br, lidos em 17/11/2026.</li>
+      <li>Ministério do Trabalho e Emprego. "MTE lança CANPAT 2026 com foco na prevenção de riscos psicossociais no trabalho", notícia de 07/04/2026 (atualizada em 04/11/2026). gov.br, lida em 02/12/2026.</li>
+      <li>Supremo Tribunal Federal. ADPF 1316: decisão de 25/06/2026 e prorrogação noticiada em 24/09/2026. noticias.stf.jus.br, lidas em 19/11/2026.</li>
+      <li>Conselho Federal de Psicologia. <em>Resolução CFP nº 14, de 28/06/2023</em> (DOU de 30/06/2023), lida na íntegra em 17/11/2026, e <em>Resolução nº 14/2023 comentada</em> (2025), lida em 17/11/2026. site.cfp.org.br.</li>
+      <li>Conselho Federal de Psicologia. Nota pública de 14/04/2025 sobre a participação de psicólogas e psicólogos nas equipes multiprofissionais da NR-1. site.cfp.org.br, lida em 02/12/2026.</li>
+      <li>Conselho Federal de Psicologia. "Nova resolução do CFP destaca diretrizes para a avaliação psicológica" (Resolução CFP nº 31/2022), notícia de 21/12/2022. site.cfp.org.br, lida em 17/11/2026.</li>
+      <li>Conselho Federal de Psicologia. Notícia de 01/10/2026 sobre o PL 3.086/2024 (piso de R$ 4.750 e jornada de até 30 horas). site.cfp.org.br, lida em 02/12/2026.</li>
+      <li>Brasil. <em>Lei nº 4.119, de 27/08/1962</em>, art. 13, §1º. planalto.gov.br, lida em 17/11/2026.</li>
+      <li>Salário.com.br. "Psicólogo Organizacional" (CBO 2515-40), atualizado em 05/11/2026, dados do Novo CAGED. <a target="_blank" rel="noopener" href="https://www.salario.com.br/profissao/psicologo-organizacional-cbo-251540/">https://www.salario.com.br/profissao/psicologo-organizacional-cbo-251540/</a>, lido em 02/12/2026.</li>
+      <li>SEST SENAT. Curso "NR-1 e riscos psicossociais". <a target="_blank" rel="noopener" href="https://digital.sestsenat.org.br/cursos/nr-1-e-riscos-psicossociais">https://digital.sestsenat.org.br/cursos/nr-1-e-riscos-psicossociais</a>, lido em 02/12/2026.</li>
+      <li>FIA. Extensão EAD "Qualidade de Vida e Fatores Psicossociais: Fundamentos e Práticas para a NR1". <a target="_blank" rel="noopener" href="https://fia.com.br/extensao-ead/qualidade-de-vida-e-fatores-psicossociais-fundamentos-e-praticas-para-a-nr1/">https://fia.com.br/extensao-ead/qualidade-de-vida-e-fatores-psicossociais-fundamentos-e-praticas-para-a-nr1/</a>, lido em 02/12/2026.</li>
+      <li>Uninter. Pós-graduação "Gestão e Auditoria de Riscos Ocupacionais Psicossociais segundo a NR-1/MTE" (EAD). <a target="_blank" rel="noopener" href="https://www.uninter.com/pos-graduacao/a-distancia/gestao-e-auditoria-de-riscos-ocupacionais-psicossociais-segundo-a-nr-1-mte/">https://www.uninter.com/pos-graduacao/a-distancia/gestao-e-auditoria-de-riscos-ocupacionais-psicossociais-segundo-a-nr-1-mte/</a>, lido em 02/12/2026.</li>
+      <li>Izabella Camargo. <em>Formação Gestor de NR1</em>, página oficial (módulos, oferta, certificado, acesso e garantia). lp.camargoizabella.com.br, lida em 02/12/2026.</li>
+      <li>Izabella Camargo, canal no YouTube. "Como atuar com a NR1, independentemente do diploma ou da experiência", live de aquecimento. Título e canal conferidos em 02/12/2026.</li>
+      <li>CVV, Centro de Valorização da Vida: telefone 188, 24 horas, sem custo de ligação. <a target="_blank" rel="noopener nofollow" href="https://cvv.org.br">cvv.org.br</a>, lido em 17/11/2026.</li>
+    </ul>
+
+  </article>
+</Base>
+
+<style>
+  #resposta-rapida p {
+    margin: 0;
+  }
+  /* Listas só com ✔ (destaques): o próprio ✔ faz o papel do marcador. */
+  .checks {
+    list-style: none;
+    padding-left: 0;
+  }
+  .checks li {
+    padding-left: 1.5em;
+    text-indent: -1.5em;
+  }
+  /* Faixa final no padrão do hub-card escuro da home (mesmo estilo da página da Imersão). */
+  .fecho {
+    margin: 3rem 0 1.6rem;
+    text-align: center;
+  }
+  .fecho h2 {
+    margin-top: 0.2em;
+  }
+  .fecho p {
+    margin-inline: auto;
+  }
+  .fecho :global(.cta-wrap) {
+    margin: 1.4rem 0 0.2rem;
+  }
+  /* Fontes com URL completa: quebra o endereço longo para não gerar rolagem lateral no celular. */
+  .fontes a {
+    overflow-wrap: anywhere;
+  }
+  .nota-fonte,
+  .nota-fonte small {
+    color: var(--cinza-700);
+  }
+</style>
