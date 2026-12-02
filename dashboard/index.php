@@ -77,6 +77,7 @@ function nr1_page_label($path) {
     '/aep-avaliacao-ergonomica-preliminar/' => 'AEP',
     '/o-que-e-nr-1/' => 'O que é a NR-1',
     '/nr-1-saude-mental-no-trabalho/' => 'NR-1 e saúde mental',
+    '/nr1-para-psicologos/' => 'NR-1 para psicólogos',
     '/sobre/' => 'Sobre', '/contato/' => 'Contato', '/blog/' => 'Blog',
   ];
   $clean = strtok($path, '?');

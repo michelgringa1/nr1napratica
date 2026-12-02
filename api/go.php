@@ -31,6 +31,7 @@ $map = [
     'livro-da-um-tempo-aep' => ['https://s.shopee.com.br/2La6VnZbbe', '', ''],
     'livro-da-um-tempo-onr1' => ['https://s.shopee.com.br/8AXtSWI8qa', '', ''],
     'livro-da-um-tempo-saudemental' => ['https://s.shopee.com.br/9zzXdtFdAf', '', ''],
+    'livro-da-um-tempo-psicologo' => ['https://s.shopee.com.br/2LaKnSFpBX', '', ''],
 ];
 
 // Sinais de navegador (opcao --sinais do gerar-go.mjs; os mesmos do /ir/ do Andrea). So valores de lista fechada vao para o registro: o User-Agent
