@@ -5,7 +5,7 @@ description: "Quanto ganha um consultor de NR-1 e riscos psicossociais em 2026? 
 funnel: "MOFU"
 tag: "Carreira"
 pubDate: 2026-07-06
-updatedDate: 2026-07-10
+updatedDate: 2026-12-03
 image: "/images/editorial/consultor-nr1-ganhos.webp"
 imageAlt: "Ilustração de maleta executiva com escada ascendente de moedas e seta dourada de crescimento, representando os ganhos do consultor de NR-1"
 faq:
@@ -24,7 +24,7 @@ faq:
 O ganho depende primeiro do **formato**:
 
 - **CLT (analista/coordenador de SST ou saúde ocupacional):** a competência em riscos psicossociais é incorporada ao cargo. A remuneração acompanha a faixa da área de segurança e saúde do trabalho, com a vantagem da estabilidade e a limitação do teto do cargo.
-- **Consultor(a) autônomo(a) / PJ:** aqui está o maior potencial. Como **toda empresa com CLT** precisa se adequar, um consultor pode atender vários clientes em paralelo e precificar por projeto, o que quebra o teto salarial tradicional.
+- **Consultor(a) autônomo(a) / PJ:** o trabalho é organizado por projeto. Como **toda empresa com CLT** precisa se adequar, um consultor pode atender vários clientes em paralelo e precificar cada projeto pelo escopo.
 
 ## O que compõe a receita de um consultor
 
@@ -36,20 +36,20 @@ Um projeto raramente é "uma coisa só". Ele costuma somar várias entregas cobr
 - **Treinamento de lideranças** e sensibilização de equipes;
 - **Acompanhamento/monitoramento** recorrente (receita recorrente!).
 
-É justamente a soma dessas frentes, com a possibilidade de **contratos de acompanhamento mensal**, que faz a matemática do consultor fechar bem.
+Essas frentes podem ser reunidas em uma mesma proposta, inclusive com **contratos de acompanhamento mensal**.
 
 ## O que determina quanto você cobra
 
 Dois consultores podem cobrar valores muito diferentes pelo mesmo tipo de projeto. O que explica a diferença:
 
 1. **Domínio técnico:** quanto mais você resolve sozinho (jurídico, técnico e comportamental), mais cobra.
-2. **Capacidade de traduzir em dinheiro:** mostrar [redução de multas](/multa-nr1-2026/), de afastamentos e de custos (FAP/RAT) justifica honorários maiores.
+2. **Capacidade de falar a língua da diretoria:** explicar com clareza as [multas da NR-1](/multa-nr1-2026/), os afastamentos e as siglas FAP e RAT dá consistência à proposta.
 3. **Autoridade e prova social:** cases, certificado e presença profissional.
 4. **Porte do cliente:** empresas maiores, com mais unidades e trabalhadores, exigem mais trabalho e pagam mais.
 
 Para montar a proposta e definir o preço de um projeto passo a passo, veja o guia de [consultoria de NR1: como começar, propor e precificar](/consultoria-de-nr1/).
 
-> A lógica é simples: um único contrato de consultoria costuma superar, com folga, o custo de uma boa formação. O investimento na qualificação se paga no primeiro cliente, desde que você realmente saiba entregar.
+> A lógica é simples: quem domina o método sabe explicar ao cliente o que vai entregar em cada etapa. É esse preparo que uma boa formação ajuda a construir.
 
 ## A janela de mercado agora
 
@@ -59,4 +59,4 @@ Há um fator de tempo que joga a favor de quem entra cedo. A obrigação da NR-1
 
 Não existe um número único: o ganho de um consultor de NR-1 vai de "um complemento" a "uma renda principal robusta", dependendo do modelo, do domínio técnico e da carteira de clientes. O que separa os dois extremos não é sorte, é **preparo**.
 
-Se a meta é atuar como consultor e cobrar bem, o primeiro passo é dominar o método completo. Veja nossa análise da [Formação Gestor de NR1](/formacao-gestor-de-nr1-izabella-camargo-review/), inclusive o módulo de custos evitados, que é o que ensina a **vender** o serviço, não só a executá-lo.
+Se a meta é atuar como consultor, o primeiro passo é dominar o método completo. Veja nossa análise da [Formação Gestor de NR1](/formacao-gestor-de-nr1-izabella-camargo-review/). Segundo a página oficial do curso, o módulo 3, Comunicação Assertiva, trata de como **vender** palestras, diagnósticos e consultorias com ética e de como estruturar modelos de precificação e contratos.

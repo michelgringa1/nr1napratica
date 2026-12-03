@@ -20,6 +20,11 @@ const description =
   'A demanda por gestores de NR-1 explodiu com a nova lei, e a oferta de profissionais preparados ainda é pequena. Veja por que 2026 é o momento de entrar nesse mercado.';
 const path = '/por-que-se-tornar-gestor-de-nr1-agora/';
 
+// Data própria da página (o "Atualizado em" global de site.ts fica em Julho/2026 de propósito).
+const DATA_PAGINA = '03/12/2026';
+const DATA_ISO = '2026-12-03';
+const ROTULO_PAGINA = 'Dezembro/2026';
+
 const faqItems: FaqItem[] = [
   {
     q: 'Com as multas suspensas pelo STF, ainda vale a pena entrar nessa área?',
@@ -31,7 +36,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: 'Quanto preciso investir para começar?',
-    a: '<p>Você começa de graça, estudando pela nossa <a href="/nr-1-atualizada-2026/">base sobre a NR-1</a>. Para atuar profissionalmente, uma <a href="/formacao-gestor-de-nr1-izabella-camargo-review/">formação estruturada</a> costuma se pagar já no primeiro contrato de consultoria.</p>',
+    a: '<p>Você começa de graça, estudando pela nossa <a href="/nr-1-atualizada-2026/">base sobre a NR-1</a>. Para atuar profissionalmente, uma <a href="/formacao-gestor-de-nr1-izabella-camargo-review/">formação estruturada</a> organiza o método e dá certificado.</p>',
   },
 ];
 
@@ -41,7 +46,7 @@ const schemas = [
     description,
     url: path,
     datePublished: '2026-07-09',
-    dateModified: SITE.updatedISO,
+    dateModified: DATA_ISO,
     about: ENTITIES.gestorNr1,
     mentions: [ENTITIES.nr1, ENTITIES.formacao, ENTITIES.izabella, ENTITIES.riscosPsicossociais],
     keywords: [
@@ -58,7 +63,7 @@ const schemas = [
 <Base title={title} description={description} schemas={schemas} ogType="article">
   <div class="page-hero">
     <div class="container">
-      <p class="kicker">Oportunidade · Atualizado em {SITE.updatedLabel}</p>
+      <p class="kicker">Oportunidade · Atualizado em {ROTULO_PAGINA}</p>
       <h1>Por que 2026 é o melhor ano para se tornar Gestor de NR1</h1>
       <p>
         Uma lei nova, milhões de empresas obrigadas a se adequar e poucos
@@ -70,7 +75,7 @@ const schemas = [
   <article class="container article">
     <Breadcrumbs crumbs={[['Início', '/'], ['Por que se tornar Gestor de NR1 agora', path]]} />
     <div class="article-meta">
-      <span class="updated-badge">Atualizado em {SITE.updatedLabel}</span>
+      <span class="updated-badge">Atualizado em {DATA_PAGINA}</span>
       <span>Por <a href="/sobre/">{SITE.name}</a> · Portal NR1 na Prática</span>
     </div>
 
@@ -95,7 +100,7 @@ const schemas = [
     <p>
       Some a isso o pano de fundo: os afastamentos por transtornos mentais
       dispararam nos últimos anos. A dor é real, e a resposta legal chegou. Quem
-      resolve esse problema tem trabalho garantido por muito tempo.
+      domina o método chega preparado para ajudar as empresas a resolver esse problema.
     </p>
 
     <h2>2. A norma em vigor trabalha a seu favor</h2>
@@ -113,18 +118,19 @@ const schemas = [
     <h2>3. Três mitos que travam quem poderia entrar</h2>
     <p><strong>Mito 1: "Preciso ser psicólogo."</strong> Não. A área é multidisciplinar e a norma não exige um diploma específico, exige <a href="/blog/como-atuar-com-nr1-sem-diploma/">conhecimento técnico</a>.</p>
     <p><strong>Mito 2: "Já deve estar saturado."</strong> Com milhões de empresas obrigadas e poucos profissionais preparados, estamos no começo, não no fim.</p>
-    <p><strong>Mito 3: "É caro demais para começar."</strong> Um único contrato de consultoria costuma superar o valor de uma boa formação. O investimento se paga no primeiro cliente.</p>
+    <p><strong>Mito 3: "É caro demais para começar."</strong> Dá para começar sem custo, estudando pelo nosso <a href="/nr-1-atualizada-2026/">guia da NR-1</a>. A formação é o passo seguinte, para quem quer um percurso organizado e certificado.</p>
 
     <BannerImersao />
     <CardLivro />
 
-    <h2>4. A matemática que fecha</h2>
+    <h2>4. O que entra em um projeto de consultoria</h2>
     <p>
       Pense como consultor: você não vende para uma empresa, vende para
       <strong> muitas</strong>. Cada projeto soma diagnóstico, estruturação do PGR,
-      treinamento de lideranças e <strong>acompanhamento recorrente</strong>. É por
-      isso que <a href="/blog/quanto-ganha-consultor-nr1/">o cálculo do consultor de
-      NR-1</a> fecha bem, desde que você saiba entregar com qualidade.
+      treinamento de lideranças e <strong>acompanhamento recorrente</strong>. Para
+      entender o que compõe a proposta e o que influencia o valor cobrado, leia
+      <a href="/blog/quanto-ganha-consultor-nr1/">quanto ganha um consultor de
+      NR-1</a>.
     </p>
 
     <div class="fact-box">

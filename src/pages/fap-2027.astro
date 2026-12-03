@@ -26,6 +26,7 @@ import {
  * tabela de fatos, H2 do prazo, FAQ e lista "O que fazer agora" estao no passado; o passo a passo da contestacao ficou como referencia; o HowTo 2 saiu do schema.
  * Fontes relidas em 02/12/2026: pagina oficial do FAP (atualizada em 23/11/2026, sem prorrogacao nem data do resultado), noticia de 30/09 e ficha do servico.
  * Consulta, calculo, NTEP e NR-1 seguem validos. Proxima revisao: quando o resultado das contestacoes sair no DOU.
+ * 03/12/2026: titulo, H1, meta description e headline do Article alinhados ao corpo (sairam do "contestar").
  *
  * Os 3 botoes da Formacao passam pelo CTA.astro (/go/formacao-gestor-nr1/?s=fap_<posicao>; codigo `fap` em GO_PAGINAS).
  * Banner da Imersao e card do livro no fim da secao do calculo (meio da pagina).
@@ -35,16 +36,16 @@ import {
  * Sem Review e sem AggregateRating.
  * Avisos de prazo (topo e H2 do prazo): caixa .fact-box com um modificador local (.aviso-prazo), so com variaveis de cor que ja existem no design system.
  */
-const title = "FAP 2027: Consultar, Contestar e Entender o Cálculo";
+const title = "FAP 2027: Como Consultar, Cálculo e o Que Vale Agora";
 const description =
-  "FAP 2027: como consultar a alíquota, quando e como contestar, o que entra no cálculo, o papel do NTEP e dos afastamentos e a ligação com a NR-1.";
+  "FAP 2027: como consultar a alíquota no FAPWeb, o que entra no cálculo, o que vale agora que a contestação terminou, o NTEP e a ligação com a NR-1.";
 const path = '/fap-2027/';
 // Imagem de compartilhamento (og:image, twitter:image e image do Article). Nome novo = cache de 1 ano sem problema.
 const imagemOg = '/images/og-fap-2027.jpg';
 
 // Data propria da pagina (nao usa SITE.updatedLabel: o "Atualizado em" global fica em Julho/2026 de proposito).
-const DATA_PAGINA = '02/12/2026';
-const DATA_ISO = '2026-12-02';
+const DATA_PAGINA = '03/12/2026';
+const DATA_ISO = '2026-12-03';
 const DATA_PUBLICACAO_ISO = '2026-11-17';
 const ROTULO_PAGINA = 'Dezembro/2026';
 
@@ -172,7 +173,7 @@ const passosConsulta: [string, string][] = [
 
 const schemas = [
   articleSchema({
-    headline: "FAP 2027: como consultar, contestar e entender o cálculo, e o que a NR-1 tem a ver com isso",
+    headline: "FAP 2027: consulta, cálculo, o que vale agora e a ligação com a NR-1",
     description,
     url: path,
     image: imagemOg,
@@ -203,7 +204,7 @@ const schemas = [
   <div class="page-hero">
     <div class="container">
       <p class="kicker">Guia · Atualizado em {ROTULO_PAGINA}</p>
-      <h1>FAP 2027: como consultar, contestar e entender o cálculo, e o que a NR-1 tem a ver com isso</h1>
+      <h1>FAP 2027: consulta, cálculo, o que vale agora e a ligação com a NR-1</h1>
     </div>
   </div>
 

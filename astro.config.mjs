@@ -31,9 +31,18 @@ export default defineConfig({
       // /vai/ é redirect de afiliado e a política (noindex) ficam fora do sitemap
       filter: (page) =>
         !page.includes('/vai/') && !page.includes('/politica-de-privacidade/'),
-      // lastmod: data da última atualização relevante do site (bump ao revisar em massa)
+      // lastmod: data da última atualização relevante do site (bump ao revisar em massa).
+      // Páginas alteradas depois da base ganham data própria em ALTERADAS (caminho com barra final).
       serialize(item) {
-        item.lastmod = '2026-11-20T00:00:00.000Z';
+        const ALTERADAS = {
+          '/': '2026-12-03',
+          '/fap-2027/': '2026-12-03',
+          '/formacao-gestor-de-nr1-izabella-camargo-review/': '2026-12-03',
+          '/blog/gestor-de-nr1-o-que-faz/': '2026-12-03',
+          '/blog/quanto-ganha-consultor-nr1/': '2026-12-03',
+          '/por-que-se-tornar-gestor-de-nr1-agora/': '2026-12-03',
+        };
+        item.lastmod = `${ALTERADAS[new URL(item.url).pathname] ?? '2026-11-20'}T00:00:00.000Z`;
         return item;
       },
     }),

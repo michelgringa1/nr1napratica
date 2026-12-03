@@ -5,7 +5,7 @@ description: "Entenda o que faz um Gestor de NR1, quanto ganha um consultor de r
 funnel: "MOFU"
 tag: "Carreira"
 pubDate: 2026-07-08
-updatedDate: 2026-07-10
+updatedDate: 2026-12-03
 image: "/images/editorial/gestor-de-nr1-painel.webp"
 imageAlt: "Ilustração de um gestor diante de um painel com indicadores de bem-estar e saúde mental da equipe, representando o trabalho do Gestor de NR1"
 ---
@@ -21,7 +21,7 @@ O Gestor de NR1 é o profissional responsável por **colocar a empresa em confor
 - **Elaborar o plano de ação** com medidas concretas, responsáveis e prazos;
 - **Capacitar lideranças**, que são origem e solução de boa parte do risco;
 - **Monitorar e revisar** o programa de forma contínua (o GRO não é documento único);
-- **Traduzir tudo isso em linguagem de negócio**: custos evitados, redução de afastamentos, FAP/RAT.
+- **Traduzir tudo isso em linguagem de negócio**: explicar à diretoria o que são afastamentos, FAP e RAT e por que a prevenção entra na pauta.
 
 Não é um papel puramente teórico: é quem faz a norma sair do papel e virar prática auditável.
 
@@ -30,11 +30,11 @@ Não é um papel puramente teórico: é quem faz a norma sair do papel e virar p
 Os ganhos variam muito conforme o formato de atuação:
 
 - **CLT (analista/coordenador de SST ou saúde ocupacional):** normalmente incorpora a competência ao cargo, com salários que acompanham a faixa da área de segurança e saúde do trabalho.
-- **Consultor(a) autônomo(a) / PJ:** é onde está o maior potencial. Como **toda empresa com CLT** precisa se adequar, um consultor pode atender múltiplos clientes. Projetos de implantação de gestão de riscos psicossociais para uma empresa média costumam ter tickets que, com poucos contratos, superam o investimento em uma boa formação.
+- **Consultor(a) autônomo(a) / PJ:** é onde está o maior potencial. Como **toda empresa com CLT** precisa se adequar, um consultor pode atender múltiplos clientes. Cada projeto pode ser proposto por etapas: diagnóstico, inventário, plano de ação e monitoramento.
 
 Para ver como cada formato de atuação funciona, com as faixas e os fatores que mudam o valor do projeto, leia o artigo [quanto ganha um consultor de NR1](/blog/quanto-ganha-consultor-nr1/).
 
-> A lógica do mercado é simples: demanda obrigatória (a lei exige) + oferta ainda escassa de gente qualificada = espaço para bons honorários para quem entra cedo e bem preparado.
+> A lógica do mercado é simples: demanda obrigatória (a lei exige) + oferta ainda escassa de gente qualificada = espaço para quem entra cedo e bem preparado.
 
 ## Preciso de diploma específico para atuar?
 
