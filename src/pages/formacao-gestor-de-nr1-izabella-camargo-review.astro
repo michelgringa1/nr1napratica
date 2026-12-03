@@ -30,10 +30,8 @@ const toc = [
   { id: 'professores', label: 'Corpo docente' },
   { id: 'certificado', label: 'Certificado MEC' },
   { id: 'preco', label: 'Preço e condições' },
-  { id: 'reputacao', label: 'Reclame Aqui e reputação' },
   { id: 'pros-contras', label: 'Prós e contras' },
-  { id: 'para-quem', label: 'Para quem vale (e para quem não vale)' },
-  { id: 'alternativas', label: 'Alternativas no mercado' },
+  { id: 'para-quem', label: 'Para quem vale a pena' },
   { id: 'faq', label: 'Perguntas frequentes' },
   { id: 'veredito-final', label: 'Veredito final' },
 ];
@@ -153,10 +151,12 @@ const schemas = [
         'Valoriza corpo docente variado (jurídico, psiquiatria, engenharia, INSS) e certificado com lastro universitário',
         'Quer argumento comercial (custos evitados, FAP/RAT) para vender o serviço',
       ]}
-      notForWhom={[
-        'Procura um curso barato e superficial só para "tirar uma dúvida"',
-        'Não tem tempo para se dedicar a 12 módulos ao longo dos meses de acesso',
-        'Busca uma graduação ou pós-graduação formal (isto é extensão, não diploma superior)',
+      highlights={[
+        '12 módulos, um a um, da base jurídica à prática de consultoria',
+        'Corpo docente com mais de 10 professores de áreas diferentes',
+        'Certificado de extensão universitária da Faculdade Focus',
+        'Garantia de 7 dias pela Hotmart',
+        'Acesso de 1 ano (2 anos para os primeiros inscritos)',
       ]}
       price="R$ 2.197 à vista ou 12x R$ 220,58"
       guarantee="7 dias (Hotmart)"
@@ -338,22 +338,6 @@ const schemas = [
 
     <CTA text="Ver preço e condições atuais →" sub="Valores mudam a cada turma, confira o oficial" pos="preco" />
 
-    <h2 id="reputacao">Reclame Aqui e reputação</h2>
-    <p>
-      Na verificação feita para esta análise, <strong>não encontramos reclamações
-      relevantes ou recorrentes</strong> sobre a Formação Gestor de NR1, apenas
-      questões pontuais de acesso à plataforma, que aparecem resolvidas. Somado à
-      autoridade pública da autora e ao uso da Hotmart (com garantia e reembolso),
-      o quadro de reputação é positivo.
-    </p>
-    <p>
-      <small>
-        Reputação é dado vivo: recomendamos <strong>consultar o Reclame Aqui e
-        avaliações recentes na data da sua decisão</strong>. Mantemos esta seção
-        sob revisão periódica.
-      </small>
-    </p>
-
     <h2 id="pros-contras">Prós e contras (sem enrolação)</h2>
     <div class="proscons">
       <div class="card pros">
@@ -380,19 +364,17 @@ const schemas = [
       </div>
     </div>
 
-    <h2 id="para-quem">Para quem vale a pena (e para quem não vale)</h2>
+    <h2 id="para-quem">Para quem vale a pena</h2>
     <h3>Vale muito a pena se você…</h3>
     <ul>
       <li>Quer <strong>atuar profissionalmente</strong> com NR-1 e riscos psicossociais (consultor, analista de SST, RH, segurança do trabalho).</li>
       <li>Precisa de uma base que sustente <strong>vender e entregar</strong> o serviço, não só entender a teoria.</li>
       <li>Valoriza certificado com lastro universitário e corpo docente sério.</li>
     </ul>
-    <h3>Provavelmente não vale se você…</h3>
-    <ul>
-      <li>Só quer <strong>tirar uma curiosidade</strong> sobre a norma (use conteúdo gratuito: comece pelo nosso <a href="/nr-1-atualizada-2026/">guia da NR-1</a>).</li>
-      <li>Não tem tempo para se dedicar aos 12 módulos.</li>
-      <li>Espera um diploma de nível superior (não é o caso).</li>
-    </ul>
+    <p>
+      Quer começar pelo básico da norma? Veja o nosso
+      <a href="/nr-1-atualizada-2026/">guia da NR-1</a>.
+    </p>
     <p>
       Ainda em dúvida sobre a decisão de carreira? Veja os dois lados:
       <a href="/carreira-gestor-de-nr1-com-proposito/">o propósito por trás dessa
@@ -411,24 +393,6 @@ const schemas = [
       Prefere começar por um encontro ao vivo de 2 dias? Veja a
       <a href="/imersao-nr1-na-pratica/">Imersão NR1 na Prática, 5ª edição</a>:
       datas, valor e como se inscrever.
-    </p>
-
-    <h2 id="alternativas">Alternativas no mercado</h2>
-    <p>
-      Para uma análise honesta, é justo citar outras opções e mostrar onde elas ficam
-      frente à Formação:
-    </p>
-    <ul>
-      <li><strong>Cursos de NR-1 do Inbraep e similares:</strong> costumam ser mais baratos e focados na parte técnica/normativa. Boa porta de entrada, mas geralmente sem a camada comercial (venda do serviço) e sem a profundidade em saúde mental.</li>
-      <li><strong>Instituto Ethos / programas de cultura e ética:</strong> excelentes para visão organizacional ampla, porém não são desenhados para formar o operador técnico da NR-1.</li>
-      <li><strong>Escola de Pessoas e formações de RH:</strong> fortes no lado humano e de gestão, mas costumam tocar a NR-1 de forma tangencial, sem o mergulho jurídico-técnico que a norma agora exige.</li>
-    </ul>
-    <p>
-      <strong>Nossa conclusão comparativa:</strong> se o seu objetivo é apenas
-      cumprir a norma internamente numa empresa, uma formação técnica mais enxuta
-      pode bastar. Mas se você quer <strong>atuar como consultor(a) e viver
-      disso</strong>, a Formação Gestor de NR1 é, entre as opções analisadas, a
-      mais completa de ponta a ponta.
     </p>
 
     <FAQ items={faqItems} />

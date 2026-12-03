@@ -5,7 +5,7 @@ export interface Props {
   scoreLabel?: string;   // ex.: 'de 10'
   title?: string;
   forWhom: string[];
-  notForWhom: string[];
+  highlights: string[];
   price: string;
   guarantee: string;
   access: string;
@@ -15,7 +15,7 @@ const {
   scoreLabel = 'de 10',
   title = 'Veredito rápido',
   forWhom,
-  notForWhom,
+  highlights,
   price,
   guarantee,
   access,
@@ -38,9 +38,9 @@ const {
       </ul>
     </div>
     <div class="col">
-      <h4>⚠️ Talvez não seja para você se…</h4>
+      <h4>✔ Destaques da Formação</h4>
       <ul>
-        {notForWhom.map((x) => <li>{x}</li>)}
+        {highlights.map((x) => <li>{x}</li>)}
       </ul>
     </div>
   </div>

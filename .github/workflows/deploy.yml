@@ -58,12 +58,10 @@ jobs:
       # Trava de publicacao (scripts/gate.mjs; cabecalho do arquivo explica as flags). Sai 1 so em ERRO: se falhar, nada e publicado.
       #   --sem-travessao --travessao-bruto : nenhum travessao longo em arquivo nenhum (o CLAUDE.md so tolera 5 curtos em intervalos)
       #   --ignorar-links /vai/,/go/,/api/  : /vai/formacao/ e /go/<produto>/ sao redirects do servidor (.htaccess e api/go.php), nao tem arquivo
-      #   --permitir-tom reclameaqui        : tolera so a secao "Reclame Aqui e reputacao" do review (3 ocorrencias, A CONFIRMAR 5 do
-      #                                       CLAUDE.md); todo o resto do tom comercial continua barrando. Tirar quando a secao sair.
       - name: Trava de publicacao
         run: >
           node scripts/gate.mjs ./dist --estrito --dominio https://nr1napratica.online
-          --sem-travessao --travessao-bruto --ignorar-links /vai/,/go/,/api/ --permitir-tom reclameaqui
+          --sem-travessao --travessao-bruto --ignorar-links /vai/,/go/,/api/
 
       # Publica o conteudo de dist/ na raiz da branch main.
       # keep_files false: o que sumiu de dist/ some da main (e do servidor).
