@@ -36,9 +36,10 @@ const path = '/o-que-e-nr-1/';
 const imagemOg = '/images/og-o-que-e-nr-1.jpg';
 
 // Data propria da pagina (nao usa SITE.updatedLabel: o "Atualizado em" global fica em Julho/2026 de proposito).
-const DATA_PAGINA = '20/11/2026';
-const DATA_ISO = '2026-11-20';
-const ROTULO_PAGINA = 'Novembro/2026';
+const DATA_PAGINA = '02/12/2026';
+const DATA_ISO = '2026-11-20'; // datePublished
+const DATA_MOD_ISO = '2026-12-02'; // dateModified (reforco de 02/12/2026)
+const ROTULO_PAGINA = 'Dezembro/2026';
 
 const toc = [
   {
@@ -46,12 +47,20 @@ const toc = [
     "label": "O que é a NR-1, em palavras simples?"
   },
   {
+    "id": "sigla",
+    "label": "O que significa a sigla NR-1?"
+  },
+  {
     "id": "para-que-serve",
-    "label": "Para que serve a NR-1?"
+    "label": "Para que serve a NR-1 e qual é o objetivo dela?"
+  },
+  {
+    "id": "determina",
+    "label": "O que a NR-1 determina e exige das empresas?"
   },
   {
     "id": "quem-cumpre",
-    "label": "Quem precisa cumprir a NR-1?"
+    "label": "A quem se aplica a NR-1? Quem precisa cumprir?"
   },
   {
     "id": "capitulos",
@@ -109,6 +118,22 @@ const faqItems: FaqItem[] = [
     "a": "<p>É a Norma Regulamentadora nº 1, que traz as disposições gerais, o campo de aplicação, os termos e as definições comuns a todas as NR e as diretrizes do gerenciamento de riscos ocupacionais (GRO), base do PGR.</p>"
   },
   {
+    "q": "O que significa a sigla NR-1?",
+    "a": "<p>NR é a sigla de Norma Regulamentadora, e o número 1 indica a primeira da série. O nome oficial é NR-01, Disposições gerais e gerenciamento de riscos ocupacionais; NR1, NR 1 e NR-1 são grafias da mesma norma.</p>"
+  },
+  {
+    "q": "Qual o objetivo da NR-1?",
+    "a": "<p>Segundo o item 1.1.1, estabelecer as disposições gerais, o campo de aplicação, os termos e as definições comuns às Normas Regulamentadoras e as diretrizes e os requisitos para o gerenciamento de riscos ocupacionais.</p>"
+  },
+  {
+    "q": "A quem se aplica a NR-1?",
+    "a": "<p>A organizações e órgãos públicos que tenham empregados regidos pela CLT (item 1.2.1.1), urbanos e rurais, de qualquer porte. MEI, ME e EPP têm tratamento diferenciado no capítulo 1.8.</p>"
+  },
+  {
+    "q": "O que a NR-1 determina?",
+    "a": "<p>Define quem está obrigado, os deveres do empregador e do trabalhador, o gerenciamento de riscos ocupacionais (GRO) com o PGR, as regras de treinamento com certificado e o tratamento diferenciado para os pequenos negócios.</p>"
+  },
+  {
     "q": "A NR-1 é obrigatória para todas as empresas?",
     "a": "<p>É obrigatória para organizações e órgãos públicos que tenham empregados regidos pela CLT (item 1.2.1.1). MEI, ME e EPP têm tratamento diferenciado, mas continuam sujeitos às demais disposições das NR.</p>"
   },
@@ -149,7 +174,7 @@ const schemas = [
     url: path,
     image: imagemOg,
     datePublished: DATA_ISO,
-    dateModified: DATA_ISO,
+    dateModified: DATA_MOD_ISO,
     about: ENTITIES.nr1,
     keywords: [
       "o que é nr1",
@@ -229,7 +254,11 @@ const schemas = [
 
     <p>Os termos usados em todas as NR ficam no Anexo I (item 1.1.2). Ali a norma define <strong>perigo</strong> (elemento ou situação com potencial de dar origem a lesões ou agravos à saúde) e <strong>risco ocupacional</strong> (a combinação da probabilidade da lesão ou do agravo com a severidade dele).</p>
 
-    <h2 id="para-que-serve">Para que serve a NR-1?</h2>
+    <h2 id="sigla">O que significa a sigla NR-1?</h2>
+
+    <p>NR é a sigla de <strong>Norma Regulamentadora</strong>, e o número 1 indica a primeira da série. O texto oficial grafa <strong>NR-01</strong>, mas NR1, NR 1 e NR-1 são a mesma norma. As Normas Regulamentadoras são as regras de segurança e saúde no trabalho do Ministério do Trabalho e Emprego (MTE), de observância obrigatória pelas organizações com empregados CLT (item 1.2.1.1).</p>
+
+    <h2 id="para-que-serve">Para que serve a NR-1 e qual é o objetivo dela?</h2>
 
     <p>A NR-1 serve para dar a todas as empresas um mesmo método de prevenção: identificar perigos, avaliar e classificar riscos, adotar medidas na ordem certa e acompanhar o resultado. As outras NR tratam de temas específicos; a NR-1 organiza a lógica comum e o vocabulário que todas usam.</p>
 
@@ -239,7 +268,11 @@ const schemas = [
       <p>A própria NR-1 remete a outras normas nos temas específicos: NR-15 e NR-16 para atividades insalubres e perigosas (item 1.5.2), NR-17 para as condições de trabalho (item 1.5.3.2.1) e NR-05 para a CIPA (item 1.4.1.1). Por isso ela é a primeira leitura de quem entra na área.</p>
     </EditorialFigure>
 
-    <h2 id="quem-cumpre">Quem precisa cumprir a NR-1?</h2>
+    <h2 id="determina">O que a NR-1 determina e exige das empresas?</h2>
+
+    <p>A NR-1 exige que a empresa faça quatro coisas. Primeiro, cumprir as normas de segurança e saúde, já que o campo de aplicação alcança toda organização com empregados CLT (item 1.2.1.1). Segundo, respeitar os deveres do empregador e do trabalhador, como informar sobre os riscos e implementar medidas de prevenção (itens 1.4.1 e 1.4.2). Terceiro, manter o gerenciamento de riscos ocupacionais (GRO), materializado no PGR, com inventário de riscos e plano de ação (itens 1.5.3.1.1 e 1.5.7.1); desde 26/05/2026, o GRO inclui os fatores de risco psicossociais relacionados ao trabalho (item 1.5.3.1.4). Quarto, treinar os trabalhadores e emitir certificado ao fim de cada treinamento (item 1.7.1.1). O passo a passo do item 1.5.3.2 está mais abaixo, e o roteiro de adequação às mudanças de 2026 está no guia da <a href="/nr-1-atualizada-2026/">NR-1 atualizada</a>.</p>
+
+    <h2 id="quem-cumpre">A quem se aplica a NR-1? Quem precisa cumprir?</h2>
 
     <p>Precisa cumprir a NR-1 toda organização que tenha empregados regidos pela CLT. O item 1.2.1.1 diz que as NR são de observância obrigatória pelas organizações e pelos órgãos públicos da administração direta e indireta, e pelos órgãos dos Poderes Legislativo e Judiciário e do Ministério Público, que possuam empregados CLT.</p>
 
@@ -381,6 +414,8 @@ const schemas = [
     <EditorialFigure file="o-que-e-nr-1-5-estudo-noite.webp" alt="Mulher de costas estudando à noite numa escrivaninha de casa, com notebook, caderno aberto e luminária acesa, aprendendo a conduzir a gestão de riscos" caption="Imagem ilustrativa" formato="16x9" />
 
     <p>Isso abriu um campo de trabalho novo. Desde 26/05/2026, os fatores de risco psicossociais fazem parte do GRO de toda empresa com empregados CLT, e alguém precisa conduzir o processo: ouvir os trabalhadores, classificar os riscos, montar o plano de ação e acompanhar. Profissionais de RH, psicologia, SST e saúde já atuam nisso; o diferencial é dominar o método.</p>
+
+    <p>Quem é psicólogo encontra o caminho de atuação no guia <a href="/nr1-para-psicologos/">NR-1 para psicólogos</a>.</p>
 
     <p>É esse trabalho que define o <a href="/blog/gestor-de-nr1-o-que-faz/">Gestor de NR1</a>. Para quem quer aprender o ciclo completo, a <strong>Formação Gestor de NR1</strong>, da Izabella Camargo, é o programa de formação dela sobre a aplicação da NR-1 e dos riscos psicossociais nas empresas. Os detalhes estão na nossa <a href="/formacao-gestor-de-nr1-izabella-camargo-review/">análise da Formação Gestor de NR1</a>.</p>
 

@@ -32,6 +32,8 @@ Os ganhos variam muito conforme o formato de atuação:
 - **CLT (analista/coordenador de SST ou saúde ocupacional):** normalmente incorpora a competência ao cargo, com salários que acompanham a faixa da área de segurança e saúde do trabalho.
 - **Consultor(a) autônomo(a) / PJ:** é onde está o maior potencial. Como **toda empresa com CLT** precisa se adequar, um consultor pode atender múltiplos clientes. Projetos de implantação de gestão de riscos psicossociais para uma empresa média costumam ter tickets que, com poucos contratos, superam o investimento em uma boa formação.
 
+Para ver como cada formato de atuação funciona, com as faixas e os fatores que mudam o valor do projeto, leia o artigo [quanto ganha um consultor de NR1](/blog/quanto-ganha-consultor-nr1/).
+
 > A lógica do mercado é simples: demanda obrigatória (a lei exige) + oferta ainda escassa de gente qualificada = espaço para bons honorários para quem entra cedo e bem preparado.
 
 ## Preciso de diploma específico para atuar?
