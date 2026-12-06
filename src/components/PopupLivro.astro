@@ -1,0 +1,259 @@
+---
+import { goLivro, codigoPagina } from '../data/site';
+
+/**
+ * Popup da oferta do livro "Dá um Tempo!". Modelo: andreavermont.blog (popup.html + popup.js), adaptado ao tema NR1.
+ * Entra só nas páginas com barra lateral (temBarraLateral), via layouts/Base.astro. O cartão é o mesmo da barra (.lateral__livro).
+ * Fica dentro de <template>: fora do texto da página e sem carregar a capa até o script abrir.
+ * Abre aos 50% da rolagem, uma vez por visita (sessionStorage). Fecha no X, no Esc e no clique fora.
+ * Botão: o mesmo endereço do CardLivro (goLivro), com data-cta-source "<pagina>_popup".
+ * GA4: popup_view e popup_close (cta_source, produto). O clique no botão é o clique_afiliado do Base.astro.
+ */
+const pathname = Astro.url.pathname;
+const pagina = codigoPagina(pathname) ?? 'site';
+const href = goLivro(pathname);
+---
+
+<template id="popup-livro">
+  <div class="popup">
+    <div class="popup__caixa" role="dialog" aria-modal="true" aria-label="Oferta do livro Dá um Tempo!, de Izabella Camargo">
+      <button type="button" class="popup__fechar" aria-label="Fechar">&times;</button>
+      <div class="lateral__livro">
+        <p class="lateral__selo">Oferta imperdível</p>
+        <img
+          src="/images/livro-da-um-tempo-capa.webp"
+          width="360"
+          height="540"
+          alt="Capa do livro Dá um Tempo!, de Izabella Camargo: como encontrar limite em um mundo sem limites"
+          decoding="async"
+        />
+        <p class="lateral__titulo">Dá um Tempo!</p>
+        <p class="lateral__resumo">
+          Izabella Camargo. O livro reúne percepções de mais de cem entrevistados e busca ajudar qualquer pessoa a ditar o ritmo da própria agenda.
+        </p>
+        <a
+          class="lateral__btn"
+          href={href}
+          data-cta-source={`${pagina}_popup`}
+          data-produto="livro_da_um_tempo"
+          target="_blank"
+          rel="sponsored nofollow noopener"
+        >Ver o livro na Shopee</a>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script is:inline>
+  /* Popup do livro. Abre quando o leitor rola até 50% da página, uma vez por visita
+     (sessionStorage; sem armazenamento, uma vez por página). Fecha no X, no Esc e no clique fora.
+     Eventos do GA4: popup_view e popup_close (o clique no botão é o clique_afiliado do Base.astro). */
+  (function () {
+    var modelo = document.getElementById('popup-livro');
+    if (!modelo || !modelo.content) return;
+
+    var CHAVE = 'popup_livro_visto';
+    var popup = null;
+    var focoAnterior = null;
+    var mostrado = false;
+    var partida = null; // posição de rolagem depois de a página carregar e parar
+
+    function jaViu() {
+      try { return window.sessionStorage.getItem(CHAVE) === '1'; } catch (e) { return false; }
+    }
+    function marcaVisto() {
+      try { window.sessionStorage.setItem(CHAVE, '1'); } catch (e) { /* vale só nesta página */ }
+    }
+    function evento(nome, link) {
+      if (typeof window.gtag !== 'function' || !link) return;
+      window.gtag('event', nome, {
+        cta_source: link.getAttribute('data-cta-source'),
+        produto: link.getAttribute('data-produto') || ''
+      });
+    }
+
+    function rolou() {
+      if (mostrado || partida === null) return;
+      if (jaViu()) { window.removeEventListener('scroll', rolou); return; }
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var y = window.pageYOffset;
+      // só com rolagem de verdade para baixo depois de chegar, nunca com a página recém-aberta
+      if (max <= 0 || y < partida + 40 || y < max * 0.5) return;
+      // não abre por cima de um menu de celular aberto
+      if (document.querySelector('.site-header.is-open, .nav.is-open, .site-header [aria-expanded="true"]')) return;
+      abrir();
+    }
+
+    function abrir() {
+      mostrado = true;
+      marcaVisto();
+      window.removeEventListener('scroll', rolou);
+      focoAnterior = document.activeElement;
+      popup = document.importNode(modelo.content, true).firstElementChild;
+      document.body.appendChild(popup);
+      var botaoFechar = popup.querySelector('.popup__fechar');
+      var link = popup.querySelector('a[data-cta-source]');
+      botaoFechar.addEventListener('click', function () { fechar(true); });
+      // Clicou na oferta: o link abre em nova aba e o popup sai depois de o clique ser registrado
+      link.addEventListener('click', function () { window.setTimeout(function () { fechar(false); }, 0); });
+      document.addEventListener('keydown', tecla);
+      document.addEventListener('click', cliqueFora);
+      botaoFechar.focus({ preventScroll: true });
+      evento('popup_view', link);
+    }
+
+    function fechar(registrar) {
+      if (!popup) return;
+      var link = popup.querySelector('a[data-cta-source]');
+      document.removeEventListener('keydown', tecla);
+      document.removeEventListener('click', cliqueFora);
+      popup.parentNode.removeChild(popup);
+      popup = null;
+      if (focoAnterior && focoAnterior !== document.body && document.contains(focoAnterior)) {
+        focoAnterior.focus({ preventScroll: true });
+      }
+      if (registrar) evento('popup_close', link);
+    }
+
+    function cliqueFora(e) {
+      if (popup && !popup.querySelector('.popup__caixa').contains(e.target)) fechar(true);
+    }
+
+    function tecla(e) {
+      if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); fechar(true); return; }
+      if (e.key !== 'Tab') return;
+      var itens = popup.querySelectorAll('button, a[href]');
+      var primeiro = itens[0];
+      var ultimo = itens[itens.length - 1];
+      var dentro = popup.contains(document.activeElement);
+      if (e.shiftKey && (!dentro || document.activeElement === primeiro)) { e.preventDefault(); ultimo.focus(); }
+      else if (!e.shiftKey && (!dentro || document.activeElement === ultimo)) { e.preventDefault(); primeiro.focus(); }
+    }
+
+    if (jaViu()) return;
+    // Só começa a valer quando a posição fica parada por 600 ms: o salto para uma âncora (#...),
+    // animado pelo scroll-behavior: smooth, ou a volta à posição anterior não contam como leitura
+    function armar() {
+      var anterior = window.pageYOffset;
+      var paradas = 0;
+      var relogio = window.setInterval(function () {
+        var y = window.pageYOffset;
+        paradas = y === anterior ? paradas + 1 : 0;
+        anterior = y;
+        if (paradas < 3) return;
+        window.clearInterval(relogio);
+        partida = y;
+        window.addEventListener('scroll', rolou, { passive: true });
+      }, 200);
+    }
+    if (document.readyState === 'complete') armar();
+    else window.addEventListener('load', armar);
+  })();
+</script>
+
+<style is:global>
+  /* ---------- Popup do livro (mesmo cartão da barra lateral) ---------- */
+  /* Computador: cartão no centro, com o fundo escurecido */
+  .popup {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(11, 26, 43, 0.72);
+  }
+  .popup__caixa {
+    position: relative;
+    width: 100%;
+    max-width: 22rem;
+    max-height: 100%;
+    overflow-y: auto;
+    border-radius: 10px;
+  }
+  .popup__fechar {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--branco, #fff);
+    font: 400 1.7rem/1 var(--font, sans-serif);
+    cursor: pointer;
+  }
+  .popup__fechar:hover { background: rgba(255, 255, 255, 0.24); }
+  .popup .lateral__livro { padding-top: 3.5rem; }
+
+  /* Celular (e tela baixa): cartão compacto embaixo, sem escurecer e sem travar a rolagem */
+  @media (max-width: 767px), (max-height: 500px) {
+    .popup {
+      top: auto;
+      padding: 8px;
+      padding-bottom: max(8px, env(safe-area-inset-bottom));
+      background: none;
+      pointer-events: none;
+    }
+    .popup__caixa {
+      pointer-events: auto;
+      max-width: 28rem;
+      max-height: 50vh;
+      box-shadow: 0 -6px 30px rgba(0, 0, 0, 0.4);
+    }
+    .popup .lateral__livro {
+      display: grid;
+      grid-template-columns: 5.5rem minmax(0, 1fr);
+      column-gap: 12px;
+      align-content: start;
+      align-items: start;
+      text-align: left;
+      padding: 12px;
+    }
+    .popup .lateral__selo {
+      grid-column: 2;
+      justify-self: start;
+      margin: 0 0 8px;
+      padding: 0.2rem 0.65rem;
+      font-size: 0.7rem;
+    }
+    .popup .lateral__livro img {
+      grid-column: 1;
+      grid-row: 1 / span 3;
+      max-width: none;
+      margin: 0;
+    }
+    .popup .lateral__titulo {
+      grid-column: 2;
+      font-size: 1rem;
+      margin: 0 0 4px;
+      padding-right: 2.5rem;
+    }
+    .popup .lateral__resumo {
+      grid-column: 2;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      margin: 0;
+    }
+    .popup .lateral__livro .lateral__btn {
+      grid-column: 1 / -1;
+      width: 100%;
+      max-width: none;
+      margin-top: 12px;
+    }
+  }
+  @media (max-height: 500px) {
+    .popup__caixa { max-height: 60vh; }
+    .popup .lateral__livro { grid-template-columns: 3.5rem minmax(0, 1fr); }
+    .popup .lateral__resumo { display: none; }
+  }
+  @media print {
+    .popup { display: none; }
+  }
+</style>

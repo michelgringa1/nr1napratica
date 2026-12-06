@@ -1,12 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CTA from '../../components/CTA.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
 import FAQ from '../../components/FAQ.astro';
 import { getCollection, render } from 'astro:content';
 import { AUTHOR } from '../../data/site';
-import { articleSchema, breadcrumbSchema, faqSchema } from '../../data/schema';
+import { articleSchema, faqSchema } from '../../data/schema';
 import BannerImersao from '../../components/BannerImersao.astro';
 import CardLivro from '../../components/CardLivro.astro';
 
@@ -35,7 +34,6 @@ const schemas = [
     datePublished: d.pubDate.toISOString().slice(0, 10),
     dateModified: (d.updatedDate ?? d.pubDate).toISOString().slice(0, 10),
   }),
-  breadcrumbSchema([['Início', '/'], ['Blog', '/blog/'], [d.title, path]]),
   ...(d.faq && d.faq.length ? [faqSchema(d.faq)] : []),
 ];
 ---
@@ -54,14 +52,6 @@ const schemas = [
   </div>
 
   <article class="container article">
-    <Breadcrumbs crumbs={[['Início', '/'], ['Blog', '/blog/'], [d.title, path]]} />
-
-    <div class="article-meta">
-      <span>Por <a href="/sobre/">{AUTHOR.penName}</a></span>
-      <span>Publicado em {fmt(d.pubDate)}</span>
-      {d.updatedDate && <span class="updated-badge">Atualizado em {fmt(d.updatedDate)}</span>}
-    </div>
-
     {d.image && (
       <img
         class="editorial-img"
@@ -96,5 +86,11 @@ const schemas = [
     />
 
     <CTA pos="final" />
+
+    <div class="article-meta">
+      <span>Por <a href="/sobre/">{AUTHOR.penName}</a></span>
+      <span>Publicado em {fmt(d.pubDate)}</span>
+      {d.updatedDate && <span class="updated-badge">Atualizado em {fmt(d.updatedDate)}</span>}
+    </div>
   </article>
 </Base>

@@ -212,12 +212,18 @@ const atual = (h: string) => h === pathname;
       align-items: start;
       padding: 0 22px;
     }
+    /* A hero (primeiro bloco da página) ocupa a largura toda; a barra começa depois dela, ao lado do resto */
+    .com-lateral__principal { display: contents; }
+    .com-lateral__principal > :first-child { grid-column: 1 / -1; grid-row: 1; }
     .lateral {
+      grid-column: 2;
+      grid-row: 2 / span 40;
       max-width: none;
       margin: 0;
-      position: sticky;
-      top: 16px;
       padding: 40px 0 0;
     }
+    /* Artigo que abre com imagem: topo da imagem na mesma linha do cartão da barra (40 px) */
+    .com-lateral .article:has(> .editorial-img:first-child) { padding-top: 40px; }
+    .com-lateral .article > .editorial-img:first-child { margin-top: 0; }
   }
 </style>
