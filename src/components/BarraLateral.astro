@@ -1,0 +1,223 @@
+---
+import { getCollection } from 'astro:content';
+import { goLivro, codigoPagina } from '../data/site';
+
+/**
+ * Barra lateral (livro "Dá um Tempo!" e artigos do blog). Modelo: andreavermont.blog (lateral.html), adaptado ao tema NR1.
+ * Entra só nas páginas de GO_PAGINAS (temBarraLateral), via layouts/Base.astro. Não entra na página da Imersão nem nas demais.
+ * Botão do livro: o mesmo endereço do CardLivro (goLivro), com data-cta-source "<pagina>_lateral".
+ * Lista de guias: guias fixos abaixo (sem noindex, sem 404 e sem /vai/) + posts do blog (coleção), gerada na hora do build.
+ */
+const pathname = Astro.url.pathname;
+const pagina = codigoPagina(pathname) ?? 'site';
+const href = goLivro(pathname);
+
+// Guias de página (sem noindex). Guia novo: acrescentar aqui.
+const GUIAS: { href: string; titulo: string }[] = [
+  { href: '/multa-nr1-2026/', titulo: 'Multa da NR-1 em 2026' },
+  { href: '/nr-1-atualizada-2026/', titulo: 'NR-1 atualizada em 2026' },
+  { href: '/o-que-e-nr-1/', titulo: 'O que é a NR-1' },
+  { href: '/riscos-psicossociais-exemplos/', titulo: 'Riscos psicossociais: exemplos' },
+  { href: '/gro-e-pgr-o-que-e/', titulo: 'GRO e PGR: o que é' },
+  { href: '/mapeamento-de-riscos-psicossociais/', titulo: 'Mapeamento de riscos psicossociais' },
+  { href: '/consultoria-de-nr1/', titulo: 'Consultoria de NR-1' },
+  { href: '/fap-2027/', titulo: 'FAP 2027' },
+  { href: '/nr-1-saude-mental-no-trabalho/', titulo: 'NR-1 e saúde mental no trabalho' },
+  { href: '/aep-avaliacao-ergonomica-preliminar/', titulo: 'Avaliação ergonômica preliminar (AEP)' },
+];
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).map((p) => ({
+  href: `/blog/${p.id}/`,
+  titulo: p.data.title,
+}));
+
+const artigos = [...GUIAS, ...posts];
+const atual = (h: string) => h === pathname;
+---
+
+<aside class="lateral" aria-label="Livro Dá um Tempo!, de Izabella Camargo, e artigos do blog">
+  <div class="lateral__livro">
+    <p class="lateral__selo">Oferta imperdível</p>
+    <img
+      src="/images/livro-da-um-tempo-capa.webp"
+      width="360"
+      height="540"
+      alt="Capa do livro Dá um Tempo!, de Izabella Camargo: como encontrar limite em um mundo sem limites"
+      loading="lazy"
+      decoding="async"
+    />
+    <p class="lateral__titulo">Dá um Tempo!</p>
+    <p class="lateral__resumo">
+      Izabella Camargo. O livro reúne percepções de mais de cem entrevistados e busca ajudar qualquer pessoa a ditar o ritmo da própria agenda.
+    </p>
+    <a
+      class="lateral__btn"
+      href={href}
+      data-cta-source={`${pagina}_lateral`}
+      data-produto="livro_da_um_tempo"
+      target="_blank"
+      rel="sponsored nofollow noopener"
+    >Ver o livro na Shopee</a>
+  </div>
+
+  <nav class="lateral__artigos" aria-labelledby="lateral-artigos">
+    <p class="lateral__artigos-titulo" id="lateral-artigos">Artigos do blog</p>
+    <ul>
+      {artigos.map((a) => (
+        <li>
+          {atual(a.href) ? (
+            <span class="lateral__atual" aria-current="page">{a.titulo}</span>
+          ) : (
+            <a href={a.href}>{a.titulo}</a>
+          )}
+        </li>
+      ))}
+    </ul>
+  </nav>
+</aside>
+
+<style is:global>
+  /* Computador: conteúdo à esquerda, barra à direita (só a partir de 1024 px) */
+  .com-lateral {
+    display: block;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0;
+    text-align: left;
+  }
+  .com-lateral__principal { min-width: 0; }
+  .com-lateral .lateral { text-align: left; }
+
+  .lateral {
+    display: grid;
+    gap: 22px;
+    align-content: start;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 8px 0 40px;
+  }
+  .lateral__livro {
+    background: linear-gradient(160deg, #0b1a2b, #102540);
+    color: #fff;
+    border: 1px solid rgba(217, 188, 110, 0.5);
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(11, 26, 43, 0.2), 0 12px 28px -10px rgba(11, 26, 43, 0.35);
+    padding: 22px;
+    text-align: center;
+  }
+  .lateral__selo {
+    display: inline-block;
+    margin: 0 0 16px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: #ee4d2d;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .lateral__livro img {
+    display: block;
+    width: 100%;
+    max-width: 190px;
+    height: auto;
+    margin: 0 auto 16px;
+    border-radius: 4px 10px 10px 4px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+  }
+  .lateral__titulo {
+    font-family: var(--font-display, Georgia, serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0 0 8px;
+  }
+  .lateral__resumo {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: #d9d5cb;
+    margin: 0 0 16px;
+  }
+  .lateral__btn {
+    display: block;
+    max-width: 20rem;
+    margin: 0 auto;
+    padding: 14px 16px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #11884f, #0e7a4a);
+    color: #fff !important;
+    font-weight: 700;
+    font-size: 1rem;
+    text-align: center;
+    text-decoration: none;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .lateral__btn:hover { filter: brightness(1.06); }
+
+  .lateral__artigos {
+    background: #fff;
+    border: 1px solid #e7e3d9;
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(11, 26, 43, 0.12);
+    padding: 22px 22px 10px;
+  }
+  .lateral__artigos-titulo {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #b8912f;
+    margin: 0 0 8px;
+  }
+  .lateral__artigos ul { list-style: none; margin: 0; padding: 0; }
+  .lateral__artigos li { margin: 0; }
+  .lateral__artigos li + li { border-top: 1px solid #e7e3d9; }
+  .lateral__artigos a,
+  .lateral__atual {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 8px 0;
+    font-size: 0.97rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+    color: #1c2430;
+  }
+  .lateral__artigos a:hover { text-decoration: underline; text-decoration-color: #b8912f; }
+  /* Guia aberto: marcado, sem link para ele mesmo */
+  .lateral__atual {
+    padding-left: 12px;
+    border-left: 3px solid #b8912f;
+    font-weight: 700;
+    color: #0b1a2b;
+  }
+
+  /* Tablet e celular: a barra fica abaixo do conteúdo (ordem do HTML) */
+  @media (min-width: 641px) and (max-width: 1023px) {
+    .lateral { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; max-width: 760px; }
+  }
+
+  /* Computador: coluna à direita do conteúdo */
+  @media (min-width: 1024px) {
+    .com-lateral {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 18rem;
+      gap: 40px;
+      align-items: start;
+      padding: 0 22px;
+    }
+    .lateral {
+      max-width: none;
+      margin: 0;
+      position: sticky;
+      top: 16px;
+      padding: 40px 0 0;
+    }
+  }
+</style>

@@ -1,7 +1,8 @@
 ---
-import { SITE } from '../data/site';
+import { SITE, temBarraLateral } from '../data/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import BarraLateral from '../components/BarraLateral.astro';
 import '../styles/global.css';
 
 export interface Props {
@@ -33,6 +34,8 @@ const {
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const ogImageAbs = new URL(ogImage, SITE.url).href;
 const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+// Barra lateral (livro e artigos): só nas páginas com código em GO_PAGINAS (todas com card do livro). Imersão e as demais ficam fora.
+const comBarra = temBarraLateral(Astro.url.pathname);
 ---
 <!doctype html>
 <html lang={SITE.lang}>
@@ -120,7 +123,16 @@ const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
     )}
     <Header />
     <main>
-      <slot />
+      {comBarra ? (
+        <div class="com-lateral">
+          <div class="com-lateral__principal">
+            <slot />
+          </div>
+          <BarraLateral />
+        </div>
+      ) : (
+        <slot />
+      )}
     </main>
     <Footer />
     <div class="affiliate-microcopy">

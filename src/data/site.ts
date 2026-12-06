@@ -122,3 +122,13 @@ export function goLivro(pathname: string): string {
   }
   return `/go/${slug}/?s=${s}`;
 }
+
+/** Código curto da página (o mesmo de GO_PAGINAS), ou null se a página não tem código. Usado pela barra lateral. */
+export function codigoPagina(pathname: string): string | null {
+  return GO_PAGINAS[pathname] ?? null;
+}
+
+/** Páginas com barra lateral (livro e artigos): são as mesmas que têm código em GO_PAGINAS (todas com card do livro). */
+export function temBarraLateral(pathname: string): boolean {
+  return GO_PAGINAS[pathname] !== undefined;
+}
