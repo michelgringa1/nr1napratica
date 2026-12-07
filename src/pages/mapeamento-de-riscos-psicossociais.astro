@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import CTA from '../components/CTA.astro';
 import TOC from '../components/TOC.astro';
 import FAQ from '../components/FAQ.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import BannerImersao from '../components/BannerImersao.astro';
 import CardLivro from '../components/CardLivro.astro';
@@ -205,12 +204,6 @@ const schemas = [
   </div>
 
   <article class="container article">
-    <Breadcrumbs crumbs={[['Início', '/'], ['Mapeamento de riscos psicossociais', path]]} />
-    <div class="article-meta">
-      <span class="updated-badge">Atualizado em {DATA_PAGINA}</span>
-      <span>Conteúdo informativo · fontes oficiais (MTE)</span>
-    </div>
-
     <div class="fact-box" id="resposta-rapida">
     <p><strong>Resposta rápida:</strong> o mapeamento de riscos psicossociais é o processo de identificar os fatores da organização do trabalho que podem afetar a saúde dos trabalhadores, avaliar o nível de cada risco, registrá-lo no inventário do PGR e definir um plano de ação com responsáveis e prazos. O capítulo 1.5 da NR-1 exige isso desde 26/05/2026.</p>
     </div>
@@ -461,6 +454,11 @@ const schemas = [
       <li>Sato TO et al. "Copenhagen Psychosocial Questionnaire, versão curta brasileira (COPSOQ II-Br): aplicação e potencialidades para avaliação dos fatores psicossociais do trabalho no contexto da NR-1". <em>Revista Brasileira de Saúde Ocupacional</em>, v. 51, e21, 2026.</li>
       <li>CVV, Centro de Valorização da Vida: telefone 188, 24 horas, sem custo de ligação. <a target="_blank" rel="noopener nofollow" href="https://cvv.org.br">cvv.org.br</a>, lido em 17/11/2026.</li>
     </ul>
+
+    <div class="article-meta">
+      <span class="updated-badge">Atualizado em {DATA_PAGINA}</span>
+      <span>Conteúdo informativo · fontes oficiais (MTE)</span>
+    </div>
   </article>
 </Base>
 

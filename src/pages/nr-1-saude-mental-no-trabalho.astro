@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import CTA from '../components/CTA.astro';
 import TOC from '../components/TOC.astro';
 import FAQ from '../components/FAQ.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import BannerImersao from '../components/BannerImersao.astro';
 import CardLivro from '../components/CardLivro.astro';
@@ -158,12 +157,6 @@ const schemas = [
   </div>
 
   <article class="container article">
-    <Breadcrumbs crumbs={[['Início', '/'], ["NR-1 e saúde mental no trabalho", path]]} />
-    <div class="article-meta">
-      <span class="updated-badge">Atualizado em {DATA_PAGINA}</span>
-      <span>Conteúdo informativo · fontes oficiais</span>
-    </div>
-
     <div class="fact-box" id="resposta-rapida">
     <p><strong>Resposta rápida:</strong> desde 26/05/2026, a NR-1 inclui os fatores de risco psicossociais relacionados ao trabalho no gerenciamento de riscos ocupacionais (GRO). São perigos que nascem da concepção, da organização e da gestão do trabalho e podem afetar a saúde mental. O foco é a organização do trabalho, não o diagnóstico de cada pessoa, com registro no inventário e no plano de ação.</p>
     </div>
@@ -362,6 +355,11 @@ const schemas = [
       <li>Imersão NR1 na Prática, 5ª edição: página oficial. <a target="_blank" rel="noopener" href="https://iza-camargo.aiedadigital.com/">https://iza-camargo.aiedadigital.com/</a>, lida em 19/11/2026.</li>
       <li>CVV, Centro de Valorização da Vida: telefone 188, 24 horas por dia e sem custo de ligação. <a target="_blank" rel="noopener nofollow" href="https://cvv.org.br">https://cvv.org.br</a>, lido em 19/11/2026.</li>
     </ul>
+
+    <div class="article-meta">
+      <span class="updated-badge">Atualizado em {DATA_PAGINA}</span>
+      <span>Conteúdo informativo · fontes oficiais</span>
+    </div>
   </article>
 </Base>
 

@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import CTA from '../components/CTA.astro';
 import TOC from '../components/TOC.astro';
 import FAQ from '../components/FAQ.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import BannerImersao from '../components/BannerImersao.astro';
 import CardLivro from '../components/CardLivro.astro';
@@ -201,12 +200,6 @@ const schemas = [
   </div>
 
   <article class="container article">
-    <Breadcrumbs crumbs={[['Início', '/'], ["AEP (Avaliação Ergonômica Preliminar)", path]]} />
-    <div class="article-meta">
-      <span class="updated-badge">Atualizado em {DATA_PAGINA}</span>
-      <span>Conteúdo informativo · fontes oficiais</span>
-    </div>
-
     <div class="fact-box" id="resposta-rapida">
     <p><strong>Resposta rápida:</strong> a AEP (Avaliação Ergonômica Preliminar) é a avaliação inicial das situações de trabalho exigida pela NR-17, no item 17.3.1: a organização identifica os perigos ligados às condições e à organização do trabalho e produz informações para planejar a prevenção. Ela deve ser registrada, e seus resultados entram no inventário de riscos do PGR (item 17.3.5).</p>
     </div>
@@ -437,6 +430,11 @@ const schemas = [
       <li>Advocacia-Geral da União. "AGU recebe sugestões sobre NR-1", 16/11/2026. <a target="_blank" rel="noopener" href="https://www.gov.br/agu/pt-br/comunicacao/noticias/agu-recebe-sugestoes-sobre-nr-1-ate-2-de-dezembro">https://www.gov.br/agu/pt-br/comunicacao/noticias/agu-recebe-sugestoes-sobre-nr-1-ate-2-de-dezembro</a>, lida em 19/11/2026.</li>
       <li>CVV, Centro de Valorização da Vida: telefone 188, 24 horas por dia, sem custo de ligação. <a target="_blank" rel="noopener nofollow" href="https://cvv.org.br/">https://cvv.org.br/</a>, lido em 19/11/2026.</li>
     </ul>
+
+    <div class="article-meta">
+      <span class="updated-badge">Atualizado em {DATA_PAGINA}</span>
+      <span>Conteúdo informativo · fontes oficiais</span>
+    </div>
   </article>
 </Base>
 

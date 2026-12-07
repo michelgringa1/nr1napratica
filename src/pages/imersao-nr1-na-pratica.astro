@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import TOC from '../components/TOC.astro';
 import FAQ from '../components/FAQ.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE, GO_IMERSAO } from '../data/site';
 import {
   articleSchema,
@@ -183,12 +182,6 @@ const schemas = [
   </div>
 
   <article class="container article">
-    <Breadcrumbs crumbs={[['Início', '/'], ['Imersão NR1 na Prática', path]]} />
-    <div class="article-meta">
-      <span class="updated-badge">Atualizado em {DATA_PAGINA}</span>
-      <span>Por <a href="/sobre/">{SITE.name}</a> · Conteúdo informativo, pode conter links de afiliado</span>
-    </div>
-
     <p class="selo">Últimas vagas do 1º lote · R$ 39</p>
 
     <div class="fact-box" id="resposta-rapida">
@@ -523,6 +516,11 @@ const schemas = [
     <li>Supremo Tribunal Federal (STF), notícia "Relator prorroga suspensão de sanções sobre riscos psicossociais no trabalho", ADPF 1316, setembro de 2026: <a target="_blank" rel="noopener" href="https://noticias.stf.jus.br/?p=166500">https://noticias.stf.jus.br/?p=166500</a>.</li>
     <li>CVV, Centro de Valorização da Vida: <a target="_blank" rel="noopener nofollow" href="https://cvv.org.br">cvv.org.br</a>, telefone 188, 24 horas por dia e sem custo de ligação (lido em 17/11/2026).</li>
     </ul>
+
+    <div class="article-meta">
+      <span class="updated-badge">Atualizado em {DATA_PAGINA}</span>
+      <span>Por <a href="/sobre/">{SITE.name}</a> · Conteúdo informativo, pode conter links de afiliado</span>
+    </div>
   </article>
 </Base>
 

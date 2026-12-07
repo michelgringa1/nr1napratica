@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import CTA from '../components/CTA.astro';
 import TOC from '../components/TOC.astro';
 import FAQ from '../components/FAQ.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import BannerImersao from '../components/BannerImersao.astro';
 import CardLivro from '../components/CardLivro.astro';
@@ -209,12 +208,6 @@ const schemas = [
   </div>
 
   <article class="container article">
-    <Breadcrumbs crumbs={[['Início', '/'], ['FAP 2027', path]]} />
-    <div class="article-meta">
-      <span class="updated-badge">Atualizado em {DATA_PAGINA}</span>
-      <span>Conteúdo informativo · fontes oficiais</span>
-    </div>
-
     <div class="fact-box aviso-prazo" id="aviso-prazo" role="note">
     <p><strong>Aviso:</strong> Atualizado em 02/12/2026. A contestação do FAP 2027 foi de 1º a 30/11/2026 e já terminou. O resultado será publicado no Diário Oficial da União, e a empresa pode acompanhar o protocolo e consultar o FAP no portal oficial. Este guia é informativo e não é aconselhamento fiscal ou jurídico: para decidir sobre o seu FAP, converse com o contador da empresa.</p>
     </div>
@@ -474,6 +467,11 @@ const schemas = [
       <li>Imersão NR1 na Prática, 5ª edição: programa oficial. <a target="_blank" rel="noopener" href="https://iza-camargo.aiedadigital.com/">https://iza-camargo.aiedadigital.com/</a>, lido em 17/11/2026.</li>
       <li>CVV, Centro de Valorização da Vida: telefone 188, 24 horas, sem custo de ligação. <a target="_blank" rel="noopener nofollow" href="https://cvv.org.br">cvv.org.br</a>, lido em 17/11/2026.</li>
     </ul>
+
+    <div class="article-meta">
+      <span class="updated-badge">Atualizado em {DATA_PAGINA}</span>
+      <span>Conteúdo informativo · fontes oficiais</span>
+    </div>
   </article>
 </Base>
 

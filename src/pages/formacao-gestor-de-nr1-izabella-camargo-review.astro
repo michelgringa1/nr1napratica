@@ -4,7 +4,6 @@ import VeredictBox from '../components/VeredictBox.astro';
 import CTA from '../components/CTA.astro';
 import TOC from '../components/TOC.astro';
 import FAQ from '../components/FAQ.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE } from '../data/site';
 import BannerImersao from '../components/BannerImersao.astro';
 import CardLivro from '../components/CardLivro.astro';
@@ -131,12 +130,6 @@ const schemas = [
   </div>
 
   <article class="container article">
-    <Breadcrumbs crumbs={[['Início', '/'], ['Review da Formação Gestor de NR1', path]]} />
-    <div class="article-meta">
-      <span class="updated-badge">Atualizado em {DATA_PAGINA}</span>
-      <span>Por <a href="/sobre/">{SITE.name}</a> · Portal NR1 na Prática</span>
-    </div>
-
     <TOC items={toc} />
 
     <h2 id="veredito">Veredito rápido</h2>
@@ -425,5 +418,10 @@ const schemas = [
         condições vigentes na página oficial antes de comprar.
       </small>
     </p>
+
+    <div class="article-meta">
+      <span class="updated-badge">Atualizado em {DATA_PAGINA}</span>
+      <span>Por <a href="/sobre/">{SITE.name}</a> · Portal NR1 na Prática</span>
+    </div>
   </article>
 </Base>

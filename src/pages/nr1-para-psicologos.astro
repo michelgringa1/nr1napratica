@@ -5,7 +5,6 @@ import Base from '../layouts/Base.astro';
 import CTA from '../components/CTA.astro';
 import TOC from '../components/TOC.astro';
 import FAQ from '../components/FAQ.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import BannerImersao from '../components/BannerImersao.astro';
 import CardLivro from '../components/CardLivro.astro';
@@ -204,12 +203,6 @@ const schemas = [
   </div>
 
   <article class="container article">
-    <Breadcrumbs crumbs={[['Início', '/'], ['NR-1 para psicólogos', path_]]} />
-    <div class="article-meta">
-      <span class="updated-badge">Atualizado em {DATA_PAGINA}</span>
-      <span>Conteúdo informativo · fontes oficiais</span>
-    </div>
-
     <div class="fact-box" id="resposta-rapida">
     <p><strong>Resposta rápida:</strong> o psicólogo pode atuar na gestão dos riscos psicossociais que a NR-1 exige no PGR. Segundo o MTE, a norma não reserva essa avaliação a uma categoria: a empresa designa quem tem conhecimento técnico adequado, e a equipe pode ser multiprofissional. A avaliação psicológica, quando necessária, é privativa do psicólogo, segundo o CFP.</p>
     </div>
@@ -462,6 +455,11 @@ const schemas = [
       <li>CVV, Centro de Valorização da Vida: telefone 188, 24 horas, sem custo de ligação. <a target="_blank" rel="noopener nofollow" href="https://cvv.org.br">cvv.org.br</a>, lido em 17/11/2026.</li>
     </ul>
 
+
+    <div class="article-meta">
+      <span class="updated-badge">Atualizado em {DATA_PAGINA}</span>
+      <span>Conteúdo informativo · fontes oficiais</span>
+    </div>
   </article>
 </Base>
 

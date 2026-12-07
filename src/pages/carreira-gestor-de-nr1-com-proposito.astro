@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import CTA from '../components/CTA.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
 import FAQ from '../components/FAQ.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import { SITE } from '../data/site';
@@ -68,12 +67,6 @@ const schemas = [
   </div>
 
   <article class="container article">
-    <Breadcrumbs crumbs={[['Início', '/'], ['Carreira com propósito', path]]} />
-    <div class="article-meta">
-      <span class="updated-badge">Atualizado em {SITE.updatedLabel}</span>
-      <span>Por <a href="/sobre/">{SITE.name}</a> · Portal NR1 na Prática</span>
-    </div>
-
     <div class="fact-box">
       <p style="margin:0;">
         <strong>Resposta rápida:</strong> a NR-1 tornou obrigatório gerir os riscos
@@ -186,5 +179,10 @@ const schemas = [
         { href: '/imersao-nr1-na-pratica/', label: 'Imersão NR1 na Prática, 5ª edição: datas, valor e inscrição' },
       ]}
     />
+
+    <div class="article-meta">
+      <span class="updated-badge">Atualizado em {SITE.updatedLabel}</span>
+      <span>Por <a href="/sobre/">{SITE.name}</a> · Portal NR1 na Prática</span>
+    </div>
   </article>
 </Base>

@@ -128,7 +128,22 @@ export function codigoPagina(pathname: string): string | null {
   return GO_PAGINAS[pathname] ?? null;
 }
 
-/** Páginas com barra lateral (livro e artigos): são as mesmas que têm código em GO_PAGINAS (todas com card do livro). */
+// Páginas fora de GO_PAGINAS que também têm barra lateral. Não têm link próprio da Shopee: usam o link geral do livro.
+const SO_BARRA: Record<string, string> = {
+  '/imersao-nr1-na-pratica/': 'imersao',
+  '/contato/': 'contato',
+  '/politica-de-privacidade/': 'privacidade',
+};
+
+/** Páginas com barra lateral (livro e artigos): todas, menos a Home e a 404. */
 export function temBarraLateral(pathname: string): boolean {
-  return GO_PAGINAS[pathname] !== undefined;
+  return pathname !== '/' && (GO_PAGINAS[pathname] !== undefined || SO_BARRA[pathname] !== undefined);
+}
+
+/** Código e endereço do botão do livro na barra lateral. */
+export function livroDaBarra(pathname: string): { pagina: string; href: string } {
+  const pagina = GO_PAGINAS[pathname];
+  if (pagina) return { pagina, href: goLivro(pathname) };
+  const codigo = SO_BARRA[pathname] ?? 'site';
+  return { pagina: codigo, href: `${GO_LIVRO}/?s=${codigo}_lateral` };
 }

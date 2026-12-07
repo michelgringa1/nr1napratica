@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import CTA from '../components/CTA.astro';
 import TOC from '../components/TOC.astro';
 import FAQ from '../components/FAQ.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import BannerImersao from '../components/BannerImersao.astro';
 import CardLivro from '../components/CardLivro.astro';
@@ -201,12 +200,6 @@ const schemas = [
   </div>
 
   <article class="container article">
-    <Breadcrumbs crumbs={[['Início', '/'], ["O que é a NR-1", path]]} />
-    <div class="article-meta">
-      <span class="updated-badge">Atualizado em {DATA_PAGINA}</span>
-      <span>Conteúdo informativo · fontes oficiais</span>
-    </div>
-
     <div class="fact-box" id="resposta-rapida">
     <p><strong>Resposta rápida:</strong> a NR-1 é a Norma Regulamentadora nº 1, que estabelece as disposições gerais, o campo de aplicação, os termos e as definições comuns a todas as normas de segurança e saúde no trabalho, além das diretrizes do gerenciamento de riscos ocupacionais (GRO). Ela vale para organizações e órgãos públicos com empregados CLT e, desde 26/05/2026, inclui os fatores de risco psicossociais.</p>
     </div>
@@ -463,6 +456,11 @@ const schemas = [
       <li>Advocacia-Geral da União. "AGU recebe sugestões sobre NR-1", Tomada de Subsídios nº 3/2026, 16/11/2026. <a target="_blank" rel="noopener" href="https://www.gov.br/agu/pt-br/comunicacao/noticias/agu-recebe-sugestoes-sobre-nr-1-ate-2-de-dezembro">https://www.gov.br/agu/pt-br/comunicacao/noticias/agu-recebe-sugestoes-sobre-nr-1-ate-2-de-dezembro</a>, lida em 19/11/2026.</li>
       <li>Imersão NR1 na Prática, 5ª edição "A Virada": página oficial. <a target="_blank" rel="noopener" href="https://iza-camargo.aiedadigital.com/">https://iza-camargo.aiedadigital.com/</a>, lida em 19/11/2026.</li>
     </ul>
+
+    <div class="article-meta">
+      <span class="updated-badge">Atualizado em {DATA_PAGINA}</span>
+      <span>Conteúdo informativo · fontes oficiais</span>
+    </div>
   </article>
 </Base>
 

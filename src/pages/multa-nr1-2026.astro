@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import TOC from '../components/TOC.astro';
 import FAQ from '../components/FAQ.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE } from '../data/site';
 import BannerImersao from '../components/BannerImersao.astro';
 import CardLivro from '../components/CardLivro.astro';
@@ -84,12 +83,6 @@ const schemas = [
   </div>
 
   <article class="container article">
-    <Breadcrumbs crumbs={[['Início', '/'], ['Multa da NR-1 em 2026', path]]} />
-    <div class="article-meta">
-      <span class="updated-badge">Atualizado em {SITE.updatedLabel}</span>
-      <span>Conteúdo informativo · não é consultoria jurídica</span>
-    </div>
-
     <div class="fact-box" id="quando">
       <h2 class="mt-0">Em resumo</h2>
       <ul>
@@ -254,5 +247,10 @@ const schemas = [
         oficial. Última revisão: {SITE.updatedLabel}.
       </small>
     </p>
+
+    <div class="article-meta">
+      <span class="updated-badge">Atualizado em {SITE.updatedLabel}</span>
+      <span>Conteúdo informativo · não é consultoria jurídica</span>
+    </div>
   </article>
 </Base>

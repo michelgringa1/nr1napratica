@@ -1,5 +1,5 @@
 ---
-import { SITE, temBarraLateral } from '../data/site';
+import { SITE, temBarraLateral, codigoPagina } from '../data/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import BarraLateral from '../components/BarraLateral.astro';
@@ -35,10 +35,10 @@ const {
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const ogImageAbs = new URL(ogImage, SITE.url).href;
 const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
-// Barra lateral (livro e artigos): só nas páginas com código em GO_PAGINAS (todas com card do livro). Imersão e as demais ficam fora.
+// Barra lateral (livro e artigos): todas as páginas menos a Home e a 404.
 const comBarra = temBarraLateral(Astro.url.pathname);
-// Popup do livro: as páginas da barra, menos a review da Formação (a página que vende o curso).
-const comPopup = comBarra && Astro.url.pathname !== '/formacao-gestor-de-nr1-izabella-camargo-review/';
+// Popup do livro: páginas com card do livro (GO_PAGINAS, Home inclusive), menos a review da Formação (a página que vende o curso).
+const comPopup = codigoPagina(Astro.url.pathname) !== null && Astro.url.pathname !== '/formacao-gestor-de-nr1-izabella-camargo-review/';
 ---
 <!doctype html>
 <html lang={SITE.lang}>

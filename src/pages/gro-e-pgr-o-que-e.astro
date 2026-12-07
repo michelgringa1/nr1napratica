@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import TOC from '../components/TOC.astro';
 import FAQ from '../components/FAQ.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE } from '../data/site';
 import BannerImersao from '../components/BannerImersao.astro';
 import CardLivro from '../components/CardLivro.astro';
@@ -75,12 +74,6 @@ const schemas = [
   </div>
 
   <article class="container article">
-    <Breadcrumbs crumbs={[['Início', '/'], ['GRO e PGR: o que é', path]]} />
-    <div class="article-meta">
-      <span class="updated-badge">Atualizado em {SITE.updatedLabel}</span>
-      <span>Conteúdo informativo · fontes oficiais (MTE)</span>
-    </div>
-
     <TOC items={toc} />
 
     <h2 id="o-que-e-gro">O que é GRO</h2>
@@ -219,5 +212,10 @@ const schemas = [
         Última revisão: {SITE.updatedLabel}.
       </small>
     </p>
+
+    <div class="article-meta">
+      <span class="updated-badge">Atualizado em {SITE.updatedLabel}</span>
+      <span>Conteúdo informativo · fontes oficiais (MTE)</span>
+    </div>
   </article>
 </Base>

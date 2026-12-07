@@ -5,7 +5,7 @@ import RelatedLinks from '../../components/RelatedLinks.astro';
 import FAQ from '../../components/FAQ.astro';
 import { getCollection, render } from 'astro:content';
 import { AUTHOR } from '../../data/site';
-import { articleSchema, faqSchema } from '../../data/schema';
+import { articleSchema, breadcrumbSchema, faqSchema } from '../../data/schema';
 import BannerImersao from '../../components/BannerImersao.astro';
 import CardLivro from '../../components/CardLivro.astro';
 
@@ -34,6 +34,7 @@ const schemas = [
     datePublished: d.pubDate.toISOString().slice(0, 10),
     dateModified: (d.updatedDate ?? d.pubDate).toISOString().slice(0, 10),
   }),
+  breadcrumbSchema([['Início', '/'], ['Blog', '/blog/'], [d.title, path]]),
   ...(d.faq && d.faq.length ? [faqSchema(d.faq)] : []),
 ];
 ---

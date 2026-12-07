@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import CTA from '../components/CTA.astro';
 import TOC from '../components/TOC.astro';
 import FAQ from '../components/FAQ.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import BannerImersao from '../components/BannerImersao.astro';
 import CardLivro from '../components/CardLivro.astro';
@@ -211,12 +210,6 @@ const schemas = [
   </div>
 
   <article class="container article">
-    <Breadcrumbs crumbs={[['Início', '/'], ['Consultoria de NR1', path]]} />
-    <div class="article-meta">
-      <span class="updated-badge">Atualizado em {DATA_PAGINA}</span>
-      <span>Conteúdo informativo · fontes oficiais</span>
-    </div>
-
     <div class="fact-box" id="resposta-rapida">
     <p><strong>Resposta rápida:</strong> consultoria de NR1 é o serviço de apoiar uma empresa na gestão dos riscos psicossociais exigida pela NR-1: diagnóstico, inventário, plano de ação e acompanhamento. A responsabilidade pelo PGR continua com a empresa, que designa quem tem conhecimento técnico adequado. A proposta e o preço nascem do escopo combinado com o cliente.</p>
     </div>
@@ -480,6 +473,11 @@ const schemas = [
       <li>Imersão NR1 na Prática, 5ª edição: programa oficial. https://iza-camargo.aiedadigital.com/, lido em 17/11/2026.</li>
       <li>CVV, Centro de Valorização da Vida: telefone 188, 24 horas, sem custo de ligação. <a target="_blank" rel="noopener nofollow" href="https://cvv.org.br">cvv.org.br</a>, lido em 17/11/2026.</li>
     </ul>
+
+    <div class="article-meta">
+      <span class="updated-badge">Atualizado em {DATA_PAGINA}</span>
+      <span>Conteúdo informativo · fontes oficiais</span>
+    </div>
   </article>
 </Base>
 

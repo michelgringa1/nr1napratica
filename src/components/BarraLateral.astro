@@ -1,16 +1,15 @@
 ---
 import { getCollection } from 'astro:content';
-import { goLivro, codigoPagina } from '../data/site';
+import { livroDaBarra } from '../data/site';
 
 /**
  * Barra lateral (livro "Dá um Tempo!" e artigos do blog). Modelo: andreavermont.blog (lateral.html), adaptado ao tema NR1.
- * Entra só nas páginas de GO_PAGINAS (temBarraLateral), via layouts/Base.astro. Não entra na página da Imersão nem nas demais.
+ * Entra em todas as páginas menos a Home e a 404 (temBarraLateral), via layouts/Base.astro.
  * Botão do livro: o mesmo endereço do CardLivro (goLivro), com data-cta-source "<pagina>_lateral".
  * Lista de guias: guias fixos abaixo (sem noindex, sem 404 e sem /vai/) + posts do blog (coleção), gerada na hora do build.
  */
 const pathname = Astro.url.pathname;
-const pagina = codigoPagina(pathname) ?? 'site';
-const href = goLivro(pathname);
+const { pagina, href } = livroDaBarra(pathname);
 
 // Guias de página (sem noindex). Guia novo: acrescentar aqui.
 const GUIAS: { href: string; titulo: string }[] = [
@@ -222,8 +221,8 @@ const atual = (h: string) => h === pathname;
       margin: 0;
       padding: 40px 0 0;
     }
-    /* Artigo que abre com imagem: topo da imagem na mesma linha do cartão da barra (40 px) */
-    .com-lateral .article:has(> .editorial-img:first-child) { padding-top: 40px; }
-    .com-lateral .article > .editorial-img:first-child { margin-top: 0; }
+    /* O primeiro bloco do texto (imagem ou não) começa na mesma linha do cartão da barra (40 px) */
+    .com-lateral .article { padding-top: 40px; }
+    .com-lateral .article > :first-child { margin-top: 0; }
   }
 </style>
