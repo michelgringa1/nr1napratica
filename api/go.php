@@ -69,7 +69,10 @@ header("Cache-Control: no-store, max-age=0");
 header("X-Robots-Tag: noindex, nofollow");
 if (!isset($map[$p])) { header("Location: /", true, 302); exit; }
 list($url, $sub, $pre) = $map[$p];
-$target = ($sub !== "" && $s !== "") ? $url . (strpos($url, "?") !== false ? "&" : "?") . $sub . "=" . $pre . $s : $url;
+// A Hotmart corta o src no primeiro "_" (painel, 12/12/2026); o hifen fica inteiro. So muda o valor enviado, nao o registro.
+$val = $pre . $s;
+if (preg_match('~^https://(?:go|pay)\.hotmart\.com/~', $url)) { $val = str_replace('_', '-', $val); }
+$target = ($sub !== "" && $s !== "") ? $url . (strpos($url, "?") !== false ? "&" : "?") . $sub . "=" . $val : $url;
 
 $ua = (string) ($_SERVER["HTTP_USER_AGENT"] ?? "");
 $bot = (preg_match('/bot|crawl|spider|slurp|preview|scan|facebookexternalhit|google-|bingpreview|headless|python|curl|wget|java\/|go-http|monitor|lighthouse/i', $ua) || (($_SERVER["REQUEST_METHOD"] ?? "") === "HEAD")) ? 1 : 0;
