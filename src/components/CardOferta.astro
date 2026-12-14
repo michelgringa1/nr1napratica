@@ -4,7 +4,7 @@ import type { Oferta } from '../data/site';
  * Card das ofertas low ticket (14/12/2026). Entra pelo BannerImersao.astro, no lugar do banner, nas páginas de
  * OFERTA_POR_PAGINA (site.ts). Só fatos lidos em 14/12/2026 nas páginas de cada produto. Sem contagem regressiva,
  * sem número de alunos e sem promessa de ganho.
- * Docs e Business: o botão leva à página própria (os botões /go/ ficam lá); o e-book segue direto pelo /go/.
+ * Docs e Business: o botão leva à página própria (os botões /go/ ficam lá); o e-book e o Curso Aprofundada seguem direto pelo /go/.
  */
 interface Props {
   tipo: Oferta;
@@ -20,6 +20,14 @@ const OFERTAS = {
     itens: ['O que a NR-1 pede, em linguagem simples', 'O mapa das 6 etapas, do planejamento à ação', 'O teste dos 3 caminhos para começar'],
     preco: 'De R$ 97 por R$ 19',
     botao: 'Ver o e-book por R$ 19',
+  },
+  aprofundada: {
+    selo: 'Curso gravado · com Izabella Camargo',
+    titulo: 'Curso NR1 Aprofundada',
+    frase: '6 aulas, cerca de 3 horas, para entender cada parte da NR-1 com especialistas no tema, no seu ritmo.',
+    itens: ['As 6 etapas vivas da NR1, com Izabella Camargo', 'GRO, PGR e riscos psicossociais na prática', 'Visão jurídica e o custo previdenciário (FAP, RAT, NTEP)'],
+    preco: 'R$ 197 ou 12x de R$ 19,78',
+    botao: 'Ver o curso por R$ 197',
   },
   docs: {
     selo: 'Modelos prontos para editar',

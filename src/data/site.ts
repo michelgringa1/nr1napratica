@@ -153,7 +153,7 @@ export function livroDaBarra(pathname: string): { pagina: string; href: string }
 // (BannerImersao.astro decide). Preço, garantia e conteúdo lidos em 14/12/2026 nas páginas dos produtos.
 // O `s` do botão É o `src` que a Hotmart recebe: lt-<codigo-da-pagina> (sem "_", a Hotmart corta nele).
 // ---------------------------------------------------------------------------
-export type Oferta = 'ebook' | 'docs' | 'business';
+export type Oferta = 'ebook' | 'aprofundada' | 'docs' | 'business';
 
 const OFERTA_POR_PAGINA: Record<string, Oferta> = {
   '/blog/gestor-de-nr1-o-que-faz/': 'ebook',
@@ -170,10 +170,14 @@ const OFERTA_POR_PAGINA: Record<string, Oferta> = {
   '/consultoria-de-nr1/': 'business',
   '/blog/quanto-ganha-consultor-nr1/': 'business',
   '/carreira-gestor-de-nr1-com-proposito/': 'business',
+  '/multa-nr1-2026/': 'aprofundada',
+  '/fap-2027/': 'aprofundada',
+  '/blog/': 'aprofundada',
 };
 
 const SLUG_DA_OFERTA: Record<Oferta, string> = {
   ebook: 'nr1-ebook-comecar',
+  aprofundada: 'nr1-aprofundada',
   docs: 'nr1-docs',
   business: 'nr1-business',
 };
