@@ -78,6 +78,8 @@ function nr1_page_label($path) {
     '/o-que-e-nr-1/' => 'O que é a NR-1',
     '/nr-1-saude-mental-no-trabalho/' => 'NR-1 e saúde mental',
     '/nr1-para-psicologos/' => 'NR-1 para psicólogos',
+    '/kit-documentos-nr1/' => 'NR1 Docs',
+    '/nr1-business/' => 'NR1 Business',
     '/sobre/' => 'Sobre', '/contato/' => 'Contato', '/blog/' => 'Blog',
   ];
   $clean = strtok($path, '?');
