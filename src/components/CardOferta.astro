@@ -1,0 +1,141 @@
+---
+import type { Oferta } from '../data/site';
+/**
+ * Card das ofertas low ticket (14/12/2026). Entra pelo BannerImersao.astro, no lugar do banner, nas páginas de
+ * OFERTA_POR_PAGINA (site.ts). Só fatos lidos em 14/12/2026 nas páginas de cada produto. Sem contagem regressiva,
+ * sem número de alunos e sem promessa de ganho.
+ */
+interface Props {
+  tipo: Oferta;
+  href: string;
+}
+const { tipo, href } = Astro.props;
+
+const OFERTAS = {
+  ebook: {
+    selo: 'E-book · com Izabella Camargo',
+    titulo: 'NR1: por onde começar',
+    frase: 'Em 5 passos, do que a NR-1 pede até o seu caminho de atuação, com o conteúdo técnico de 5 professores.',
+    itens: ['O que a NR-1 pede, em linguagem simples', 'O mapa das 6 etapas, do planejamento à ação', 'O teste dos 3 caminhos para começar'],
+    preco: 'De R$ 97 por R$ 19',
+    botao: 'Ver o e-book por R$ 19',
+  },
+  docs: {
+    selo: 'Modelos prontos para editar',
+    titulo: 'NR1 Docs',
+    frase: 'Biblioteca de documentos para quem trabalha com a NR-1, da mesma produtora da Formação Gestor de NR1.',
+    itens: ['Modelos de propostas comerciais', 'Contratos e outros documentos essenciais', 'Você edita e personaliza para cada empresa'],
+    preco: 'R$ 200 ou 12x de R$ 20,08',
+    botao: 'Ver o NR1 Docs',
+  },
+  business: {
+    selo: 'Treinamento prático',
+    titulo: 'NR1 Business',
+    frase: 'Para transformar o conhecimento em NR-1 em serviço para empresas, da mesma produtora da Formação Gestor de NR1.',
+    itens: ['Prospecção de empresas e propostas comerciais', 'Precificação dos serviços', 'Negociação e fechamento de contratos'],
+    preco: 'R$ 300 ou 12x de R$ 30,12',
+    botao: 'Ver o NR1 Business',
+  },
+};
+const o = OFERTAS[tipo];
+---
+
+<div class="card-oferta">
+  <p class="card-oferta__selo">{o.selo}</p>
+  <p class="card-oferta__titulo">{o.titulo}</p>
+  <p class="card-oferta__frase">{o.frase}</p>
+  <ul class="card-oferta__itens">
+    {o.itens.map((item) => <li>{item}</li>)}
+  </ul>
+  <p class="card-oferta__preco">{o.preco}</p>
+  <a class="btn-cta" href={href} target="_blank" rel="sponsored nofollow noopener">{o.botao}</a>
+  <p class="card-oferta__nota">Garantia de 7 dias. Preço lido em 14/12/2026.</p>
+</div>
+
+<style>
+  .card-oferta {
+    margin: 2.2rem 0 2.4rem;
+    padding: 1.6rem 1.5rem 1.3rem;
+    background: var(--branco);
+    border: 1px solid var(--cinza-200);
+    border-top: 4px solid var(--azul-900);
+    border-radius: var(--radius);
+    box-shadow: var(--sombra);
+    text-align: center;
+  }
+
+  .card-oferta__selo {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--cinza-700);
+  }
+
+  .card-oferta__titulo {
+    margin: 0.35rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--azul-900);
+  }
+
+  .card-oferta__frase {
+    margin: 0.5rem auto 0;
+    max-width: 34em;
+    font-size: 0.96rem;
+    line-height: 1.5;
+    color: var(--cinza-700);
+  }
+
+  .card-oferta__itens {
+    display: inline-block;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+    font-size: 0.93rem;
+    line-height: 1.55;
+    color: var(--cinza-700);
+  }
+
+  .card-oferta__itens li {
+    margin: 0 0 0.25rem;
+    padding-left: 1.5rem;
+    text-indent: -1.5rem;
+  }
+
+  .card-oferta__itens li::before {
+    content: '✔';
+    display: inline-block;
+    width: 1.5rem;
+    text-indent: 0;
+    color: var(--azul-700);
+  }
+
+  .card-oferta__preco {
+    margin: 0.8rem 0 0.9rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--azul-900);
+  }
+
+  .card-oferta__nota {
+    margin: 0.7rem 0 0;
+    font-size: 0.8rem;
+    color: var(--cinza-700);
+  }
+
+  @media (max-width: 520px) {
+    .card-oferta {
+      padding: 1.3rem 1.1rem 1.1rem;
+    }
+
+    .card-oferta .btn-cta {
+      display: block;
+      padding: 13px 16px;
+    }
+  }
+</style>

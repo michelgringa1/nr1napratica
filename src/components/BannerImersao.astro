@@ -1,5 +1,6 @@
 ---
-import { GO_IMERSAO } from '../data/site';
+import { GO_IMERSAO, ofertaDaPagina } from '../data/site';
+import CardOferta from './CardOferta.astro';
 /**
  * Banner da Imersão NR1 na Prática (5ª edição, "A Virada", 5 e 6/12/2026).
  * Entra no meio do conteúdo das páginas, num intervalo natural entre seções.
@@ -56,8 +57,11 @@ const variante: Variante = Astro.props.variante ?? VARIANTE_POR_PAGINA[caminho] 
 
 // /go/ (D34): o `s` é o `src` que a Hotmart já recebia (bannerblg); o destino real está em scripts/go-map.json.
 const href = `${GO_IMERSAO}?s=bannerblg`;
+// 14/12/2026: nas páginas com oferta low ticket, o card dela entra NO LUGAR do banner (ver OFERTA_POR_PAGINA em site.ts).
+const oferta = ofertaDaPagina(caminho);
 ---
 
+{oferta ? <CardOferta tipo={oferta.tipo} href={oferta.href} /> : (
 <div class="banner-imersao-bloco">
 <a
   class="banner-imersao"
@@ -79,6 +83,7 @@ const href = `${GO_IMERSAO}?s=bannerblg`;
   <a href="/imersao-nr1-na-pratica/">Datas, valor e programa da Imersão NR1 na Prática →</a>
 </p>
 </div>
+)}
 
 <style>
   .banner-imersao-bloco {

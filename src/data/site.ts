@@ -147,3 +147,40 @@ export function livroDaBarra(pathname: string): { pagina: string; href: string }
   const codigo = SO_BARRA[pathname] ?? 'site';
   return { pagina: codigo, href: `${GO_LIVRO}/?s=${codigo}_lateral` };
 }
+
+// ---------------------------------------------------------------------------
+// Ofertas low ticket (14/12/2026, links enviados pelo Michel). Uma oferta por página, no lugar do banner da Imersão
+// (BannerImersao.astro decide). Preço, garantia e conteúdo lidos em 14/12/2026 nas páginas dos produtos.
+// O `s` do botão É o `src` que a Hotmart recebe: lt-<codigo-da-pagina> (sem "_", a Hotmart corta nele).
+// ---------------------------------------------------------------------------
+export type Oferta = 'ebook' | 'docs' | 'business';
+
+const OFERTA_POR_PAGINA: Record<string, Oferta> = {
+  '/blog/gestor-de-nr1-o-que-faz/': 'ebook',
+  '/o-que-e-nr-1/': 'ebook',
+  '/nr-1-saude-mental-no-trabalho/': 'ebook',
+  '/nr-1-atualizada-2026/': 'ebook',
+  '/nr1-para-psicologos/': 'ebook',
+  '/blog/como-atuar-com-nr1-sem-diploma/': 'ebook',
+  '/por-que-se-tornar-gestor-de-nr1-agora/': 'ebook',
+  '/mapeamento-de-riscos-psicossociais/': 'docs',
+  '/gro-e-pgr-o-que-e/': 'docs',
+  '/aep-avaliacao-ergonomica-preliminar/': 'docs',
+  '/riscos-psicossociais-exemplos/': 'docs',
+  '/consultoria-de-nr1/': 'business',
+  '/blog/quanto-ganha-consultor-nr1/': 'business',
+  '/carreira-gestor-de-nr1-com-proposito/': 'business',
+};
+
+const SLUG_DA_OFERTA: Record<Oferta, string> = {
+  ebook: 'nr1-ebook-comecar',
+  docs: 'nr1-docs',
+  business: 'nr1-business',
+};
+
+/** Oferta low ticket da página, ou null (a página segue com o banner da Imersão). */
+export function ofertaDaPagina(pathname: string): { tipo: Oferta; href: string } | null {
+  const tipo = OFERTA_POR_PAGINA[pathname];
+  if (!tipo) return null;
+  return { tipo, href: `/go/${SLUG_DA_OFERTA[tipo]}/?s=lt-${GO_PAGINAS[pathname]}` };
+}
