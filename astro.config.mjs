@@ -41,6 +41,9 @@ export default defineConfig({
           '/blog/gestor-de-nr1-o-que-faz/': '2026-12-03',
           '/blog/quanto-ganha-consultor-nr1/': '2026-12-03',
           '/por-que-se-tornar-gestor-de-nr1-agora/': '2026-12-03',
+          '/consultoria-de-nr1/': '2026-12-14',
+          '/kit-documentos-nr1/': '2026-12-14',
+          '/nr1-business/': '2026-12-14',
         };
         item.lastmod = `${ALTERADAS[new URL(item.url).pathname] ?? '2026-11-20'}T00:00:00.000Z`;
         return item;

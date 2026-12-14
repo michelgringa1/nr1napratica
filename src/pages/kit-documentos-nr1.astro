@@ -1,0 +1,508 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../layouts/Base.astro';
+import TOC from '../components/TOC.astro';
+import FAQ from '../components/FAQ.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import EditorialFigure from '../components/EditorialFigure.astro';
+import { AUTHOR } from '../data/site';
+import {
+  articleSchema,
+  faqSchema,
+  breadcrumbSchema,
+  howToSchema,
+  ENTITIES,
+  type FaqItem,
+} from '../data/schema';
+
+/**
+ * NR1 Docs: página própria do produto low ticket, aprovada pelo Michel em 14/12/2026 ("Aprovar tudo", M1 a M8).
+ * Texto: rascunhos/kit-documentos-nr1.md, convertido por script em 14/12/2026 (não reescrito à mão; só as tags [Mn] saíram).
+ * 5 botões /go/nr1-docs/?s=lt-docs-<posição> (o `s` vira o `src` da Hotmart).
+ * Fora de GO_PAGINAS: sem barra lateral, popup, banner da Imersão e card do livro (M7/A5).
+ * Figuras (EditorialFigure) só aparecem se o .webp existir; o og cai no padrão enquanto o arquivo próprio não existir.
+ * Capa oficial: imagem do produto na página pública da Hotmart (origem anotada no status). Sem Product/Offer/Review (M2).
+ */
+const title = "NR1 Docs: kit de documentos NR1 editáveis para consultores";
+const description =
+  "NR1 Docs reúne modelos de propostas, contratos e outros documentos para editar. Veja o que é, para quem serve, preço e garantia de 7 dias.";
+const path_ = '/kit-documentos-nr1/';
+const OG_PROPRIA = '/images/og-kit-documentos-nr1.jpg';
+const imagemOg = fs.existsSync(path.join(process.cwd(), 'public', OG_PROPRIA.replace(/^\//, ''))) ? OG_PROPRIA : '/og-default.png';
+
+const DATA_PAGINA = '14/12/2026';
+const DATA_ISO = '2026-12-14';
+const ROTULO_PAGINA = 'Dezembro/2026';
+
+const toc = [
+  {
+    "id": "o-que-e",
+    "label": "O que é o NR1 Docs?"
+  },
+  {
+    "id": "documentos",
+    "label": "Que documentos vêm no NR1 Docs?"
+  },
+  {
+    "id": "para-quem",
+    "label": "Para quem o NR1 Docs serve?"
+  },
+  {
+    "id": "o-que-a-nr1-exige",
+    "label": "Que documentos a NR-1 exige da empresa?"
+  },
+  {
+    "id": "modelo-oficial",
+    "label": "Existe modelo oficial de documento da NR-1?"
+  },
+  {
+    "id": "proposta",
+    "label": "O que uma proposta de serviço de NR-1 precisa deixar claro?"
+  },
+  {
+    "id": "contrato",
+    "label": "Que cuidados um contrato de serviço de NR-1 pede?"
+  },
+  {
+    "id": "adaptar",
+    "label": "Como adaptar um modelo pronto para cada empresa?"
+  },
+  {
+    "id": "preco",
+    "label": "Quanto custa o NR1 Docs e como funciona a garantia?"
+  },
+  {
+    "id": "confiavel",
+    "label": "O NR1 Docs é confiável?"
+  },
+  {
+    "id": "destaques",
+    "label": "Quais são os destaques do NR1 Docs?"
+  },
+  {
+    "id": "faq",
+    "label": "Perguntas frequentes sobre o NR1 Docs"
+  },
+  {
+    "id": "proximo-passo",
+    "label": "Seus documentos prontos para o próximo cliente"
+  },
+  {
+    "id": "fontes",
+    "label": "Fontes"
+  }
+];
+
+const faqItems: FaqItem[] = [
+  {
+    "q": "O NR1 Docs é da Izabella Camargo?",
+    "a": "<p>O NR1 Docs é publicado na Hotmart pela Coude Marketing Digital, a mesma produtora da Formação Gestor de NR1 e da Imersão NR1 na Prática, conhecidas pelo trabalho da Izabella Camargo com a NR-1.</p>"
+  },
+  {
+    "q": "Posso editar os documentos do NR1 Docs?",
+    "a": "<p>Pode. Os documentos são vendidos prontos para editar e personalizar. Você troca os dados, ajusta o escopo e coloca a sua identidade em cada proposta e contrato.</p>"
+  },
+  {
+    "q": "O NR1 Docs serve para contrato de consultoria de NR-1?",
+    "a": "<p>Serve. O kit traz modelos de contratos para quem trabalha com a NR-1. Antes do primeiro uso, ajuste o texto ao seu caso com um advogado de sua confiança e deixe clara a responsabilidade da empresa pelo PGR.</p>"
+  },
+  {
+    "q": "O NR1 Docs serve para psicólogo?",
+    "a": "<p>Serve. O kit é para quem trabalha com a NR-1, e o psicólogo organizacional que presta serviço às empresas usa propostas e contratos como qualquer consultor. Veja também o guia <a href=\"/nr1-para-psicologos/\">NR-1 para psicólogos</a>.</p>"
+  },
+  {
+    "q": "O NR1 Docs tem garantia?",
+    "a": "<p>Tem. A garantia é de 7 dias, pela Hotmart. Se o kit não servir para a sua rotina, você pede o reembolso dentro desse prazo.</p>"
+  },
+  {
+    "q": "Como acesso o NR1 Docs depois da compra?",
+    "a": "<p>O acesso é online, em português, em qualquer dispositivo: computador, tablet ou celular.</p>"
+  },
+  {
+    "q": "Dá para parcelar o NR1 Docs?",
+    "a": "<p>Dá. Em 14/12/2026, a página da Hotmart mostrava 12x de R$ 20,08, ou R$ 200 à vista. Confira o valor atual na página de compra.</p>"
+  },
+  {
+    "q": "O NR1 Docs substitui o PGR da empresa?",
+    "a": "<p>Não. O PGR é o programa de cada organização, elaborado sob a responsabilidade dela (NR-1, item 1.5.7.2), com inventário de riscos e plano de ação próprios.</p>"
+  }
+];
+
+// HowTo: os 7 passos da lista numerada do H2 "Como adaptar um modelo pronto" (texto visível).
+const passos: [string, string][] = [
+  [
+    "Identifique as partes",
+    "Identifique as partes. Razão social, CNPJ, endereço e o nome de quem assina pela empresa. Confira tudo com o cliente antes de seguir."
+  ],
+  [
+    "Descreva o contexto",
+    "Descreva o contexto. Uma ou duas frases sobre o que a empresa pediu e por quê, com as palavras que ela usou na conversa."
+  ],
+  [
+    "Defina o escopo",
+    "Defina o escopo. Liste as unidades, os setores e o número aproximado de trabalhadores envolvidos. Escreva também o que fica de fora."
+  ],
+  [
+    "Ajuste as entregas",
+    "Ajuste as entregas. Diga o que a empresa recebe em cada etapa e em que formato, para que ninguém espere algo diferente."
+  ],
+  [
+    "Feche prazos e valores",
+    "Feche prazos e valores. Coloque datas reais no cronograma, o valor, a forma de pagamento e a validade da proposta."
+  ],
+  [
+    "Revise datas e assinaturas",
+    "Revise datas e assinaturas. Documento sem data e sem assinatura perde força. Confira cada campo de data, nome e cargo."
+  ],
+  [
+    "Faça a revisão final",
+    "Faça a revisão final. Leia o documento como se fosse o cliente. Retire tudo o que sobrou do modelo e não se aplica àquela empresa."
+  ]
+];
+
+const schemas = [
+  articleSchema({
+    headline: "NR1 Docs: kit de documentos editáveis para quem trabalha com a NR-1",
+    description,
+    url: path_,
+    image: imagemOg,
+    datePublished: DATA_ISO,
+    dateModified: DATA_ISO,
+    authorName: AUTHOR.name,
+    mentions: [
+      { '@type': 'Thing', name: 'NR1 Docs' },
+      ENTITIES.riscosPsicossociais,
+      ENTITIES.pgr,
+      ENTITIES.gro,
+    ],
+    keywords: [
+  "nr1 docs",
+  "kit nr1",
+  "documentos nr1",
+  "modelo nr1",
+  "modelo de proposta nr1",
+  "contrato nr1",
+  "kit de documentos nr1"
+],
+  }),
+  howToSchema("Como adaptar um modelo de documento de NR-1 para cada empresa", passos, "Sete passos para personalizar um modelo pronto de proposta, contrato ou documento de apoio para cada empresa."),
+  faqSchema(faqItems),
+  breadcrumbSchema([['Início', '/'], ['NR1 Docs', path_]]),
+];
+---
+<Base title={title} description={description} schemas={schemas} ogType="article" ogImage={imagemOg}>
+  <div class="page-hero">
+    <div class="container">
+      <p class="kicker">Produto · Atualizado em {ROTULO_PAGINA}</p>
+      <h1>NR1 Docs: kit de documentos editáveis para quem trabalha com a NR-1</h1>
+    </div>
+  </div>
+
+  <article class="container article">
+    <div class="fact-box" id="resposta-rapida">
+    <p><strong>Resposta rápida:</strong> o NR1 Docs é uma biblioteca de documentos profissionais prontos para editar e personalizar, feita para quem trabalha com a NR-1. Reúne modelos de propostas comerciais, contratos e outros documentos essenciais. Custa R$ 200 ou 12x de R$ 20,08 (lido em 14/12/2026), com garantia de 7 dias pela Hotmart.</p>
+    </div>
+
+    <div class="cta-wrap">
+      <a class="btn-cta" href="/go/nr1-docs/?s=lt-docs-hero" target="_blank" rel="sponsored nofollow noopener">Ver o NR1 Docs →</a>
+    </div>
+
+    <div class="fact-box" id="destaques">
+    <h3>Destaques</h3>
+    <ul class="checks">
+      <li>✔ Modelos de propostas comerciais prontos para editar</li>
+      <li>✔ Modelos de contratos para formalizar o seu serviço</li>
+      <li>✔ Outros documentos essenciais para quem trabalha com a NR-1</li>
+      <li>✔ Economia de tempo na preparação de materiais</li>
+      <li>✔ Acesso online, em português, em qualquer dispositivo</li>
+      <li>✔ Garantia de 7 dias e compra pela Hotmart</li>
+    </ul>
+    </div>
+
+    <div class="table-wrap">
+    <table>
+    <thead>
+    <tr><th>Item</th><th>NR1 Docs</th></tr>
+    </thead>
+    <tbody>
+    <tr><td>O que é</td><td>Biblioteca de documentos profissionais prontos para editar e personalizar</td></tr>
+    <tr><td>O que vem</td><td>Modelos de propostas comerciais, contratos e outros documentos essenciais</td></tr>
+    <tr><td>Para quem</td><td>Quem trabalha com a NR-1</td></tr>
+    <tr><td>Produtora</td><td>Coude Marketing Digital, a mesma produtora da Formação Gestor de NR1</td></tr>
+    <tr><td>Preço</td><td>R$ 200 ou 12x de R$ 20,08, lido em 14/12/2026</td></tr>
+    <tr><td>Garantia</td><td>7 dias</td></tr>
+    <tr><td>Acesso</td><td>Online, em português, em qualquer dispositivo</td></tr>
+    <tr><td>Onde comprar</td><td>Hotmart, pelo botão desta página</td></tr>
+    </tbody>
+    </table>
+    </div>
+
+    <p class="nota-fonte"><small><em>Fonte: página do NR1 Docs na Hotmart, lida em 14/12/2026.</em></small></p>
+
+    <figure class="capa-oficial">
+      <img src="/images/editorial/nr1-docs-capa-oficial.webp" alt="Capa oficial do NR1 Docs na Hotmart" width="600" height="600" loading="lazy" decoding="async" />
+      <figcaption>Capa oficial do produto na Hotmart.</figcaption>
+    </figure>
+
+    <TOC items={toc} />
+
+    <EditorialFigure file="kit-documentos-nr1-1-escritorio-impressora.webp" alt="Homem de cabelo grisalho, de costas, retira uma folha em branco de uma impressora compacta num escritório doméstico com estantes de madeira, sob a luz dourada do fim da tarde." caption="Imagem ilustrativa" formato="16x9" prioridade />
+
+    <h2 id="o-que-e">O que é o NR1 Docs?</h2>
+
+    <p>O NR1 Docs é uma biblioteca de documentos profissionais prontos para editar e personalizar, criada para quem trabalha com a NR-1. Em vez de começar cada proposta ou contrato do zero, você parte de um modelo já organizado e o ajusta à empresa que vai atender.</p>
+
+    <p>A proposta do produto é economizar tempo na preparação de materiais, organizar os seus processos e apresentar os seus serviços às empresas com mais profissionalismo.</p>
+
+    <p>O produto é vendido pela Hotmart, plataforma de produtos digitais, com acesso online em qualquer dispositivo e garantia de 7 dias. Quem publica é a Coude Marketing Digital, a mesma produtora da Formação Gestor de NR1.</p>
+
+    <h2 id="documentos">Que documentos vêm no NR1 Docs?</h2>
+
+    <p>A página oficial do NR1 Docs cita três tipos de documentos:</p>
+
+    <ul class="checks">
+      <li>✔ <strong>Modelos de propostas comerciais:</strong> para apresentar o seu serviço à empresa com mais profissionalismo.</li>
+      <li>✔ <strong>Modelos de contratos:</strong> para formalizar o trabalho combinado com o cliente.</li>
+      <li>✔ <strong>Outros documentos essenciais.</strong></li>
+    </ul>
+
+    <p>Todos chegam prontos para editar e personalizar. Na prática, isso quer dizer que você troca os dados, ajusta o escopo e coloca a sua identidade em cada arquivo.</p>
+
+    <div class="cta-wrap">
+      <a class="btn-cta" href="/go/nr1-docs/?s=lt-docs-conteudo" target="_blank" rel="sponsored nofollow noopener">Quero o NR1 Docs →</a>
+    </div>
+
+    <h2 id="para-quem">Para quem o NR1 Docs serve?</h2>
+
+    <p>O NR1 Docs foi pensado para quem já trabalha com a NR-1. Ele é ideal para você se:</p>
+
+    <ul class="checks">
+      <li>✔ é consultor e quer enviar propostas com padrão profissional desde o primeiro contato;</li>
+      <li>✔ é técnico ou engenheiro de segurança do trabalho e passou a receber pedidos ligados aos riscos psicossociais;</li>
+      <li>✔ é psicólogo organizacional e quer formalizar os serviços que presta às empresas;</li>
+      <li>✔ trabalha com RH e atende empresas como prestador de serviço;</li>
+      <li>✔ quer parar de reescrever contrato e proposta a cada cliente novo;</li>
+      <li>✔ quer apresentar os seus serviços às empresas com mais profissionalismo.</li>
+    </ul>
+
+    <EditorialFigure file="kit-documentos-nr1-2-modelo-editavel.webp" alt="Ilustração de um notebook aberto com um modelo de documento em blocos, em que um lápis preenche um campo destacado em verde, ao lado de três folhas empilhadas." caption="Imagem ilustrativa" formato="1x1" lado="direita">
+
+    <p>O ponto em comum é a rotina de atender empresas. Se você ainda está entendendo a norma, comece pelo guia <a href="/o-que-e-nr-1/">o que é a NR-1</a> e pela <a href="/formacao-gestor-de-nr1-izabella-camargo-review/">Formação Gestor de NR1</a>, e use o kit quando chegar a hora de vender o serviço.</p>
+
+    <p>Daqui em diante, este guia explica o que a NR-1 pede das empresas e como tirar o máximo de um modelo pronto. É orientação geral, com fonte oficial, que vale para qualquer documento comercial que você use.</p>
+
+    </EditorialFigure>
+
+    <h2 id="o-que-a-nr1-exige">Que documentos a NR-1 exige da empresa?</h2>
+
+    <p>A NR-1 pede que a empresa registre a gestão dos riscos ocupacionais, incluindo os fatores de risco psicossociais relacionados ao trabalho, no Programa de Gerenciamento de Riscos (PGR). Segundo as Perguntas e Respostas do Ministério do Trabalho e Emprego (MTE), a documentação obrigatória inclui três peças (pergunta 2):</p>
+
+    <ol>
+      <li><strong>Inventário de riscos:</strong> consolida a identificação dos perigos e a avaliação dos riscos.</li>
+      <li><strong>Plano de ação:</strong> as medidas de prevenção, com responsáveis e cronograma.</li>
+      <li><strong>Documento dos critérios:</strong> os critérios que a empresa adotou para avaliar e classificar os riscos.</li>
+    </ol>
+
+    <p>Para microempresas e empresas de pequeno porte de graus de risco 1 e 2 dispensadas do PGR, o MTE informa que a Avaliação Ergonômica Preliminar (AEP) se torna o documento obrigatório para evidenciar a gestão dos riscos (pergunta 2). O guia da <a href="/aep-avaliacao-ergonomica-preliminar/">AEP</a> mostra como ela funciona.</p>
+
+    <p>Esses documentos são elaborados sob a responsabilidade da organização, datados e assinados (NR-1, item 1.5.7.2). Eles nascem da realidade de cada empresa: dos setores, das atividades e da conversa com os trabalhadores. O passo a passo completo está em <a href="/gro-e-pgr-o-que-e/">GRO e PGR explicados</a> e no guia de <a href="/mapeamento-de-riscos-psicossociais/">mapeamento de riscos psicossociais</a>.</p>
+
+    <p>Já a proposta e o contrato são documentos de outra natureza: organizam a relação entre você e o cliente. Uns e outros andam juntos. A proposta abre a porta, o contrato define o trabalho, e o inventário e o plano de ação são o resultado técnico que você entrega.</p>
+
+    <h2 id="modelo-oficial">Existe modelo oficial de documento da NR-1?</h2>
+
+    <p>Não existe um modelo único obrigatório. Segundo o MTE, a NR-17 não estabelece modelo padronizado para a AEP, e cabe à organização definir a metodologia e o formato que vai usar (Perguntas e Respostas, pergunta 5).</p>
+
+    <p>O próprio MTE aponta onde buscar referência: o Manual do GRO/PGR traz exemplos orientativos de inventário de riscos e de plano de ação nas páginas 94, 95 e 97 (pergunta 5). Eles servem de base para quem quer conferir se o próprio documento cobre o que se espera.</p>
+
+    <p>O que a norma fixa é o conteúdo, não o desenho da página. O inventário precisa atender ao conteúdo mínimo do item 1.5.7.3.2 da NR-1, e o questionário, quando usado, não é obrigatório: métodos qualitativos e participativos também valem (pergunta 8).</p>
+
+    <p>Essa liberdade de formato é uma boa notícia para quem presta serviço. Você pode ter o seu padrão de documentos, com a sua identidade, desde que o conteúdo atenda ao que a norma pede.</p>
+
+    <h2 id="proposta">O que uma proposta de serviço de NR-1 precisa deixar claro?</h2>
+
+    <p>Uma boa proposta responde, numa leitura só, às perguntas de quem decide. Cinco pontos não podem faltar:</p>
+
+    <ol>
+      <li><strong>O problema da empresa</strong>, com as palavras dela: o que motivou o contato.</li>
+      <li><strong>O escopo:</strong> unidades, setores e etapas que entram no trabalho, e o que fica de fora.</li>
+      <li><strong>As entregas:</strong> o que a empresa recebe em cada fase, como relatório, inventário ou plano de ação.</li>
+      <li><strong>O cronograma:</strong> quando cada etapa começa e termina.</li>
+      <li><strong>As condições:</strong> valor, forma de pagamento e validade da proposta.</li>
+    </ol>
+
+    <p>Um cuidado vale para todas: deixar escrito que a responsabilidade pelo PGR continua sendo da empresa, que você entrega o trabalho técnico e ela adota os documentos.</p>
+
+    <p>Para montar a proposta seção por seção e chegar ao preço, veja o guia de <a href="/consultoria-de-nr1/#proposta">consultoria de NR1, na parte da proposta</a>.</p>
+
+    <h2 id="contrato">Que cuidados um contrato de serviço de NR-1 pede?</h2>
+
+    <p>O contrato transforma a proposta aceita num acordo claro para os dois lados. Alguns cuidados fazem diferença:</p>
+
+    <ul>
+      <li><strong>Responsabilidade pelo PGR:</strong> segundo o MTE, a responsabilidade legal pela elaboração, implementação e manutenção do PGR é da organização, que define formalmente os seus responsáveis (pergunta 7). O contrato deixa isso explícito e descreve o que cabe a você.</li>
+      <li><strong>Escopo e entregas:</strong> os mesmos da proposta, para não haver dúvida sobre o que foi contratado.</li>
+      <li><strong>Prazos e pagamento:</strong> datas das etapas, parcelas e o que acontece se o cronograma mudar.</li>
+      <li><strong>Dados dos trabalhadores:</strong> pela LGPD (Lei 13.709/2018, art. 5º, II), dado referente à saúde ligado a uma pessoa é dado pessoal sensível. O contrato define como os dados são coletados, guardados e apresentados, de preferência de forma agregada e sem identificar ninguém.</li>
+      <li><strong>Confidencialidade:</strong> o que você vê dentro da empresa fica protegido.</li>
+    </ul>
+
+    <EditorialFigure file="kit-documentos-nr1-3-pastas-organizadas.webp" alt="Bandeja de arame preta com volumes de capas coloridas em pé, um notebook fechado, uma caneta-tinteiro verde e um copo de água sobre uma bancada clara ao lado de uma janela." caption="Imagem ilustrativa" formato="1x1" lado="esquerda">
+
+    <p>Antes do primeiro uso de um modelo de contrato, vale a leitura de um advogado de sua confiança para ajustar o texto à sua forma de atuar. Mais detalhes no guia de <a href="/consultoria-de-nr1/#contrato">consultoria de NR1, na parte do contrato</a>.</p>
+
+    </EditorialFigure>
+
+    <h2 id="adaptar">Como adaptar um modelo pronto para cada empresa?</h2>
+
+    <p>Um modelo pronto rende mais quando você segue sempre a mesma ordem para personalizá-lo. Este passo a passo vale para propostas, contratos e documentos de apoio:</p>
+
+    <ol>
+      <li><strong>Identifique as partes.</strong> Razão social, CNPJ, endereço e o nome de quem assina pela empresa. Confira tudo com o cliente antes de seguir.</li>
+      <li><strong>Descreva o contexto.</strong> Uma ou duas frases sobre o que a empresa pediu e por quê, com as palavras que ela usou na conversa.</li>
+      <li><strong>Defina o escopo.</strong> Liste as unidades, os setores e o número aproximado de trabalhadores envolvidos. Escreva também o que fica de fora.</li>
+      <li><strong>Ajuste as entregas.</strong> Diga o que a empresa recebe em cada etapa e em que formato, para que ninguém espere algo diferente.</li>
+      <li><strong>Feche prazos e valores.</strong> Coloque datas reais no cronograma, o valor, a forma de pagamento e a validade da proposta.</li>
+      <li><strong>Revise datas e assinaturas.</strong> Documento sem data e sem assinatura perde força. Confira cada campo de data, nome e cargo.</li>
+      <li><strong>Faça a revisão final.</strong> Leia o documento como se fosse o cliente. Retire tudo o que sobrou do modelo e não se aplica àquela empresa.</li>
+    </ol>
+
+    <p>Guarde cada versão final numa pasta por cliente.</p>
+
+    <h2 id="preco">Quanto custa o NR1 Docs e como funciona a garantia?</h2>
+
+    <p>O NR1 Docs custa R$ 200 à vista ou 12x de R$ 20,08 (valores lidos na página da Hotmart em 14/12/2026). O preço pode mudar, e o valor atual aparece sempre na página de compra.</p>
+
+    <p>A compra é feita pela Hotmart, com acesso online, em qualquer dispositivo.</p>
+
+    <p>A garantia é de 7 dias. Se nesse prazo você perceber que o kit não atende à sua rotina, pede o reembolso.</p>
+
+    <div class="cta-wrap">
+      <a class="btn-cta" href="/go/nr1-docs/?s=lt-docs-preco" target="_blank" rel="sponsored nofollow noopener">Garantir o NR1 Docs com 7 dias de garantia →</a>
+    </div>
+
+    <h2 id="confiavel">O NR1 Docs é confiável?</h2>
+
+    <p>Sim. Estes são os sinais a favor do NR1 Docs:</p>
+
+    <ul>
+      <li><strong>Venda pela Hotmart:</strong> compra feita na Hotmart, com acesso online.</li>
+      <li><strong>Garantia de 7 dias:</strong> se não servir para você, há garantia de reembolso no prazo.</li>
+      <li><strong>Produtora verificada:</strong> a Coude Marketing Digital tem perfil verificado na Hotmart e está na plataforma há 3 anos.</li>
+      <li><strong>Produtora com histórico na NR-1:</strong> é a mesma produtora da Formação Gestor de NR1, da Imersão NR1 na Prática e do e-book NR1: Por onde eu começo?</li>
+    </ul>
+
+    <h2 id="destaques">Quais são os destaques do NR1 Docs?</h2>
+
+    <div class="table-wrap">
+    <table>
+    <thead>
+    <tr><th>Pontos fortes</th><th>Pontos de atenção</th></tr>
+    </thead>
+    <tbody>
+    <tr><td>✔ Modelos prontos para editar e personalizar</td><td>Pede que você adapte cada modelo ao seu cliente, o que deixa o documento com a sua cara</td></tr>
+    <tr><td>✔ Propostas e contratos num só lugar</td><td>Contrato pede uma leitura do seu advogado no primeiro uso</td></tr>
+    <tr><td>✔ Economia de tempo na preparação de materiais</td><td>Rende mais para quem já atende ou está buscando empresas</td></tr>
+    <tr><td>✔ Apresentação dos serviços com mais profissionalismo</td><td>Pede preencher os dados de cada cliente antes de enviar</td></tr>
+    <tr><td>✔ Garantia de 7 dias e compra pela Hotmart</td><td>Garantia de 7 dias: comece a usar logo para aproveitar a semana</td></tr>
+    </tbody>
+    </table>
+    </div>
+
+    <FAQ items={faqItems} heading="Perguntas frequentes sobre o NR1 Docs" />
+
+    <div class="cta-wrap">
+      <a class="btn-cta" href="/go/nr1-docs/?s=lt-docs-faq" target="_blank" rel="sponsored nofollow noopener">Ver o NR1 Docs na Hotmart →</a>
+    </div>
+
+    <div class="hub-card primary fecho" id="proximo-passo">
+    <h2>Seus documentos prontos para o próximo cliente</h2>
+    <p>Propostas, contratos e outros documentos essenciais prontos para editar ajudam você a apresentar os seus serviços com mais profissionalismo. E, quando for a hora de aprender a prospectar e negociar, o <a href="/nr1-business/">NR1 Business</a> trata da venda do serviço.</p>
+    <div class="cta-wrap">
+      <a class="btn-cta" href="/go/nr1-docs/?s=lt-docs-fecho" target="_blank" rel="sponsored nofollow noopener">Quero o NR1 Docs →</a>
+    </div>
+    </div>
+
+    <p class="nota-fonte"><small>Conteúdo informativo, com base em documentos oficiais e na página do produto, lidos em 14/12/2026. Não substitui consultoria jurídica, contábil ou de segurança do trabalho.</small></p>
+
+    <RelatedLinks
+      links={[
+        { href: '/consultoria-de-nr1/', label: 'Consultoria de NR1: como começar, propor e precificar' },
+        { href: '/gro-e-pgr-o-que-e/', label: 'GRO e PGR: o que são e qual a diferença' },
+        { href: '/aep-avaliacao-ergonomica-preliminar/', label: 'AEP: Avaliação Ergonômica Preliminar' },
+        { href: '/mapeamento-de-riscos-psicossociais/', label: 'Mapeamento de riscos psicossociais: passo a passo (NR-1)' },
+        { href: '/nr1-business/', label: 'NR1 Business: como prospectar empresas e vender serviços de NR-1' },
+      ]}
+    />
+
+    <h2 id="fontes">Fontes</h2>
+    <ul class="fontes">
+      <li>Hotmart. <em>NR1 Docs</em>, página do produto (descrição, preço, parcelas, garantia, formato, idioma e perfil da produtora Coude Marketing Digital). <a href="https://hotmart.com/pt-br/marketplace/produtos/nr1-docs/O108425565T" target="_blank" rel="noopener">https://hotmart.com/pt-br/marketplace/produtos/nr1-docs/O108425565T</a>, lida em 14/12/2026.</li>
+      <li>Ministério do Trabalho e Emprego, CGNOR/DSST/SIT. <em>Perguntas e Respostas sobre o Capítulo 1.5 da NR-1 (GRO/PGR)</em>, 1ª rodada, 30/04/2026 (perguntas 2, 5, 7 e 8). <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/manuais-e-publicacoes/2026/perguntas-e-respostas-gro-pgr-maio-2026" target="_blank" rel="noopener">https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/manuais-e-publicacoes/2026/perguntas-e-respostas-gro-pgr-maio-2026</a>, lido em 14/12/2026.</li>
+      <li>Ministério do Trabalho e Emprego. <em>NR-1, capítulo 1.5, texto consolidado</em> (itens 1.5.7.2 e 1.5.7.3.2). gov.br, lido em 17/11/2026.</li>
+      <li>Ministério do Trabalho e Emprego. <em>Manual do GRO/PGR da NR-1</em> (2026), citado pela pergunta 5 das Perguntas e Respostas (páginas 94, 95 e 97).</li>
+      <li>Brasil. <em>Lei nº 13.709/2018 (LGPD)</em>, art. 5º, II. planalto.gov.br, lida em 17/11/2026.</li>
+    </ul>
+
+    <div class="article-meta">
+      <span class="updated-badge">Atualizado em {DATA_PAGINA}</span>
+      <span>{AUTHOR.name} · fontes oficiais</span>
+    </div>
+  </article>
+</Base>
+
+<style>
+  #resposta-rapida p {
+    margin: 0;
+  }
+  .checks {
+    list-style: none;
+    padding-left: 0;
+  }
+  .checks li {
+    padding-left: 1.5em;
+    text-indent: -1.5em;
+  }
+  .capa-oficial {
+    margin: 1.4rem auto 1.8rem;
+    max-width: 200px;
+    text-align: center;
+  }
+  .capa-oficial img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--cinza-200);
+  }
+  .capa-oficial figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.86rem;
+    color: var(--cinza-700);
+  }
+  .fecho {
+    margin: 3rem 0 1.6rem;
+    text-align: center;
+  }
+  .fecho h2 {
+    margin-top: 0.2em;
+  }
+  .fecho p {
+    margin-inline: auto;
+  }
+  .fecho p a {
+    color: var(--ouro-claro);
+    text-decoration: underline;
+  }
+  .fecho .cta-wrap {
+    margin: 1.4rem 0 0.2rem;
+  }
+  .nota-fonte,
+  .nota-fonte small {
+    color: var(--cinza-700);
+  }
+  .fontes a {
+    overflow-wrap: anywhere;
+  }
+</style>

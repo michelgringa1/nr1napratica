@@ -4,6 +4,7 @@ import type { Oferta } from '../data/site';
  * Card das ofertas low ticket (14/12/2026). Entra pelo BannerImersao.astro, no lugar do banner, nas páginas de
  * OFERTA_POR_PAGINA (site.ts). Só fatos lidos em 14/12/2026 nas páginas de cada produto. Sem contagem regressiva,
  * sem número de alunos e sem promessa de ganho.
+ * Docs e Business: o botão leva à página própria (os botões /go/ ficam lá); o e-book segue direto pelo /go/.
  */
 interface Props {
   tipo: Oferta;
@@ -27,6 +28,7 @@ const OFERTAS = {
     itens: ['Modelos de propostas comerciais', 'Contratos e outros documentos essenciais', 'Você edita e personaliza para cada empresa'],
     preco: 'R$ 200 ou 12x de R$ 20,08',
     botao: 'Ver o NR1 Docs',
+    pagina: '/kit-documentos-nr1/',
   },
   business: {
     selo: 'Treinamento prático',
@@ -35,6 +37,7 @@ const OFERTAS = {
     itens: ['Prospecção de empresas e propostas comerciais', 'Precificação dos serviços', 'Negociação e fechamento de contratos'],
     preco: 'R$ 300 ou 12x de R$ 30,12',
     botao: 'Ver o NR1 Business',
+    pagina: '/nr1-business/',
   },
 };
 const o = OFERTAS[tipo];
@@ -48,7 +51,11 @@ const o = OFERTAS[tipo];
     {o.itens.map((item) => <li>{item}</li>)}
   </ul>
   <p class="card-oferta__preco">{o.preco}</p>
-  <a class="btn-cta" href={href} target="_blank" rel="sponsored nofollow noopener">{o.botao}</a>
+  {'pagina' in o ? (
+    <a class="btn-cta" href={o.pagina}>{o.botao}</a>
+  ) : (
+    <a class="btn-cta" href={href} target="_blank" rel="sponsored nofollow noopener">{o.botao}</a>
+  )}
   <p class="card-oferta__nota">Garantia de 7 dias. Preço lido em 14/12/2026.</p>
 </div>
 
