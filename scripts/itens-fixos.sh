@@ -78,16 +78,21 @@ fi
 php_cred=$(grep -rElI 'xkeysib-[a-f0-9]{20,}|AIza[0-9A-Za-z_-]{30,}|EAA[A-Za-z0-9]{40,}|sk-ant-[A-Za-z0-9_-]{20,}|-----BEGIN (RSA |EC )?PRIVATE KEY-----' --include='*.php' "$dir" 2>/dev/null)
 [ -z "$php_cred" ] || falha "parece haver credencial em PHP: $php_cred"
 
-# --- sem iframe oculto nem cookie stuffing (removido em 15/08/2026 por risco de banimento na Hotmart)
-ifr=$(grep -rliE '<iframe' --include='*.html' "$dir" 2>/dev/null)
-[ -z "$ifr" ] || falha "<iframe> encontrado (cookie stuffing e proibido): $ifr"
+# --- iframe oculto de cookie da Hotmart permitido (reativado em 14/12/2026 por ordem do Michel)
+# Bloqueia iframes que NAO sejam o de cookie (width="0" height="0") ou o do GTM (noscript)
+ifr=$(grep -rliE '<iframe' --include='*.html' "$dir" 2>/dev/null | while IFS= read -r f; do
+  grep -E '<iframe' "$f" | grep -vE 'width="0" height="0"' | grep -vqE 'googletagmanager' && echo "$f"
+done)
+[ -z "$ifr" ] || falha "<iframe> inesperado (nem cookie nem GTM): $ifr"
 
 # --- links de afiliado (D34, desde 08/11/2026): TODO botao passa por /go/ (a trava-go.mjs confere o resto no workflow).
 # O unico HTML com link direto da Hotmart e a ponte /ingresso/ (U108528393X, ap=95fa; o src e montado no navegador): nao mexer (D3 a: perguntar ao Michel).
 while IFS= read -r f; do
   r="${f#"$dir"/}"
   [ "$r" = "ingresso/index.html" ] && continue
-  grep -qF 'go.hotmart.com' "$f" && falha "link direto da Hotmart fora da ponte /ingresso/ (o botao tem de usar /go/): $r"
+  # ignorar a linha do iframe oculto de cookie (width="0" height="0")
+  outros=$(grep -F 'go.hotmart.com' "$f" | grep -vE 'width="0" height="0"')
+  [ -n "$outros" ] && falha "link direto da Hotmart fora da ponte /ingresso/ (o botao tem de usar /go/): $r"
 done < <(find "$dir" -type f -name '*.html' | sort)
 diretos=$(grep -hoE 'go\.hotmart\.com/[A-Za-z0-9]+' "$dir/ingresso/index.html" | sort -u | grep -vxF 'go.hotmart.com/U108528393X')
 [ -z "$diretos" ] || falha "link direto da Hotmart novo ou trocado na ponte /ingresso/ (D3 a: perguntar ao Michel): $diretos"
