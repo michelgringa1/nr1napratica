@@ -10,6 +10,9 @@
 $map = [
     'formacao-gestor-nr1' => ['https://go.hotmart.com/E107148543R?src=blogreview', '', ''],
     'imersao-nr1-na-pratica' => ['https://go.hotmart.com/U108528393X?ap=95fa', 'src', ''],
+    'nr1-ebook-comecar' => ['https://go.hotmart.com/K108916979B', 'src', ''],
+    'nr1-docs' => ['https://go.hotmart.com/Q108916977K', 'src', ''],
+    'nr1-business' => ['https://go.hotmart.com/S108916976N', 'src', ''],
     'livro-da-um-tempo' => ['https://s.shopee.com.br/7KyRtx7TZA', '', ''],
     'livro-da-um-tempo-home' => ['https://s.shopee.com.br/70Lw4M13ct', '', ''],
     'livro-da-um-tempo-multa' => ['https://s.shopee.com.br/20xG7Ag1P7', '', ''],
@@ -69,10 +72,9 @@ header("Cache-Control: no-store, max-age=0");
 header("X-Robots-Tag: noindex, nofollow");
 if (!isset($map[$p])) { header("Location: /", true, 302); exit; }
 list($url, $sub, $pre) = $map[$p];
-// A Hotmart corta o src no primeiro "_" (painel, 12/12/2026); o hifen fica inteiro. So muda o valor enviado, nao o registro.
-$val = $pre . $s;
-if (preg_match('~^https://(?:go|pay)\.hotmart\.com/~', $url)) { $val = str_replace('_', '-', $val); }
-$target = ($sub !== "" && $s !== "") ? $url . (strpos($url, "?") !== false ? "&" : "?") . $sub . "=" . $val : $url;
+// A Hotmart corta o src no primeiro "_" (conferido em 12/12/2026): para ela vai com "-". O registro segue com "_".
+$v = preg_match('~^https://(go|pay)\.hotmart\.com/~', $url) ? str_replace("_", "-", $pre . $s) : $pre . $s;
+$target = ($sub !== "" && $s !== "") ? $url . (strpos($url, "?") !== false ? "&" : "?") . $sub . "=" . $v : $url;
 
 $ua = (string) ($_SERVER["HTTP_USER_AGENT"] ?? "");
 $bot = (preg_match('/bot|crawl|spider|slurp|preview|scan|facebookexternalhit|google-|bingpreview|headless|python|curl|wget|java\/|go-http|monitor|lighthouse/i', $ua) || (($_SERVER["REQUEST_METHOD"] ?? "") === "HEAD")) ? 1 : 0;
