@@ -4,7 +4,7 @@ import type { Oferta } from '../data/site';
  * Card das ofertas low ticket (14/12/2026). Entra pelo BannerImersao.astro, no lugar do banner, nas páginas de
  * OFERTA_POR_PAGINA (site.ts). Só fatos lidos em 14/12/2026 nas páginas de cada produto. Sem contagem regressiva,
  * sem número de alunos e sem promessa de ganho.
- * E-book (desde 22/12/2026): o botão leva à página própria /ebook-nr1-por-onde-comecar/ (os botões /go/ ficam lá). NR1 Docs e NR1 Business
+ * E-book (desde 22/12/2026): o botão leva à página própria /nr1-por-onde-comecar/ (os botões /go/ ficam lá). NR1 Docs e NR1 Business
  * saíram do site (viraram order bumps do e-book; as páginas deles têm 301 para a do e-book). Curso Aprofundada segue direto pelo /go/.
  */
 interface Props {
@@ -21,7 +21,7 @@ const OFERTAS = {
     itens: ['O que a NR-1 pede, em linguagem simples', 'O mapa das 6 etapas, do planejamento à ação', 'O teste dos 3 caminhos para começar'],
     preco: 'De R$ 97 por R$ 19',
     botao: 'Ver o e-book por R$ 19',
-    pagina: '/ebook-nr1-por-onde-comecar/',
+    pagina: '/nr1-por-onde-comecar/',
     nota: 'Garantia de 7 dias. Preço lido em 22/12/2026.',
   },
   aprofundada: {

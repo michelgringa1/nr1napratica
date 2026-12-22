@@ -45,7 +45,7 @@ export default defineConfig({
           '/aep-avaliacao-ergonomica-preliminar/': '2026-12-22',
           '/mapeamento-de-riscos-psicossociais/': '2026-12-22',
           '/carreira-gestor-de-nr1-com-proposito/': '2026-12-22',
-          '/ebook-nr1-por-onde-comecar/': '2026-12-22',
+          '/nr1-por-onde-comecar/': '2026-12-22',
         };
         item.lastmod = `${ALTERADAS[new URL(item.url).pathname] ?? '2026-11-20'}T00:00:00.000Z`;
         return item;
