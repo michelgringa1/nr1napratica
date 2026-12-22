@@ -149,11 +149,12 @@ export function livroDaBarra(pathname: string): { pagina: string; href: string }
 }
 
 // ---------------------------------------------------------------------------
-// Ofertas low ticket (14/12/2026, links enviados pelo Michel). Uma oferta por página, no lugar do banner da Imersão
+// Ofertas low ticket (14/12/2026, links enviados pelo Michel; 22/12/2026: só o e-book e o Curso Aprofundada, Docs e Business viraram order bumps
+// e saíram do site). Uma oferta por página, no lugar do banner da Imersão
 // (BannerImersao.astro decide). Preço, garantia e conteúdo lidos em 14/12/2026 nas páginas dos produtos.
 // O `s` do botão É o `src` que a Hotmart recebe: lt-<codigo-da-pagina> (sem "_", a Hotmart corta nele).
 // ---------------------------------------------------------------------------
-export type Oferta = 'ebook' | 'aprofundada' | 'docs' | 'business';
+export type Oferta = 'ebook' | 'aprofundada';
 
 const OFERTA_POR_PAGINA: Record<string, Oferta> = {
   '/blog/gestor-de-nr1-o-que-faz/': 'ebook',
@@ -163,13 +164,13 @@ const OFERTA_POR_PAGINA: Record<string, Oferta> = {
   '/nr1-para-psicologos/': 'ebook',
   '/blog/como-atuar-com-nr1-sem-diploma/': 'ebook',
   '/por-que-se-tornar-gestor-de-nr1-agora/': 'ebook',
-  '/mapeamento-de-riscos-psicossociais/': 'docs',
-  '/gro-e-pgr-o-que-e/': 'docs',
-  '/aep-avaliacao-ergonomica-preliminar/': 'docs',
-  '/riscos-psicossociais-exemplos/': 'docs',
-  '/consultoria-de-nr1/': 'business',
-  '/blog/quanto-ganha-consultor-nr1/': 'business',
-  '/carreira-gestor-de-nr1-com-proposito/': 'business',
+  '/mapeamento-de-riscos-psicossociais/': 'ebook',
+  '/gro-e-pgr-o-que-e/': 'ebook',
+  '/aep-avaliacao-ergonomica-preliminar/': 'ebook',
+  '/riscos-psicossociais-exemplos/': 'ebook',
+  '/consultoria-de-nr1/': 'ebook',
+  '/blog/quanto-ganha-consultor-nr1/': 'ebook',
+  '/carreira-gestor-de-nr1-com-proposito/': 'ebook',
   '/multa-nr1-2026/': 'aprofundada',
   '/fap-2027/': 'aprofundada',
   '/blog/': 'aprofundada',
@@ -178,8 +179,6 @@ const OFERTA_POR_PAGINA: Record<string, Oferta> = {
 const SLUG_DA_OFERTA: Record<Oferta, string> = {
   ebook: 'nr1-ebook-comecar',
   aprofundada: 'nr1-aprofundada',
-  docs: 'nr1-docs',
-  business: 'nr1-business',
 };
 
 /** Oferta low ticket da página, ou null (a página segue com o banner da Imersão). */

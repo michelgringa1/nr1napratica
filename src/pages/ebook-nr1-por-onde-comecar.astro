@@ -1,0 +1,589 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../layouts/Base.astro';
+import TOC from '../components/TOC.astro';
+import FAQ from '../components/FAQ.astro';
+import EditorialFigure from '../components/EditorialFigure.astro';
+import { AUTHOR } from '../data/site';
+import {
+  articleSchema,
+  faqSchema,
+  breadcrumbSchema,
+  ENTITIES,
+  type FaqItem,
+} from '../data/schema';
+
+/**
+ * E-book "NR1: por onde começar": página única do low ticket (22/12/2026; substitui as páginas de NR1 Docs e NR1 Business, que viraram order bumps).
+ * Texto: rascunhos/nr1-ebook.md, aprovado pelo Michel em 22/12/2026, convertido por script (não reescrito à mão).
+ * 5 botões /go/nr1-ebook-comecar/?s=lt-ebook-<posição> (o `s` vira o `src` da Hotmart; sem "_").
+ * Fora de GO_PAGINAS e de OFERTA_POR_PAGINA: sem barra lateral, popup, banner da Imersão, card do livro e card de oferta.
+ * Figuras ilustrativas (EditorialFigure) só aparecem se o .webp existir em public/images/editorial/ na hora do build (a página nunca fica bloqueada por imagem).
+ * og: imagem própria derivada da imagem 1; sem ela vale o og padrão
+ * (og-default). O og próprio existe desde 22/12/2026.
+ * Retratos e capa: imagens oficiais (página de venda e Hotmart), liberadas pelo Michel em 22/12/2026. Rosto nunca cortado.
+ * Sem Product/Offer/Review/AggregateRating (P2).
+ */
+const title = "E-book NR1: por onde começar (R$ 19)";
+const description =
+  "E-book NR1: por onde começar, em 5 passos: o mapa das 6 etapas, quem pode atuar e o teste dos 3 caminhos. Veja o conteúdo, o preço e a garantia de 7 dias.";
+const path_ = '/ebook-nr1-por-onde-comecar/';
+const OG_PROPRIA = '/images/og-ebook-nr1-por-onde-comecar.jpg';
+const existe = (p: string) => fs.existsSync(path.join(process.cwd(), 'public', p.replace(/^\//, '')));
+const imagemOg = existe(OG_PROPRIA) ? OG_PROPRIA : '/og-default.png';
+
+const DATA_PAGINA = '22/12/2026';
+const DATA_ISO = '2026-12-22';
+const ROTULO_PAGINA = 'Dezembro/2026';
+
+const toc = [
+  {
+    "id": "o-que-e",
+    "label": "O que é o e-book \"NR1: por onde começar\"?"
+  },
+  {
+    "id": "o-que-recebe",
+    "label": "O que você recebe no e-book?"
+  },
+  {
+    "id": "por-onde-comecar",
+    "label": "Por onde começar na NR-1?"
+  },
+  {
+    "id": "mitos",
+    "label": "Quais mitos fazem muita gente começar errado?"
+  },
+  {
+    "id": "quem-pode-atuar",
+    "label": "Quem pode atuar com a NR-1?"
+  },
+  {
+    "id": "para-quem",
+    "label": "Para quem o e-book é ideal?"
+  },
+  {
+    "id": "autores",
+    "label": "Quem escreve o e-book?"
+  },
+  {
+    "id": "preco",
+    "label": "Quanto custa o e-book e como funciona a garantia?"
+  },
+  {
+    "id": "confiavel",
+    "label": "O e-book é confiável?"
+  },
+  {
+    "id": "destaques",
+    "label": "Quais são os destaques do e-book?"
+  },
+  {
+    "id": "proximo-passo",
+    "label": "Depois do e-book, qual é o próximo passo?"
+  },
+  {
+    "id": "faq",
+    "label": "Perguntas frequentes sobre o e-book"
+  },
+  {
+    "id": "fecho",
+    "label": "Agora você já sabe por onde começar"
+  },
+  {
+    "id": "fontes",
+    "label": "Fontes"
+  }
+];
+
+const faqItems: FaqItem[] = [
+  {
+    "q": "O e-book \"NR1: por onde começar\" é gratuito?",
+    "a": "<p>Ele custa R$ 19, de R$ 97 (preço lido em 22/12/2026). O pagamento é feito com cartão de crédito ou Pix, com garantia de 7 dias.</p>"
+  },
+  {
+    "q": "O e-book é da Izabella Camargo?",
+    "a": "<p>É com ela. A Izabella Camargo está na capa do e-book, que traz o conteúdo técnico de 5 professores: Lailson Lima, Fabiano Zavanella, Luciana Baruki, Veruska Galvão e Claudeci da Silva.</p>"
+  },
+  {
+    "q": "O e-book serve para quem está começando do zero?",
+    "a": "<p>Serve. Ele foi feito para quem quer trabalhar com a NR-1 e não sabe por onde começar, com 5 passos em linguagem simples.</p>"
+  },
+  {
+    "q": "Preciso ser psicólogo ou engenheiro para trabalhar com a NR-1?",
+    "a": "<p>Segundo o MTE, não há, de forma geral, categoria profissional exclusiva para avaliar os riscos, incluindo os psicossociais: a empresa designa quem tem conhecimento técnico adequado (pergunta 7). O e-book explica quem pode atuar e os limites que continuam valendo.</p>"
+  },
+  {
+    "q": "Qual curso devo fazer para implementar a NR-1?",
+    "a": "<p>Comece pela base, que é o papel do e-book, e depois escolha uma formação que cubra o ciclo inteiro, do diagnóstico ao plano de ação. A <a href=\"/formacao-gestor-de-nr1-izabella-camargo-review/\">Formação Gestor de NR1</a>, da Izabella Camargo, segue essa linha.</p>"
+  },
+  {
+    "q": "Preciso fazer algum curso antes de ler?",
+    "a": "<p>Não. O e-book é o ponto de partida: explica em linguagem simples o que a NR-1 pede, as siglas e as 6 etapas do trabalho.</p>"
+  },
+  {
+    "q": "Onde posso ler o e-book?",
+    "a": "<p>Em qualquer dispositivo: computador, tablet ou celular. O conteúdo é digital e em português.</p>"
+  },
+  {
+    "q": "O e-book fala de riscos psicossociais?",
+    "a": "<p>Fala. Um dos blocos explica o que é e o que não é risco psicossocial, com a diferença entre cobrança, conflito e assédio.</p>"
+  },
+  {
+    "q": "O e-book tem garantia?",
+    "a": "<p>Tem, de 7 dias. Se não for para o seu momento, você pede o reembolso dentro desse prazo.</p>"
+  }
+];
+
+const schemas = [
+  articleSchema({
+    headline: "NR1: por onde começar, o e-book em 5 passos para quem quer atuar com a NR-1",
+    description,
+    url: path_,
+    image: imagemOg,
+    datePublished: DATA_ISO,
+    dateModified: DATA_ISO,
+    authorName: AUTHOR.name,
+    mentions: [
+      { '@type': 'Thing', name: 'NR1: por onde começar' },
+      ENTITIES.riscosPsicossociais,
+      ENTITIES.pgr,
+      ENTITIES.gro,
+    ],
+    keywords: [
+      'nr1 por onde começar',
+      'ebook nr1',
+      'e-book nr1',
+      'nr1 por onde começar izabella camargo',
+      'como começar a trabalhar com nr1',
+      'livro nr1 riscos psicossociais',
+    ],
+  }),
+  faqSchema(faqItems),
+  breadcrumbSchema([['Início', '/'], ['E-book NR1: por onde começar', path_]]),
+];
+---
+<Base title={title} description={description} schemas={schemas} ogType="article" ogImage={imagemOg}>
+  <div class="page-hero">
+    <div class="container">
+      <p class="kicker">E-book · Atualizado em {ROTULO_PAGINA}</p>
+      <h1>NR1: por onde começar, o e-book em 5 passos para quem quer atuar com a NR-1</h1>
+    </div>
+  </div>
+
+  <article class="container article">
+    <div class="fact-box" id="resposta-rapida">
+    <p><strong>Resposta rápida:</strong> o e-book "NR1: por onde começar", com Izabella Camargo e o conteúdo técnico de 5 professores, mostra em 5 passos o que a NR-1 pede, o mapa das 6 etapas e qual caminho de atuação combina com você. Custa R$ 19 (de R$ 97), com garantia de 7 dias.</p>
+    </div>
+
+    <div class="cta-wrap">
+      <a class="btn-cta" href="/go/nr1-ebook-comecar/?s=lt-ebook-hero" target="_blank" rel="sponsored nofollow noopener">Ver o e-book →</a>
+    </div>
+
+    <div class="fact-box">
+    <h3>Destaques</h3>
+    <ul class="checks">
+      <li>✔ 5 passos, em linguagem simples</li>
+      <li>✔ O mapa das 6 etapas vivas, do planejamento à ação</li>
+      <li>✔ GRO, PGR, AEP e inventário de riscos, sem complicação</li>
+      <li>✔ Um teste de 8 perguntas para descobrir o seu caminho</li>
+      <li>✔ Conteúdo técnico de 5 professores, com Izabella Camargo</li>
+      <li>✔ R$ 19 (de R$ 97) e garantia de 7 dias</li>
+    </ul>
+    </div>
+
+    <figure class="capa-oficial">
+      <img src="/images/editorial/nr1-ebook-capa-oficial.webp" alt="Capa do e-book NR1: Por onde começar?, com Izabella Camargo de blazer azul" width="600" height="600" loading="lazy" decoding="async" />
+    </figure>
+
+    <div class="table-wrap">
+    <table>
+    <thead>
+    <tr><th>Item</th><th>E-book "NR1: por onde começar"</th></tr>
+    </thead>
+    <tbody>
+    <tr><td>O que é</td><td>E-book em 5 passos para quem quer trabalhar com a NR-1 e procura o ponto de partida</td></tr>
+    <tr><td>Com quem</td><td>Izabella Camargo e 5 professores: Lailson Lima, Fabiano Zavanella, Luciana Baruki, Veruska Galvão e Claudeci da Silva</td></tr>
+    <tr><td>O que traz</td><td>O que a NR-1 pede, a sopa de letrinhas explicada, risco psicossocial, mitos, mapa das 6 etapas, quem pode atuar e o teste de 8 perguntas</td></tr>
+    <tr><td>Idioma</td><td>Português</td></tr>
+    <tr><td>Onde ler</td><td>Em qualquer dispositivo</td></tr>
+    <tr><td>Preço</td><td>R$ 19 (de R$ 97), lido em 22/12/2026</td></tr>
+    <tr><td>Pagamento</td><td>Cartão de crédito e Pix</td></tr>
+    <tr><td>Garantia</td><td>7 dias</td></tr>
+    <tr><td>Produtora</td><td>Coude Marketing Digital, a mesma da Formação Gestor de NR1</td></tr>
+    <tr><td>Onde comprar</td><td>Hotmart, pelo botão desta página</td></tr>
+    </tbody>
+    </table>
+    </div>
+
+    <p class="nota-fonte"><small><em>Fonte: página do produto na Hotmart e página de venda do e-book, lidas em 22/12/2026.</em></small></p>
+
+    <TOC items={toc} />
+
+    <EditorialFigure file="ebook-nr1-por-onde-comecar-1-leitura-varanda.webp" alt="Homem de cabelo preso, de costas, lê em um tablet numa mesa de varanda, com um caderno aberto ao lado e o jardim molhado de chuva ao fundo." caption="Imagem ilustrativa" formato="16x9" prioridade />
+
+    <h2 id="o-que-e">O que é o e-book "NR1: por onde começar"?</h2>
+
+    <p>É um e-book para quem quer trabalhar com a NR-1 e ainda não sabe qual é o primeiro passo. Em vez de jogar você direto no texto da norma, ele organiza a entrada no tema em 5 passos, em linguagem simples: do que a NR-1 pede até o caminho de atuação que combina com a sua experiência.</p>
+
+    <p>O ponto de partida é uma dúvida bem concreta. Desde 26/05/2026, os fatores de risco psicossociais relacionados ao trabalho fazem parte do gerenciamento de riscos das empresas. Para quem quer trabalhar com isso, a pergunta é: "e eu, começo por onde?".</p>
+
+    <p>O e-book responde com um mapa. Você entende o que a norma pede, como as siglas se encaixam, quais são as 6 etapas do trabalho, do planejamento à ação, e o que cada uma pede de quem conduz. E faz um teste de 8 perguntas para descobrir o seu caminho.</p>
+
+    <p>Cada passo leva o nome de quem ensinou: são 5 professores, das áreas de engenharia de segurança, direito do trabalho, fiscalização, psicologia organizacional e previdência, ao lado da Izabella Camargo.</p>
+
+    <h2 id="o-que-recebe">O que você recebe no e-book?</h2>
+
+    <p>São sete blocos de conteúdo:</p>
+
+    <ul class="checks">
+      <li>✔ <strong>O que a NR-1 pede de verdade:</strong> em linguagem simples, com a explicação de por que ela vale para todas as empresas.</li>
+      <li>✔ <strong>A sopa de letrinhas, desembaraçada:</strong> GRO, PGR, AEP e inventário de riscos, e como tudo se encaixa.</li>
+      <li>✔ <strong>O que é e o que não é risco psicossocial:</strong> com a diferença entre cobrança, conflito e assédio.</li>
+      <li>✔ <strong>Os mitos que fazem muita gente começar errado:</strong> com a resposta do próprio Ministério do Trabalho e Emprego (MTE).</li>
+      <li>✔ <strong>O mapa das 6 etapas vivas:</strong> do planejamento à ação, e o que cada etapa pede de quem conduz.</li>
+      <li>✔ <strong>Quem pode atuar com a NR-1:</strong> segundo o documento oficial do MTE, com os limites que continuam valendo.</li>
+      <li>✔ <strong>Um teste de 8 perguntas:</strong> para descobrir qual caminho combina com você.</li>
+    </ul>
+
+    <p>O e-book também mostra onde a sua experiência já dá vantagem no mapa, venha você de onde vier, e responde de forma direta a duas perguntas: "a NR-1 vai mesmo sair do papel?" e "existe demanda de verdade?".</p>
+
+    <h3 id="caminhos">Quais são os 3 caminhos do teste?</h3>
+
+    <p>O teste aponta para um destes três caminhos:</p>
+
+    <ol>
+      <li><strong>De fora, em empresas:</strong> você atende organizações como profissional externo.</li>
+      <li><strong>Dentro da empresa onde você está:</strong> você assume o tema no lugar em que já trabalha.</li>
+      <li><strong>Somando à atuação que você já tem:</strong> a NR-1 entra como mais uma frente do seu trabalho atual.</li>
+    </ol>
+
+    <EditorialFigure file="ebook-nr1-por-onde-comecar-3-tres-caminhos.webp" alt="Ilustração de um livro aberto de onde saem três trilhas: uma leva a um grupo de prédios, outra a uma mesa dentro de um prédio e a terceira a uma maleta com um sinal de mais." caption="Três caminhos: de fora, em empresas; dentro da empresa onde você está; ou somando à atuação que você já tem." formato="16x9" />
+
+    <p>Saber o caminho cedo ajuda a decidir o que estudar primeiro e com quem conversar.</p>
+
+    <div class="cta-wrap">
+      <a class="btn-cta" href="/go/nr1-ebook-comecar/?s=lt-ebook-conteudo" target="_blank" rel="sponsored nofollow noopener">Quero o e-book →</a>
+    </div>
+
+    <h2 id="por-onde-comecar">Por onde começar na NR-1?</h2>
+
+    <p>Enquanto você decide, já dá para dar os primeiros passos. O roteiro abaixo é orientação nossa, com base nos documentos oficiais do MTE; o e-book tem a sua própria sequência.</p>
+
+    <p><strong>Entenda o que a norma pede.</strong> A NR-1 traz as disposições gerais de segurança e saúde no trabalho e as diretrizes do gerenciamento de riscos ocupacionais. Ela obriga as organizações com empregados regidos pela CLT (item 1.2.1.1). Pequenos negócios têm tratamento diferenciado, mas seguem sujeitos às demais regras (item 1.8.5). O guia <a href="/o-que-e-nr-1/">o que é a NR-1</a> dá a visão geral.</p>
+
+    <p><strong>Aprenda os quatro termos básicos:</strong></p>
+
+    <div class="table-wrap">
+    <table>
+    <thead>
+    <tr><th>Termo</th><th>O que é</th><th>Base oficial</th></tr>
+    </thead>
+    <tbody>
+    <tr><td>GRO</td><td>Gerenciamento de riscos ocupacionais: o processo contínuo de prevenção</td><td>NR-1, item 1.5.3.1</td></tr>
+    <tr><td>PGR</td><td>Programa de Gerenciamento de Riscos: organiza e documenta o GRO</td><td>NR-1, item 1.5.3.1.1</td></tr>
+    <tr><td>AEP</td><td>Avaliação Ergonômica Preliminar: por meio dela a empresa realiza ações de prevenção, incluindo os fatores psicossociais</td><td>Perguntas e Respostas do MTE, pergunta 1</td></tr>
+    <tr><td>Inventário de riscos</td><td>Registro dos perigos identificados e dos riscos avaliados; com o plano de ação, forma o conteúdo mínimo do PGR</td><td>NR-1, item 1.5.7.1</td></tr>
+    </tbody>
+    </table>
+    </div>
+
+    <p>Para ir além, veja <a href="/gro-e-pgr-o-que-e/">GRO e PGR: o que são</a> e o guia da <a href="/aep-avaliacao-ergonomica-preliminar/">AEP</a>.</p>
+
+    <p><strong>Separe o que é risco psicossocial.</strong> O foco está na organização do trabalho: excesso de demandas e falta de autonomia são exemplos comuns. Segundo o MTE, o processo analisa as condições de trabalho e não se confunde com a avaliação clínica de cada pessoa (pergunta 6). A <a href="/riscos-psicossociais-exemplos/">lista de riscos psicossociais</a> traz os fatores com exemplos.</p>
+
+    <p><strong>Conheça o ciclo completo.</strong> O item 1.5.3.2 da NR-1 pede evitar ou eliminar perigos, identificar, avaliar, classificar, implementar medidas de prevenção e acompanhar. Quem entende essa lógica conversa bem com o RH, com a segurança do trabalho e com a direção.</p>
+
+    <EditorialFigure file="ebook-nr1-por-onde-comecar-2-primeira-etapa.webp" alt="Mãos de uma mulher marcam com caneta verde o primeiro de vários quadradinhos vazios num caderno apoiado no colo, num banco de praça." caption="Imagem ilustrativa" formato="1x1" lado="direita">
+    <p><strong>Escolha o seu ponto de entrada.</strong> Olhe para o que você já faz bem. Quem vem do RH conhece pessoas e rotinas. Quem vem da segurança do trabalho conhece o PGR. Quem vem da psicologia sabe escutar e analisar a dinâmica das equipes. O próximo estudo é o que completa a sua base.</p>
+    </EditorialFigure>
+
+    <h2 id="mitos">Quais mitos fazem muita gente começar errado?</h2>
+
+    <p>O e-book dedica um bloco inteiro aos mitos, com a resposta do MTE. O exemplo que a própria página de venda cita é achar que basta aplicar um questionário.</p>
+
+    <p>Os documentos oficiais explicam por que o trabalho vai além disso. Segundo as Perguntas e Respostas do MTE sobre o capítulo 1.5 da NR-1:</p>
+
+    <ul>
+      <li>o uso de questionário não é obrigatório (pergunta 8);</li>
+      <li>a norma não estabelece um instrumento oficial único (pergunta 9);</li>
+      <li>um questionário padronizado, aplicado de forma isolada, não comprova a gestão dos riscos psicossociais (perguntas 2 e 10).</li>
+    </ul>
+
+    <p>Quando a empresa usa um questionário, os resultados são analisados tecnicamente e entram na AEP, no inventário ou nos dois. Ou seja: a ferramenta é uma parte do caminho, e o valor do profissional está em conduzir o processo inteiro.</p>
+
+    <p>Começar sabendo disso poupa tempo. Você deixa de procurar "o formulário certo" e passa a olhar para o trabalho real, a conversa com as equipes e o plano de ação. Os outros mitos ficam para a leitura do e-book.</p>
+
+    <h2 id="quem-pode-atuar">Quem pode atuar com a NR-1?</h2>
+
+    <p>Profissionais de várias formações. Segundo o MTE, a NR-1 e a NR-17 não estabelecem, de forma geral, um profissional específico ou uma categoria exclusiva para identificar perigos e avaliar riscos, incluindo os psicossociais. A organização designa um responsável ou uma equipe, inclusive multiprofissional, com conhecimento técnico adequado (Perguntas e Respostas, pergunta 7).</p>
+
+    <p>Dois pontos completam a resposta:</p>
+
+    <ul>
+      <li><strong>O preparo conta.</strong> O critério do MTE é o conhecimento técnico adequado aos riscos avaliados. Estudar o método é o que abre a porta.</li>
+      <li><strong>A responsabilidade legal pelo PGR é da organização.</strong> É ela que define formalmente os seus responsáveis. O profissional entra com o trabalho técnico.</li>
+    </ul>
+
+    <p>O e-book tem um bloco só para isso: quem pode atuar, segundo o documento oficial, e os limites que continuam valendo.</p>
+
+    <p>Se essa é a sua maior dúvida, leia também <a href="/blog/como-atuar-com-nr1-sem-diploma/">como atuar com NR-1 sem diploma específico</a> e o que faz um <a href="/blog/gestor-de-nr1-o-que-faz/">Gestor de NR1</a>.</p>
+
+    <h2 id="para-quem">Para quem o e-book é ideal?</h2>
+
+    <p>O e-book foi escrito para quem quer trabalhar com a NR-1 e procura o ponto de partida. Ele é ideal para você se:</p>
+
+    <ul class="checks">
+      <li>✔ trabalha com RH ou gestão de pessoas e o tema chegou à sua mesa;</li>
+      <li>✔ é técnico ou engenheiro de segurança do trabalho e quer entender a parte psicossocial;</li>
+      <li>✔ é psicólogo e quer aproximar a sua prática das empresas;</li>
+      <li>✔ presta consultoria e pensa em incluir a NR-1 nos seus serviços;</li>
+      <li>✔ está em transição de carreira e quer conhecer o campo antes de dar um passo maior;</li>
+      <li>✔ já leu textos soltos sobre o assunto e quer ver tudo organizado num mapa.</li>
+    </ul>
+
+    <p>Para quem já conhece a base e quer o método completo, o caminho seguinte é a <a href="/formacao-gestor-de-nr1-izabella-camargo-review/">Formação Gestor de NR1</a>.</p>
+
+    <h2 id="autores">Quem escreve o e-book?</h2>
+
+    <p>O e-book é com a Izabella Camargo e reúne o conteúdo técnico de 5 professores. Cada passo tem o nome de quem ensinou.</p>
+
+    <div class="autores">
+
+    <div class="autor autor-destaque">
+      <img src="/images/editorial/nr1-ebook-autor-izabella-camargo.webp" alt="Retrato de Izabella Camargo" width="240" height="240" loading="lazy" decoding="async" />
+      <div class="autor-texto">
+        <h3>Izabella Camargo</h3>
+        <p>Jornalista, palestrante e uma das maiores referências em educação em saúde mental no trabalho do Brasil. Criou os EPIs da Saúde Mental e o movimento pela Produtividade Sustentável, e tornou-se voz pioneira na prevenção da síndrome de burnout depois da sua experiência na TV Globo. É LinkedIn Top Voice, participou 5 vezes do TEDx e é autora do best-seller <em>Dá um Tempo!</em>. Foi reconhecida como Maior Influenciadora de RH do país no Prêmio iBest 2023, 2024 e 2025. Há 7 anos trabalha no universo corporativo, com palestras e letramentos para lideranças que já impactaram mais de 1 milhão de pessoas no Brasil, na França, nos EUA e na África.</p>
+      </div>
+    </div>
+
+    <div class="autor">
+      <img src="/images/editorial/nr1-ebook-autor-lailson-lima.webp" alt="Retrato de Lailson Lima" width="240" height="240" loading="lazy" decoding="async" />
+      <div class="autor-texto">
+        <h3>Lailson Lima</h3>
+        <p>Engenheiro de segurança do trabalho há mais de 20 anos.</p>
+      </div>
+    </div>
+
+    <div class="autor">
+      <img src="/images/editorial/nr1-ebook-autor-fabiano-zavanella.webp" alt="Retrato de Fabiano Zavanella" width="240" height="240" loading="lazy" decoding="async" />
+      <div class="autor-texto">
+        <h3>Fabiano Zavanella</h3>
+        <p>Advogado trabalhista e professor, com 30 anos de advocacia.</p>
+      </div>
+    </div>
+
+    <div class="autor">
+      <img src="/images/editorial/nr1-ebook-autor-luciana-baruki.webp" alt="Retrato de Luciana Baruki" width="240" height="240" loading="lazy" decoding="async" />
+      <div class="autor-texto">
+        <h3>Luciana Baruki</h3>
+        <p>Auditora-fiscal do trabalho e autora do livro <em>Riscos psicossociais e saúde mental do trabalhador</em>.</p>
+      </div>
+    </div>
+
+    <div class="autor">
+      <img src="/images/editorial/nr1-ebook-autor-veruska-galvao.webp" alt="Retrato de Veruska Galvão" width="205" height="205" loading="lazy" decoding="async" />
+      <div class="autor-texto">
+        <h3>Veruska Galvão</h3>
+        <p>Psicóloga organizacional, trabalha com cultura há mais de 20 anos.</p>
+      </div>
+    </div>
+
+    <div class="autor">
+      <img src="/images/editorial/nr1-ebook-autor-claudeci-da-silva.webp" alt="Retrato de Claudeci da Silva" width="240" height="240" loading="lazy" decoding="async" />
+      <div class="autor-texto">
+        <h3>Claudeci da Silva</h3>
+        <p>Técnico do INSS, professor e escritor.</p>
+      </div>
+    </div>
+
+    </div>
+
+    <p>Essa combinação é um dos pontos fortes do e-book: a mesma norma vista por quem trabalha com segurança, direito, fiscalização, comportamento e previdência.</p>
+
+    <h2 id="preco">Quanto custa o e-book e como funciona a garantia?</h2>
+
+    <p>O e-book custa <strong>R$ 19, de R$ 97</strong> (preço lido em 22/12/2026). O valor atual aparece sempre na página de compra. O pagamento pode ser feito com cartão de crédito ou Pix.</p>
+
+    <p>A garantia é de 7 dias. Se nesse prazo você achar que o conteúdo não é para o seu momento, pede o reembolso. Uma boa ideia é ler e fazer o teste de 8 perguntas logo na primeira semana.</p>
+
+    <p>Por R$ 19, você chega à próxima conversa sobre NR-1 com os termos claros, uma visão das etapas e uma ideia do seu caminho.</p>
+
+    <div class="cta-wrap">
+      <a class="btn-cta" href="/go/nr1-ebook-comecar/?s=lt-ebook-preco" target="_blank" rel="sponsored nofollow noopener">Garantir o e-book por R$ 19 →</a>
+    </div>
+
+    <h2 id="confiavel">O e-book é confiável?</h2>
+
+    <p>Sim. Estes são os sinais a favor:</p>
+
+    <ul>
+      <li><strong>Autoria com nome e profissão:</strong> cada passo é assinado por um professor, e a Izabella Camargo é referência conhecida em saúde mental no trabalho.</li>
+      <li><strong>Base oficial:</strong> o conteúdo sobre mitos e sobre quem pode atuar usa a resposta e o documento do próprio MTE.</li>
+      <li><strong>Venda pela Hotmart:</strong> com pagamento por cartão de crédito ou Pix.</li>
+      <li><strong>Garantia de 7 dias:</strong> você tem tempo de ler e decidir.</li>
+      <li><strong>Mesma produtora da Formação:</strong> o e-book é da Coude Marketing Digital, a mesma produtora da Formação Gestor de NR1 e da Imersão NR1 na Prática.</li>
+    </ul>
+
+    <h2 id="destaques">Quais são os destaques do e-book?</h2>
+
+    <div class="table-wrap">
+    <table>
+    <thead>
+    <tr><th>Pontos fortes</th><th>Pontos de atenção</th></tr>
+    </thead>
+    <tbody>
+    <tr><td>✔ A NR-1 em 5 passos e linguagem simples</td><td>É o ponto de partida: o aprofundamento vem depois</td></tr>
+    <tr><td>✔ Mapa das 6 etapas, do planejamento à ação</td><td>Rende mais com o mapa ao lado na hora de estudar</td></tr>
+    <tr><td>✔ Teste de 8 perguntas para achar o seu caminho</td><td>Pede sinceridade nas respostas do teste</td></tr>
+    <tr><td>✔ 5 professores de áreas diferentes, com Izabella Camargo</td><td>Muitos olhares num só material: leia com um caderno por perto</td></tr>
+    <tr><td>✔ R$ 19 com garantia de 7 dias</td><td>Comece logo, para aproveitar a semana de garantia</td></tr>
+    </tbody>
+    </table>
+    </div>
+
+    <h2 id="proximo-passo">Depois do e-book, qual é o próximo passo?</h2>
+
+    <p>Com o mapa na mão e o caminho escolhido, você decide o ritmo. Há duas continuações naturais com a Izabella Camargo:</p>
+
+    <ul>
+      <li><strong><a href="/formacao-gestor-de-nr1-izabella-camargo-review/">Formação Gestor de NR1</a>:</strong> o programa completo sobre a aplicação da NR-1 e dos riscos psicossociais nas empresas. É o passo de quem quer dominar o método.</li>
+      <li><strong><a href="/imersao-nr1-na-pratica/">Imersão NR1 na Prática</a>:</strong> o encontro ao vivo e online, para ver o tema de perto com ela.</li>
+    </ul>
+
+    <p>Se preferir continuar pelos guias gratuitos do site, siga para o <a href="/mapeamento-de-riscos-psicossociais/">mapeamento de riscos psicossociais</a>, que mostra o trabalho do diagnóstico ao plano de ação.</p>
+
+    <FAQ items={faqItems} heading="Perguntas frequentes sobre o e-book" />
+
+    <div class="cta-wrap">
+      <a class="btn-cta" href="/go/nr1-ebook-comecar/?s=lt-ebook-faq" target="_blank" rel="sponsored nofollow noopener">Ver o e-book na Hotmart →</a>
+    </div>
+
+    <div class="hub-card primary fecho" id="fecho">
+    <h2>Agora você já sabe por onde começar</h2>
+
+    <p>Em 5 passos, o e-book leva você do que a NR-1 pede até o seu caminho de atuação, com a Izabella Camargo e 5 professores. Por R$ 19 e com 7 dias de garantia, o primeiro passo cabe no dia de hoje.</p>
+
+    <div class="cta-wrap">
+      <a class="btn-cta" href="/go/nr1-ebook-comecar/?s=lt-ebook-fecho" target="_blank" rel="sponsored nofollow noopener">Quero o e-book →</a>
+    </div>
+
+    </div>
+
+    <p class="nota-fonte"><small>Conteúdo informativo, com base em documentos oficiais e nas páginas do produto. Não substitui consultoria jurídica, contábil ou de segurança do trabalho.</small></p>
+
+    <h2 id="fontes">Fontes</h2>
+    <ul class="fontes">
+
+      <li>Hotmart. <em>NR1: Por onde eu começo?</em>, página do produto (descrição, conteúdo, preço, garantia, idioma e perfil da produtora Coude Marketing Digital). <a href="https://hotmart.com/pt-br/marketplace/produtos/nr1-por-onde-eu-comeco/X108716049R" target="_blank" rel="noopener">https://hotmart.com/pt-br/marketplace/produtos/nr1-por-onde-eu-comeco/X108716049R</a>, lida em 22/12/2026.</li>
+
+      <li><em>NR1: por onde começar</em>, página de venda do e-book (conteúdo, autores, preço, pagamento e garantia). <a href="https://nr1-por-onde-comecar.aiedadigital.com/" target="_blank" rel="noopener">https://nr1-por-onde-comecar.aiedadigital.com/</a>, lida em 22/12/2026.</li>
+
+      <li>Ministério do Trabalho e Emprego. <em>NR-01, Disposições gerais e gerenciamento de riscos ocupacionais</em>, texto consolidado (itens 1.2.1.1, 1.5.3.1, 1.5.3.1.1, 1.5.3.1.4, 1.5.3.2, 1.5.7.1 e 1.8.5). <a href="https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-01-atualizada-2025-i-3.pdf" target="_blank" rel="noopener">https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-01-atualizada-2025-i-3.pdf</a>, lido em 19/11/2026.</li>
+
+      <li>Ministério do Trabalho e Emprego, CGNOR/DSST/SIT. <em>Perguntas e Respostas sobre o Capítulo 1.5 da NR-1</em>, 1ª rodada, 30/04/2026 (perguntas 1, 2, 6, 7, 8, 9 e 10). <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/canpat-2/canpat-2025/perguntas-e-respostas-gro-pgr-1a-rodada.pdf" target="_blank" rel="noopener">https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/canpat-2/canpat-2025/perguntas-e-respostas-gro-pgr-1a-rodada.pdf</a>, lido em 19/11/2026.</li>
+
+    </ul>
+
+    <div class="article-meta">
+      <span class="updated-badge">Atualizado em {DATA_PAGINA}</span>
+      <span>{AUTHOR.name} · fontes oficiais</span>
+    </div>
+  </article>
+</Base>
+
+<style>
+  #resposta-rapida p {
+    margin: 0;
+  }
+  .checks {
+    list-style: none;
+    padding-left: 0;
+  }
+  .checks li {
+    padding-left: 1.5em;
+    text-indent: -1.5em;
+  }
+  .capa-oficial {
+    margin: 1.4rem auto 1.8rem;
+    max-width: 300px;
+    text-align: center;
+  }
+  .capa-oficial img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--cinza-200);
+  }
+  .autores {
+    margin: 1.4rem 0 1.6rem;
+    display: grid;
+    gap: 1.1rem;
+  }
+  .autor {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 1.2rem;
+    align-items: start;
+    padding: 1rem 1.1rem;
+    background: var(--branco);
+    border: 1px solid var(--cinza-200);
+    border-radius: var(--radius);
+  }
+  .autor-destaque {
+    grid-template-columns: 220px 1fr;
+    border-top: 4px solid var(--azul-900);
+    padding: 1.3rem 1.3rem;
+  }
+  .autor img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--cinza-200);
+  }
+  .autor-texto h3 {
+    margin: 0 0 0.35rem;
+  }
+  .autor-texto p {
+    margin: 0;
+  }
+  @media (max-width: 640px) {
+    .autor,
+    .autor-destaque {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: center;
+    }
+    .autor img {
+      max-width: 200px;
+    }
+    .autor-destaque img {
+      max-width: 240px;
+    }
+  }
+  .fecho {
+    margin: 3rem 0 1.6rem;
+    text-align: center;
+  }
+  .fecho h2 {
+    margin-top: 0.2em;
+  }
+  .fecho p {
+    margin-inline: auto;
+  }
+  .fecho .cta-wrap {
+    margin: 1.4rem 0 0.2rem;
+  }
+  .nota-fonte,
+  .nota-fonte small {
+    color: var(--cinza-700);
+  }
+  .fontes a {
+    overflow-wrap: anywhere;
+  }
+</style>

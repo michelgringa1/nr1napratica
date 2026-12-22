@@ -9,6 +9,13 @@
 Redirect 302 /vai/formacao https://go.hotmart.com/E107148543R?src=blogreview
 Redirect 302 /vai/formacao/ https://go.hotmart.com/E107148543R?src=blogreview
 
+# ---- Paginas removidas em 22/12/2026 (NR1 Docs e NR1 Business viraram order bumps do e-book) ----
+# 301 permanente para a pagina do e-book (com e sem barra final; mod_alias, nao depende do RewriteEngine).
+Redirect 301 /kit-documentos-nr1 https://nr1napratica.online/ebook-nr1-por-onde-comecar/
+Redirect 301 /kit-documentos-nr1/ https://nr1napratica.online/ebook-nr1-por-onde-comecar/
+Redirect 301 /nr1-business https://nr1napratica.online/ebook-nr1-por-onde-comecar/
+Redirect 301 /nr1-business/ https://nr1napratica.online/ebook-nr1-por-onde-comecar/
+
 # ---- Força HTTPS + www -> não-www ----
 <IfModule mod_rewrite.c>
   RewriteEngine On

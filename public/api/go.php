@@ -10,7 +10,7 @@
 $map = [
     'formacao-gestor-nr1' => ['https://go.hotmart.com/E107148543R?src=blogreview', '', ''],
     'imersao-nr1-na-pratica' => ['https://go.hotmart.com/U108528393X?ap=95fa', 'src', ''],
-    'nr1-ebook-comecar' => ['https://go.hotmart.com/K108916979B', 'src', ''],
+    'nr1-ebook-comecar' => ['https://go.hotmart.com/K108916979B?ap=23a0', 'src', ''],
     'nr1-aprofundada' => ['https://go.hotmart.com/K108916978Y', 'src', ''],
     'nr1-docs' => ['https://go.hotmart.com/Q108916977K', 'src', ''],
     'nr1-business' => ['https://go.hotmart.com/S108916976N', 'src', ''],

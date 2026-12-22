@@ -4,7 +4,8 @@ import type { Oferta } from '../data/site';
  * Card das ofertas low ticket (14/12/2026). Entra pelo BannerImersao.astro, no lugar do banner, nas páginas de
  * OFERTA_POR_PAGINA (site.ts). Só fatos lidos em 14/12/2026 nas páginas de cada produto. Sem contagem regressiva,
  * sem número de alunos e sem promessa de ganho.
- * Docs e Business: o botão leva à página própria (os botões /go/ ficam lá); o e-book e o Curso Aprofundada seguem direto pelo /go/.
+ * E-book (desde 22/12/2026): o botão leva à página própria /ebook-nr1-por-onde-comecar/ (os botões /go/ ficam lá). NR1 Docs e NR1 Business
+ * saíram do site (viraram order bumps do e-book; as páginas deles têm 301 para a do e-book). Curso Aprofundada segue direto pelo /go/.
  */
 interface Props {
   tipo: Oferta;
@@ -20,6 +21,8 @@ const OFERTAS = {
     itens: ['O que a NR-1 pede, em linguagem simples', 'O mapa das 6 etapas, do planejamento à ação', 'O teste dos 3 caminhos para começar'],
     preco: 'De R$ 97 por R$ 19',
     botao: 'Ver o e-book por R$ 19',
+    pagina: '/ebook-nr1-por-onde-comecar/',
+    nota: 'Garantia de 7 dias. Preço lido em 22/12/2026.',
   },
   aprofundada: {
     selo: 'Curso gravado · com Izabella Camargo',
@@ -28,24 +31,7 @@ const OFERTAS = {
     itens: ['As 6 etapas vivas da NR1, com Izabella Camargo', 'GRO, PGR e riscos psicossociais na prática', 'Visão jurídica e o custo previdenciário (FAP, RAT, NTEP)'],
     preco: 'R$ 197 ou 12x de R$ 19,78',
     botao: 'Ver o curso por R$ 197',
-  },
-  docs: {
-    selo: 'Modelos prontos para editar',
-    titulo: 'NR1 Docs',
-    frase: 'Biblioteca de documentos para quem trabalha com a NR-1, da mesma produtora da Formação Gestor de NR1.',
-    itens: ['Modelos de propostas comerciais', 'Contratos e outros documentos essenciais', 'Você edita e personaliza para cada empresa'],
-    preco: 'R$ 200 ou 12x de R$ 20,08',
-    botao: 'Ver o NR1 Docs',
-    pagina: '/kit-documentos-nr1/',
-  },
-  business: {
-    selo: 'Treinamento prático',
-    titulo: 'NR1 Business',
-    frase: 'Para transformar o conhecimento em NR-1 em serviço para empresas, da mesma produtora da Formação Gestor de NR1.',
-    itens: ['Prospecção de empresas e propostas comerciais', 'Precificação dos serviços', 'Negociação e fechamento de contratos'],
-    preco: 'R$ 300 ou 12x de R$ 30,12',
-    botao: 'Ver o NR1 Business',
-    pagina: '/nr1-business/',
+    nota: 'Garantia de 7 dias. Preço lido em 14/12/2026.',
   },
 };
 const o = OFERTAS[tipo];
@@ -64,7 +50,7 @@ const o = OFERTAS[tipo];
   ) : (
     <a class="btn-cta" href={href} target="_blank" rel="sponsored nofollow noopener">{o.botao}</a>
   )}
-  <p class="card-oferta__nota">Garantia de 7 dias. Preço lido em 14/12/2026.</p>
+  <p class="card-oferta__nota">{o.nota}</p>
 </div>
 
 <style>
