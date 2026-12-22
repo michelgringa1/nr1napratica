@@ -80,6 +80,7 @@ function nr1_page_label($path) {
     '/nr1-para-psicologos/' => 'NR-1 para psicólogos',
     '/kit-documentos-nr1/' => 'NR1 Docs',
     '/nr1-business/' => 'NR1 Business',
+    '/ebook-nr1-por-onde-comecar/' => 'E-book NR1: por onde começar',
     '/sobre/' => 'Sobre', '/contato/' => 'Contato', '/blog/' => 'Blog',
   ];
   $clean = strtok($path, '?');
